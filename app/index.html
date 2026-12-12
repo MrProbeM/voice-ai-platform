@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice AI Platform — Yeasin Ahammed</title>
+<meta name="description" content="Bangla & English AI voice agents by Yeasin Ahammed. Create voice agents, attach knowledge bases, test-call them in your browser, run batch campaigns and track usage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cg fill='white'%3E%3Crect x='14' y='24' width='5' height='16' rx='2.5'/%3E%3Crect x='24' y='16' width='5' height='32' rx='2.5'/%3E%3Crect x='34' y='21' width='5' height='22' rx='2.5'/%3E%3Crect x='44' y='27' width='5' height='10' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR10JV6SPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZR10JV6SPK');
+</script>
+<style>
+  :root{
+    --navy:#0b1226; --navy2:#111a38; --ink:#17203a; --muted:#64748b;
+    --bg:#f4f6fb; --card:#ffffff; --line:#e5e9f4;
+    --accent:#4f46e5; --accent2:#7c3aed; --accent-soft:#eef2ff;
+    --green:#059669; --amber:#d97706; --red:#dc2626;
+    --radius:14px; --shadow:0 10px 30px -14px rgba(23,32,58,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+  a{color:var(--accent);text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--ink)}
+  .layout{display:flex;min-height:100vh}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{width:248px;flex:0 0 248px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#c7d0ea;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+  .brand{display:flex;align-items:center;gap:12px;padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .brand .logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+  .brand h1{font-size:16.5px;color:#fff;font-weight:700;line-height:1.25}
+  .brand small{display:block;font-size:11.5px;color:#8b98c2;font-weight:500;letter-spacing:.04em}
+  .nav{padding:16px 12px;flex:1;overflow-y:auto}
+  .nav button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;margin-bottom:3px;background:none;border:none;border-radius:10px;color:#c7d0ea;font-size:14.5px;font-weight:500;text-align:left;transition:background .15s,color .15s}
+  .nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+  .nav button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px -8px rgba(99,91,255,.7)}
+  .nav .ico{width:19px;text-align:center;font-size:16px;flex:0 0 19px}
+  .side-foot{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#8b98c2}
+  .side-foot a{color:#a5b4fc}
+  .balance-chip{margin:0 12px 14px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .balance-chip small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b98c2}
+  .balance-chip b{color:#fff;font-size:19px}
+
+  /* ---------- Main ---------- */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 28px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  .topbar h2{font-size:20px;font-weight:700}
+  .topbar .sub{font-size:13px;color:var(--muted)}
+  .auth-area{display:flex;align-items:center;gap:10px}
+  .user-chip{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+  .user-chip img{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent-soft)}
+  .content{padding:26px 28px 40px;max-width:1180px;width:100%;margin:0 auto}
+  .banner{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;border-radius:12px;font-size:14px;margin-bottom:20px;border:1px solid}
+  .banner.demo{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .banner.info{background:var(--accent-soft);border-color:#c7d2fe;color:#3730a3}
+  .banner.warn{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+
+  /* ---------- Components ---------- */
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:600;transition:transform .1s,box-shadow .15s,background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px -8px rgba(99,91,255,.65)}
+  .btn-primary:hover{box-shadow:0 10px 24px -8px rgba(99,91,255,.8)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#c7d2fe;background:var(--accent-soft)}
+  .btn-danger{background:#fff;border-color:#fecaca;color:var(--red)}
+  .btn-danger:hover{background:#fef2f2}
+  .btn-sm{padding:6px 11px;font-size:13px;border-radius:8px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .grid{display:grid;gap:18px}
+  .grid.stats{grid-template-columns:repeat(4,1fr)}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .stat .label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .stat .value{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .stat .hint{font-size:13px;color:var(--muted)}
+  .card h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
+  .card .desc{color:var(--muted);font-size:13.5px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:26px 0 14px;flex-wrap:wrap}
+  .section-head h3{font-size:17px;font-weight:700}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .badge.green{background:#ecfdf5;color:var(--green)}
+  .badge.amber{background:#fffbeb;color:var(--amber)}
+  .badge.indigo{background:var(--accent-soft);color:var(--accent)}
+  .badge.gray{background:#f1f5f9;color:var(--muted)}
+  .badge.red{background:#fef2f2;color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid #eef1f8;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr.clickable{cursor:pointer}
+  tbody tr.clickable:hover{background:#f8faff}
+  .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .empty{text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty .big{font-size:38px;margin-bottom:10px}
+  .empty h4{color:var(--ink);font-size:16px;margin-bottom:5px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:13px;font-weight:600}
+  .field .help{font-size:12.5px;color:var(--muted)}
+  .field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .field textarea{resize:vertical;min-height:84px}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .agent-card{display:flex;flex-direction:column;gap:10px}
+  .agent-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .agent-card .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .agent-card .meta b{color:var(--ink)}
+  .step-row{display:flex;gap:9px;align-items:flex-start;margin-bottom:10px}
+  .step-row .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+  .step-row select{flex:0 0 140px}
+  .step-row input,.step-row select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .step-row input{flex:1;min-width:0}
+  .icon-btn{flex:0 0 auto;width:34px;height:38px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:14px}
+  .icon-btn:hover{background:var(--accent-soft)}
+  .kb-entry{border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:11px;background:#fbfcff}
+  .kb-entry h4{font-size:14.5px;margin-bottom:4px}
+  .kb-entry p{font-size:13.5px;color:var(--muted);white-space:pre-wrap}
+  .progress{height:10px;background:#e8ecf7;border-radius:999px;overflow:hidden}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .4s ease}
+  .footer-note{text-align:center;color:var(--muted);font-size:13px;padding:8px 20px 30px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- Modal / Test call ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(11,18,38,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:18px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .modal.wide{max-width:760px}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;border-radius:18px 18px 0 0;z-index:2}
+  .modal-head h3{font-size:17px;font-weight:700}
+  .modal-body{padding:20px 22px}
+  .modal-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  .x-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:16px}
+  .call-head{text-align:center;padding:6px 0 4px}
+  .call-avatar{width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;position:relative}
+  .call-avatar.live::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--accent);opacity:.5;animation:pulse 1.6s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.92);opacity:.6}100%{transform:scale(1.18);opacity:0}}
+  .call-timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}
+  .call-status{color:var(--muted);font-size:13px;min-height:19px}
+  .transcript{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;padding:14px;background:#f8faff;border:1px solid var(--line);border-radius:13px;margin:14px 0}
+  .msg{max-width:84%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .msg.agent{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg .who{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+  .call-controls{display:flex;gap:10px;align-items:center}
+  .call-controls input{flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:11px;outline:none;min-width:0}
+  .call-controls input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .mic-btn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:none;background:var(--accent-soft);color:var(--accent);font-size:19px}
+  .mic-btn.listening{background:var(--red);color:#fff;animation:pulse 1.2s ease-out infinite}
+  .end-btn{background:var(--red);color:#fff;border:none;padding:11px 18px;border-radius:11px;font-weight:700}
+  .analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .sentiment-bar{height:10px;border-radius:999px;background:linear-gradient(90deg,#fca5a5,#fde68a,#6ee7b7);position:relative;margin-top:8px}
+  .sentiment-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%)}
+  .tag-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+
+  @media (max-width:980px){ .grid.stats{grid-template-columns:repeat(2,1fr)} .grid.three{grid-template-columns:1fr 1fr} }
+  @media (max-width:820px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%;flex:none;height:auto;position:sticky;top:0}
+    .brand{padding:14px 18px 10px}
+    .nav{display:flex;overflow-x:auto;padding:10px 12px;gap:4px}
+    .nav button{width:auto;white-space:nowrap;padding:8px 12px}
+    .balance-chip,.side-foot{display:none}
+    .topbar{padding:13px 18px;top:0}
+    .content{padding:20px 16px 34px}
+    .grid.two,.grid.three,.form-grid,.analysis-grid{grid-template-columns:1fr}
+    .step-row{flex-wrap:wrap}
+    .step-row select{flex:1 1 130px}
+  }
+  @media (max-width:480px){ .grid.stats{grid-template-columns:1fr 1fr} .stat .value{font-size:24px} .topbar h2{font-size:17px} }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg width="22" height="22" viewBox="0 0 64 64"><g fill="white"><rect x="10" y="24" width="6" height="16" rx="3"/><rect x="21" y="14" width="6" height="36" rx="3"/><rect x="32" y="20" width="6" height="24" rx="3"/><rect x="43" y="27" width="6" height="10" rx="3"/></g></svg></div>
+      <h1>Voice AI Platform<small>by Yeasin Ahammed</small></h1>
+    </div>
+    <nav class="nav" id="mainNav"></nav>
+    <div class="balance-chip"><small>Minute balance</small><b id="sideBalance">—</b></div>
+    <div class="side-foot">Bangla &amp; English voice agents.<br><a href="https://yeasinahammed.com/" target="_blank" rel="noopener">yeasinahammed.com</a></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div><h2 id="pageTitle">Dashboard</h2><div class="sub" id="pageSub"></div></div>
+      <div class="auth-area" id="authArea"></div>
+    </div>
+    <div class="content" id="content"></div>
+    <div class="footer-note">Voice AI Platform · Built by Yeasin Ahammed · Test calls run in your browser; real phone calling needs a telephony provider connection.</div>
+  </div>
+</div>
+<div class="overlay" id="overlay"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDocs, setDoc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ================= Firebase (Yeasin's existing project) ================= */
+const firebaseConfig = {
+  "apiKey": "AIzaSyCXmBkpDcCabj2A8WYdxySQwCj_fYazFbM",
+  "authDomain": "yeasin-ahammed-portfolio.firebaseapp.com",
+  "projectId": "yeasin-ahammed-portfolio",
+  "storageBucket": "yeasin-ahammed-portfolio.firebasestorage.app",
+  "messagingSenderId": "911493442668",
+  "appId": "1:911493442668:web:dd65e14b91c385c7fc7c49"
+};
+let fbApp = null, auth = null, db = null;
+try { fbApp = initializeApp(firebaseConfig); auth = getAuth(fbApp); db = getFirestore(fbApp); }
+catch (e) { console.warn("Firebase init failed", e); }
+
+const RATE_BDT = 8;                 // per-minute rate shown in Billing
+const LS_KEY = "voiceai-demo-v1";
+const COLLECTIONS = { agents:"voiceaiAgents", kbs:"voiceaiKBs", calls:"voiceaiCalls", campaigns:"voiceaiCampaigns", numbers:"voiceaiNumbers" };
+
+let user = null;                    // Firebase user or null (demo mode)
+let cloudOK = false;                // true when Firestore read/write works for this user
+let cloudNotice = "";               // small notice if cloud fell back to local
+let knownIds = { agents:new Set(), kbs:new Set(), calls:new Set(), campaigns:new Set(), numbers:new Set() };
+let state = null;
+let currentScreen = "dashboard";
+let analysisCallId = null;
+
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = ts => new Date(ts).toLocaleString("en-GB", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit" });
+const fmtDur = sec => Math.floor(sec/60) + ":" + String(Math.round(sec%60)).padStart(2,"0");
+const isBn = a => (a && a.language || "").startsWith("bn");
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+
+/* ================= Seed / demo data ================= */
+function seedState(){
+  const kbId = uid(), a1 = uid(), a2 = uid(), now = Date.now();
+  return {
+    wallet: { balance: 250 },
+    kbs: [{
+      id: kbId, name: "Truck Lagbe Support KB", createdAt: now,
+      entries: [
+        { id: uid(), title: "ভাড়া ও পেমেন্ট", content: "ট্রাক ভাড়া ট্রিপ শেষে ওয়ালেট থেকে কাটা হয়। বায়না (সিকিউরিটি ডিপোজিট) ট্রিপ সফলভাবে শেষ হলে ফেরত দেওয়া হয়। বাংলা QR দিয়ে পেমেন্ট করা যায়।" },
+        { id: uid(), title: "ট্রিপ বাতিল", content: "ট্রিপ শুরুর ২ ঘণ্টা আগে বাতিল করলে কোনো চার্জ নেই। এর পরে বাতিল করলে ২০০ টাকা চার্জ প্রযোজ্য হতে পারে।" },
+        { id: uid(), title: "ড্রাইভার যোগাযোগ", content: "ট্রিপ কনফার্ম হলে অ্যাপে ড্রাইভারের নাম ও মোবাইল নম্বর দেখা যাবে। জরুরি প্রয়োজনে হেল্পলাইনে কল করুন।" },
+        { id: uid(), title: "ক্রেডিট সুবিধা", content: "নিয়মিত ট্রিপ করা মালিকরা মার্কেটপ্লেস ক্রেডিটের জন্য আবেদন করতে পারেন। অনুমোদন সাধারণত ২৪ ঘণ্টার মধ্যে জানানো হয়।" }
+      ]
+    }],
+    agents: [
+      { id: a1, name: "Rahim — Logistics Support (Bangla)", type: "simple", language: "bn-BD", voice: "",
+        firstMessage: "আসসালামু আলাইকুম! আমি রহিম, ট্রাক লাগবে সাপোর্ট থেকে বলছি। আজ আপনাকে কীভাবে সাহায্য করতে পারি?",
+        prompt: "You are Rahim, a friendly Bangla customer-support agent for a truck logistics company. Answer questions about fares, payments, trip cancellation, drivers and credit using the knowledge base. Keep answers short and polite, in Bangla.",
+        kbId, steps: [], status: "active", createdAt: now },
+      { id: a2, name: "Sara — Appointment Booking (English)", type: "flow", language: "en-US", voice: "",
+        firstMessage: "Hello! This is Sara. I can help you book an appointment. May I have your name, please?",
+        prompt: "You are Sara, a polite appointment-booking assistant. Collect name, preferred date and time, then confirm the booking.",
+        kbId: "", status: "active", createdAt: now,
+        steps: [
+          { id: uid(), kind: "greeting", text: "Hello! This is Sara. I can help you book an appointment." },
+          { id: uid(), kind: "question", text: "May I have your name, please?" },
+          { id: uid(), kind: "question", text: "Which date and time works best for you?" },
+          { id: uid(), kind: "condition", text: "If the caller asks about price, say consultations start at BDT 1,000." },
+          { id: uid(), kind: "closing", text: "Thank you! Your appointment request is noted. We will confirm by SMS shortly. Goodbye!" }
+        ] }
+    ],
+    calls: [
+      { id: uid(), agentId: a1, agentName: "Rahim — Logistics Support (Bangla)", direction: "test", number: "Browser test",
+        startedAt: now - 86400000, durationSec: 96, status: "completed", minutes: 2, sentiment: "positive",
+        summary: "Caller asked about bayna refund; agent explained wallet refund after successful trip.",
+        topics: ["ভাড়া ও পেমেন্ট"],
+        transcript: [
+          { who: "agent", text: "আসসালামু আলাইকুম! আমি রহিম, ট্রাক লাগবে সাপোর্ট থেকে বলছি। আজ আপনাকে কীভাবে সাহায্য করতে পারি?" },
+          { who: "user", text: "ভাই, বায়নার টাকাটা কবে ফেরত পাবো?" },
+          { who: "agent", text: "ট্রিপ সফলভাবে শেষ হলে বায়না ওয়ালেটে ফেরত দেওয়া হয়। আর কিছু জানতে চান?" },
+          { who: "user", text: "না, ধন্যবাদ।" }
+        ] },
+      { id: uid(), agentId: a2, agentName: "Sara — Appointment Booking (English)", direction: "test", number: "Browser test",
+        startedAt: now - 43200000, durationSec: 64, status: "completed", minutes: 2, sentiment: "positive",
+        summary: "Caller booked a consultation for Monday morning; confirmation by SMS promised.",
+        topics: [],
+        transcript: [
+          { who: "agent", text: "Hello! This is Sara. I can help you book an appointment. May I have your name, please?" },
+          { who: "user", text: "I am Tanvir. I want a consultation on Monday morning." },
+          { who: "agent", text: "Thank you, Tanvir! Your appointment request is noted. We will confirm by SMS shortly. Goodbye!" }
+        ] }
+    ],
+    campaigns: [],
+    numbers: []
+  };
+}
+
+/* ================= Persistence ================= */
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) { const s = JSON.parse(raw); if (s && s.agents) return s; }
+  } catch(e){}
+  const s = seedState(); saveLocal(s); return s;
+}
+function saveLocal(s){ try { localStorage.setItem(LS_KEY, JSON.stringify(s || state)); } catch(e){} }
+
+async function loadCloud(){
+  const fresh = { wallet:{ balance:250 }, agents:[], kbs:[], calls:[], campaigns:[], numbers:[] };
+  for (const key of Object.keys(COLLECTIONS)) {
+    const snap = await getDocs(query(collection(db, COLLECTIONS[key]), where("uid","==",user.uid)));
+    fresh[key] = snap.docs.map(d => { const v = d.data(); delete v.uid; return v; });
+    knownIds[key] = new Set(fresh[key].map(x => x.id));
+  }
+  const wSnap = await getDocs(query(collection(db, "voiceaiWallet"), where("uid","==",user.uid)));
+  if (!wSnap.empty) fresh.wallet = { balance: Number(wSnap.docs[0].data().balance ?? 250) };
+  if (!fresh.agents.length && !fresh.kbs.length) {   // first sign-in: start from seed so the app is explorable
+    const seed = seedState(); Object.assign(fresh, seed);
+  }
+  fresh.calls.sort((a,b)=>b.startedAt-a.startedAt);
+  return fresh;
+}
+
+let saveTimer = null;
+function persist(){
+  saveLocal();
+  document.getElementById("sideBalance").textContent = state.wallet.balance + " min";
+  if (!user || !cloudOK || !db) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      for (const key of Object.keys(COLLECTIONS)) {
+        const items = state[key];
+        for (const item of items) await setDoc(doc(db, COLLECTIONS[key], item.id), { ...item, uid: user.uid });
+        for (const oldId of knownIds[key]) if (!items.some(x => x.id === oldId)) await deleteDoc(doc(db, COLLECTIONS[key], oldId));
+        knownIds[key] = new Set(items.map(x => x.id));
+      }
+      await setDoc(doc(db, "voiceaiWallet", user.uid), { uid: user.uid, balance: state.wallet.balance });
+    } catch (e) {
+      cloudOK = false;
+      cloudNotice = "Cloud save is not available right now (Firestore rules may need updating). Your changes are saved in this browser instead.";
+      render();
+    }
+  }, 350);
+}
+
+/* ================= Auth ================= */
+function renderAuth(){
+  const el = document.getElementById("authArea");
+  if (user) {
+    el.innerHTML = `<div class="user-chip">${user.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : ""}<span>${esc(user.displayName || user.email || "Signed in")}</span></div>
+      <button class="btn btn-ghost btn-sm" id="signOutBtn">Sign out</button>`;
+    document.getElementById("signOutBtn").onclick = async () => { try { await signOut(auth); } catch(e){} };
+  } else {
+    el.innerHTML = `<button class="btn btn-primary btn-sm" id="signInBtn">Sign in with Google</button>`;
+    document.getElementById("signInBtn").onclick = async () => {
+      if (!auth) { toast("Sign-in is unavailable right now — demo mode still works."); return; }
+      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+      catch (e) { toast("Sign-in was cancelled or blocked. Demo mode still works."); }
+    };
+  }
+}
+
+async function onUser(u){
+  user = u; cloudNotice = "";
+  if (user && db) {
+    try { state = await loadCloud(); cloudOK = true; }
+    catch (e) {
+      cloudOK = false; state = loadLocal();
+      cloudNotice = "Signed in, but cloud storage is not available yet (Firestore rules may need updating). Working in this browser for now — nothing is lost.";
+    }
+  } else { cloudOK = false; state = loadLocal(); }
+  renderAuth(); persist(); render();
+}
+
+/* ================= Navigation & rendering ================= */
+const SCREENS = [
+  ["dashboard","🏠","Dashboard","Your voice agents at a glance"],
+  ["agents","🤖","Agents","Create and manage AI voice agents"],
+  ["kb","📚","Knowledge Base","Facts your agents can answer from"],
+  ["numbers","📞","Phone Numbers","Connect real numbers via a telephony provider"],
+  ["batch","📣","Batch Calls","Outbound campaigns (simulation until provider connected)"],
+  ["logs","🧾","Call Logs","Every test and campaign call"],
+  ["analysis","📊","Post-Call Analysis","Summary, sentiment and topics per call"],
+  ["billing","💳","Billing","Minute balance and usage"]
+];
+function renderNav(){
+  document.getElementById("mainNav").innerHTML = SCREENS.map(([id,ico,label]) =>
+    `<button data-screen="${id}" class="${currentScreen===id?"active":""}"><span class="ico">${ico}</span>${label}</button>`).join("");
+  document.querySelectorAll("#mainNav button").forEach(b => b.onclick = () => { currentScreen = b.dataset.screen; render(); window.scrollTo(0,0); });
+  const meta = SCREENS.find(s => s[0] === currentScreen);
+  document.getElementById("pageTitle").textContent = meta[2];
+  document.getElementById("pageSub").textContent = meta[3];
+}
+function banners(){
+  let h = "";
+  if (!user) h += `<div class="banner demo">🧪 <div><b>Demo mode</b> — sign in with Google to save your agents to your account. Demo data is stored only in this browser.</div></div>`;
+  if (cloudNotice) h += `<div class="banner warn">⚠️ <div>${esc(cloudNotice)}</div></div>`;
+  return h;
+}
+function render(){
+  if (!state) return;
+  renderNav();
+  document.getElementById("sideBalance").textContent = state.wallet.balance + " min";
+  const views = { dashboard:viewDashboard, agents:viewAgents, kb:viewKB, numbers:viewNumbers, batch:viewBatch, logs:viewLogs, analysis:viewAnalysis, billing:viewBilling };
+  document.getElementById("content").innerHTML = banners() + views[currentScreen]();
+  binders[currentScreen] && binders[currentScreen]();
+}
+const agentById = id => state.agents.find(a => a.id === id);
+const kbById = id => state.kbs.find(k => k.id === id);
+const callsOf = agentId => state.calls.filter(c => c.agentId === agentId);
+const minutesOf = agentId => callsOf(agentId).reduce((s,c)=>s+(c.minutes||0),0);
+function statusBadge(s){
+  const map = { active:"green", completed:"green", paused:"amber", "no answer":"gray", busy:"amber", failed:"red", running:"indigo", pending:"amber" };
+  return `<span class="badge ${map[s]||"gray"}">${esc(s)}</span>`;
+}
+
+/* ================= Dashboard ================= */
+function viewDashboard(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const callsToday = state.calls.filter(c => c.startedAt >= today.getTime()).length;
+  const minsUsed = state.calls.reduce((s,c)=>s+(c.minutes||0),0);
+  const recent = [...state.calls].sort((a,b)=>b.startedAt-a.startedAt).slice(0,6);
+  return `
+  <div class="grid stats">
+    <div class="card stat"><div class="label">Agents</div><div class="value">${state.agents.length}</div><div class="hint">${state.agents.filter(a=>a.status==="active").length} active</div></div>
+    <div class="card stat"><div class="label">Calls today</div><div class="value">${callsToday}</div><div class="hint">${state.calls.length} total calls</div></div>
+    <div class="card stat"><div class="label">Minutes used</div><div class="value">${minsUsed}</div><div class="hint">≈ ৳${(minsUsed*RATE_BDT).toLocaleString()} at ৳${RATE_BDT}/min</div></div>
+    <div class="card stat"><div class="label">Balance</div><div class="value">${state.wallet.balance}<span style="font-size:15px;color:var(--muted)"> min</span></div><div class="hint"><a href="#" id="qaBilling">Top up (demo)</a></div></div>
+  </div>
+  <div class="section-head"><h3>Quick actions</h3></div>
+  <div class="grid three">
+    <div class="card"><h3>🤖 New agent</h3><p class="desc">Build a Bangla or English voice agent in a minute.</p><p style="margin-top:12px"><button class="btn btn-primary btn-sm" id="qaNewAgent">Create agent</button></p></div>
+    <div class="card"><h3>🎙️ Test call</h3><p class="desc">Talk to an agent right in your browser — mic + voice replies.</p><p style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="qaTest">Pick an agent</button></p></div>
+    <div class="card"><h3>📣 Batch campaign</h3><p class="desc">Simulate an outbound campaign (real calling needs a provider).</p><p style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="qaBatch">New campaign</button></p></div>
+  </div>
+  <div class="section-head"><h3>Recent calls</h3><button class="btn btn-ghost btn-sm" id="qaLogs">View all</button></div>
+  ${recent.length ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Agent</th><th>Type</th><th>Duration</th><th>Status</th><th>Minutes</th></tr></thead><tbody>
+    ${recent.map(c=>`<tr class="clickable" data-call="${c.id}"><td>${fmtDate(c.startedAt)}</td><td>${esc(c.agentName)}</td><td>${c.direction==="batch"?"Batch (sim)":"Browser test"}</td><td>${fmtDur(c.durationSec||0)}</td><td>${statusBadge(c.status)}</td><td>${c.minutes||0}</td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty"><div class="big">📭</div><h4>No calls yet</h4><p>Create an agent and run a test call.</p></div>`}`;
+}
+
+/* ================= Agents ================= */
+function viewAgents(){
+  const cards = state.agents.map(a => `
+    <div class="card agent-card">
+      <div class="top"><div><h3>${esc(a.name)}</h3><span class="badge indigo">${a.type==="flow"?"Flow agent":"Simple agent"}</span> ${statusBadge(a.status)}</div></div>
+      <p class="desc">${esc((a.prompt||"").slice(0,130))}${(a.prompt||"").length>130?"…":""}</p>
+      <div class="meta">
+        <span>Language <b>${a.language==="bn-BD"?"Bangla (bn-BD)":"English (en-US)"}</b></span>
+        <span>Voice <b>${esc(a.voice || "Browser default")}</b></span>
+        <span>KB <b>${a.kbId && kbById(a.kbId) ? esc(kbById(a.kbId).name) : "None"}</b></span>
+        <span>Calls <b>${callsOf(a.id).length}</b></span>
+        <span>Minutes <b>${minutesOf(a.id)}</b></span>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary btn-sm" data-test="${a.id}">🎙️ Test Call</button>
+        <button class="btn btn-ghost btn-sm" data-edit="${a.id}">Edit</button>
+        <button class="btn btn-ghost btn-sm" data-toggle="${a.id}">${a.status==="active"?"Pause":"Activate"}</button>
+        <button class="btn btn-danger btn-sm" data-del="${a.id}">Delete</button>
+      </div>
+    </div>`).join("");
+  return `
+  <div class="section-head" style="margin-top:0"><h3>Your agents (${state.agents.length})</h3>
+    <button class="btn btn-primary" id="newAgentBtn">+ Create Agent</button></div>
+  ${state.agents.length ? `<div class="grid two">${cards}</div>`
+    : `<div class="card empty"><div class="big">🤖</div><h4>No agents yet</h4><p>Create your first Bangla or English voice agent.</p></div>`}`;
+}
+
+let editingAgent = null;   // working copy while the editor modal is open
+function openAgentEditor(agent){
+  editingAgent = agent ? JSON.parse(JSON.stringify(agent)) : {
+    id: uid(), name:"", type:"simple", language:"bn-BD", voice:"", firstMessage:"",
+    prompt:"", kbId:"", steps:[{id:uid(),kind:"greeting",text:""},{id:uid(),kind:"question",text:""},{id:uid(),kind:"closing",text:""}],
+    status:"active", createdAt: Date.now()
+  };
+  drawAgentEditor(!!agent);
+}
+function voiceOptions(lang, selected){
+  const voices = (window.speechSynthesis ? speechSynthesis.getVoices() : [])
+    .filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+  const all = voices.length ? voices : (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  return `<option value="">Browser default voice</option>` + all.slice(0,40).map(v =>
+    `<option value="${esc(v.name)}" ${v.name===selected?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+}
+function drawAgentEditor(isEdit){
+  const a = editingAgent;
+  const stepKinds = ["greeting","question","condition","closing"];
+  openModal(`
+    <div class="modal-head"><h3>${isEdit?"Edit agent":"Create agent"}</h3><button class="x-btn" data-close>✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field full"><label>Agent name</label><input id="f-name" value="${esc(a.name)}" placeholder="e.g. Rahim — Customer Support"></div>
+        <div class="field"><label>Type</label><select id="f-type">
+          <option value="simple" ${a.type==="simple"?"selected":""}>Simple (prompt-based)</option>
+          <option value="flow" ${a.type==="flow"?"selected":""}>Flow (step-by-step)</option></select></div>
+        <div class="field"><label>Language</label><select id="f-lang">
+          <option value="bn-BD" ${a.language==="bn-BD"?"selected":""}>Bangla (bn-BD)</option>
+          <option value="en-US" ${a.language==="en-US"?"selected":""}>English (en-US)</option></select></div>
+        <div class="field"><label>Voice (browser TTS)</label><select id="f-voice">${voiceOptions(a.language, a.voice)}</select>
+          <span class="help">Voices come from your browser/device. Bangla voices depend on your system.</span></div>
+        <div class="field"><label>Knowledge base</label><select id="f-kb">
+          <option value="">No knowledge base</option>
+          ${state.kbs.map(k=>`<option value="${k.id}" ${a.kbId===k.id?"selected":""}>${esc(k.name)}</option>`).join("")}</select></div>
+        <div class="field full"><label>First message (agent speaks first)</label>
+          <textarea id="f-first" placeholder="আসসালামু আলাইকুম! আমি কীভাবে সাহায্য করতে পারি?">${esc(a.firstMessage)}</textarea></div>
+        <div class="field full"><label>System prompt</label>
+          <textarea id="f-prompt" style="min-height:110px" placeholder="You are a friendly support agent…">${esc(a.prompt)}</textarea></div>
+      </div>
+      <div id="flowBox" style="display:${a.type==="flow"?"block":"none"};margin-top:18px">
+        <div class="section-head" style="margin:0 0 10px"><h3 style="font-size:15px">Flow steps</h3>
+          <button class="btn btn-ghost btn-sm" id="addStep">+ Add step</button></div>
+        <p class="desc" style="color:var(--muted);font-size:13px;margin-bottom:12px">The agent walks through these steps in order during a test call. “Condition” steps are notes (e.g. what to say if asked about price).</p>
+        <div id="stepsList">
+        ${a.steps.map((s,i)=>`
+          <div class="step-row" data-step="${s.id}">
+            <span class="num">${i+1}</span>
+            <select data-step-kind>${stepKinds.map(k=>`<option value="${k}" ${s.kind===k?"selected":""}>${k[0].toUpperCase()+k.slice(1)}</option>`).join("")}</select>
+            <input data-step-text value="${esc(s.text)}" placeholder="What the agent says / does…">
+            <button class="icon-btn" data-step-up title="Move up">↑</button>
+            <button class="icon-btn" data-step-down title="Move down">↓</button>
+            <button class="icon-btn" data-step-del title="Delete step">🗑</button>
+          </div>`).join("")}
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close>Cancel</button>
+      <button class="btn btn-primary" id="saveAgent">${isEdit?"Save changes":"Create agent"}</button>
+    </div>`, true);
+  const syncFromForm = () => {
+    a.name = document.getElementById("f-name").value;
+    a.type = document.getElementById("f-type").value;
+    a.language = document.getElementById("f-lang").value;
+    a.voice = document.getElementById("f-voice").value;
+    a.kbId = document.getElementById("f-kb").value;
+    a.firstMessage = document.getElementById("f-first").value;
+    a.prompt = document.getElementById("f-prompt").value;
+    document.querySelectorAll("#stepsList .step-row").forEach(row => {
+      const s = a.steps.find(x => x.id === row.dataset.step);
+      if (s) { s.kind = row.querySelector("[data-step-kind]").value; s.text = row.querySelector("[data-step-text]").value; }
+    });
+  };
+  document.getElementById("f-type").onchange = e => { syncFromForm(); a.type = e.target.value; drawAgentEditor(isEdit); };
+  document.getElementById("f-lang").onchange = e => { syncFromForm(); a.language = e.target.value; drawAgentEditor(isEdit); };
+  const addBtn = document.getElementById("addStep");
+  if (addBtn) addBtn.onclick = () => { syncFromForm(); a.steps.push({id:uid(),kind:"question",text:""}); drawAgentEditor(isEdit); };
+  document.querySelectorAll("#stepsList .step-row").forEach(row => {
+    const id = row.dataset.step, idx = a.steps.findIndex(x=>x.id===id);
+    row.querySelector("[data-step-del]").onclick = () => { syncFromForm(); a.steps = a.steps.filter(x=>x.id!==id); drawAgentEditor(isEdit); };
+    row.querySelector("[data-step-up]").onclick = () => { syncFromForm(); if (idx>0){ [a.steps[idx-1],a.steps[idx]]=[a.steps[idx],a.steps[idx-1]]; } drawAgentEditor(isEdit); };
+    row.querySelector("[data-step-down]").onclick = () => { syncFromForm(); if (idx<a.steps.length-1){ [a.steps[idx+1],a.steps[idx]]=[a.steps[idx],a.steps[idx+1]]; } drawAgentEditor(isEdit); };
+  });
+  document.getElementById("saveAgent").onclick = () => {
+    syncFromForm();
+    if (!a.name.trim()) { toast("Give the agent a name first."); return; }
+    if (a.type !== "flow") a.steps = a.steps || [];
+    const i = state.agents.findIndex(x => x.id === a.id);
+    if (i >= 0) state.agents[i] = a; else state.agents.unshift(a);
+    editingAgent = null; closeModal(); persist(); render();
+    toast(isEdit ? "Agent updated." : "Agent created. Try a test call!");
+  };
+}
+
+/* ================= Knowledge Base ================= */
+let openKbId = null;
+function viewKB(){
+  const list = state.kbs.map(k => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <div><h3>${esc(k.name)}</h3><p class="desc">${k.entries.length} entries · used by ${state.agents.filter(a=>a.kbId===k.id).length} agent(s)</p></div>
+        <span class="badge indigo">KB</span>
+      </div>
+      <div class="row-actions" style="margin-top:12px">
+        <button class="btn btn-primary btn-sm" data-kb-open="${k.id}">${openKbId===k.id?"Close":"Open entries"}</button>
+        <button class="btn btn-danger btn-sm" data-kb-del="${k.id}">Delete</button>
+      </div>
+      ${openKbId===k.id ? `
+        <div style="margin-top:16px">
+          ${k.entries.map(e=>`
+            <div class="kb-entry">
+              <div style="display:flex;justify-content:space-between;gap:10px">
+                <h4>${esc(e.title)}</h4>
+                <span class="row-actions"><button class="btn btn-ghost btn-sm" data-entry-edit="${k.id}:${e.id}">Edit</button>
+                <button class="btn btn-danger btn-sm" data-entry-del="${k.id}:${e.id}">Delete</button></span>
+              </div><p>${esc(e.content)}</p>
+            </div>`).join("") || `<p class="desc">No entries yet. Add the first fact your agent should know.</p>`}
+          <div class="form-grid" style="margin-top:8px">
+            <div class="field"><label>Entry title</label><input id="entry-title" placeholder="e.g. Delivery charge"></div>
+            <div class="field"><label>&nbsp;</label><button class="btn btn-ghost" id="addEntryBtn">+ Add entry</button></div>
+            <div class="field full"><label>Content (what the agent should answer)</label>
+              <textarea id="entry-content" placeholder="Write the answer in Bangla or English, the way the agent should say it…"></textarea></div>
+          </div>
+        </div>` : ""}
+    </div>`).join("");
+  return `
+  <div class="section-head" style="margin-top:0"><h3>Knowledge bases (${state.kbs.length})</h3>
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><input id="newKbName" placeholder="New KB name…" style="padding:9px 12px;border:1px solid var(--line);border-radius:10px">
+    <button class="btn btn-primary" id="newKbBtn">+ Create KB</button></span></div>
+  <p class="desc" style="color:var(--muted);margin-bottom:16px">During a test call, the agent matches the caller's words against these entries and answers from the best match.</p>
+  ${state.kbs.length ? `<div class="grid" style="grid-template-columns:1fr">${list}</div>`
+    : `<div class="card empty"><div class="big">📚</div><h4>No knowledge bases yet</h4><p>Create one and add facts your agents can answer from.</p></div>`}`;
+}
+
+/* ================= Phone Numbers ================= */
+function viewNumbers(){
+  return `
+  <div class="banner info">📞 <div><b>Not connected yet — test calls work in browser.</b> Real inbound/outbound phone calls need a telephony provider (e.g. Twilio or Plivo) connected with an account, a purchased number and webhook setup. Until then, numbers you add here are saved as records marked “pending provider”.</div></div>
+  <div class="grid two">
+    <div class="card">
+      <h3>Connect a number</h3>
+      <p class="desc">When a provider is connected, this is where your live numbers will appear and can be assigned to agents. For now you can save a number record to plan your setup.</p>
+      <div class="form-grid" style="margin-top:14px">
+        <div class="field"><label>Label</label><input id="num-label" placeholder="e.g. Support line"></div>
+        <div class="field"><label>Phone number</label><input id="num-number" placeholder="+8801XXXXXXXXX"></div>
+        <div class="field full"><label>Assign to agent (optional)</label><select id="num-agent">
+          <option value="">Unassigned</option>
+          ${state.agents.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select></div>
+      </div>
+      <p style="margin-top:14px"><button class="btn btn-primary" id="addNumberBtn">Save number record</button></p>
+    </div>
+    <div class="card">
+      <h3>What connecting a provider involves</h3>
+      <p class="desc" style="line-height:1.9">
+        1. Create a Twilio/Plivo (or local SIP) account.<br>
+        2. Buy or port a Bangladeshi number.<br>
+        3. Point the number's voice webhook to this platform's call server.<br>
+        4. Calls then ring your agent; minutes are billed per call.<br><br>
+        This static page has no call server yet, so phone calling is honestly <b>pending</b> — browser test calls are fully real.</p>
+    </div>
+  </div>
+  <div class="section-head"><h3>Saved numbers (${state.numbers.length})</h3></div>
+  ${state.numbers.length ? `<div class="table-wrap"><table><thead><tr><th>Label</th><th>Number</th><th>Agent</th><th>Status</th><th></th></tr></thead><tbody>
+    ${state.numbers.map(n=>`<tr><td>${esc(n.label)}</td><td>${esc(n.number)}</td><td>${n.agentId&&agentById(n.agentId)?esc(agentById(n.agentId).name):"—"}</td>
+      <td><span class="badge amber">pending provider</span></td>
+      <td><button class="btn btn-danger btn-sm" data-num-del="${n.id}">Delete</button></td></tr>`).join("")}
+  </tbody></table></div>`
+  : `<div class="card empty"><div class="big">📞</div><h4>No numbers yet</h4><p>Save a number record above — it activates once a provider is connected.</p></div>`}`;
+}
+
+/* ================= Batch Calls ================= */
+let runningCampaign = null;
+function viewBatch(){
+  const list = [...state.campaigns].sort((a,b)=>b.createdAt-a.createdAt).map(c => {
+    const done = c.results.filter(r=>r.status!=="pending").length;
+    const pct = c.results.length ? Math.round(done/c.results.length*100) : 0;
+    return `<div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div><h3>${esc(c.name)}</h3><p class="desc">Agent: ${esc(c.agentName)} · ${c.results.length} numbers · ${fmtDate(c.createdAt)}</p></div>
+        ${statusBadge(c.status)}
+      </div>
+      <div class="progress" style="margin:14px 0"><div style="width:${pct}%"></div></div>
+      <div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Number</th><th>Status</th><th>Duration</th><th>Minutes</th></tr></thead><tbody>
+        ${c.results.map(r=>`<tr><td>${esc(r.number)}</td><td>${statusBadge(r.status)}</td><td>${r.durationSec?fmtDur(r.durationSec):"—"}</td><td>${r.minutes||0}</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="row-actions" style="margin-top:12px">
+        ${c.status!=="running" && c.results.some(r=>r.status==="pending") ? `<button class="btn btn-primary btn-sm" data-campaign-run="${c.id}">▶ Run simulation</button>` : ""}
+        <button class="btn btn-danger btn-sm" data-campaign-del="${c.id}">Delete</button>
+      </div>
+    </div>`;
+  }).join("");
+  return `
+  <div class="banner demo">🧪 <div><b>Simulation only.</b> Batch runs simulate calling each number until a telephony provider is connected. No real calls are placed; minutes are deducted for simulated completed calls so you can test billing.</div></div>
+  <div class="card" style="margin-bottom:20px">
+    <h3>New campaign</h3>
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label>Campaign name</label><input id="camp-name" placeholder="e.g. Eid offer outreach"></div>
+      <div class="field"><label>Agent</label><select id="camp-agent">
+        ${state.agents.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("") || `<option value="">Create an agent first</option>`}
+      </select></div>
+      <div class="field full"><label>Phone numbers (one per line)</label>
+        <textarea id="camp-numbers" placeholder="+8801712345678&#10;+8801812345678&#10;+8801912345678"></textarea>
+        <span class="help">Simulation: each number randomly completes, is busy, or doesn't answer.</span></div>
+    </div>
+    <p style="margin-top:14px"><button class="btn btn-primary" id="createCampaignBtn">Create campaign</button></p>
+  </div>
+  <div class="section-head"><h3>Campaigns (${state.campaigns.length})</h3></div>
+  ${state.campaigns.length ? list : `<div class="card empty"><div class="big">📣</div><h4>No campaigns yet</h4><p>Create one above and run the simulation.</p></div>`}`;
+}
+function runCampaign(id){
+  const c = state.campaigns.find(x=>x.id===id);
+  if (!c || runningCampaign) return;
+  runningCampaign = id; c.status = "running"; persist(); render();
+  const tick = () => {
+    const next = c.results.find(r=>r.status==="pending");
+    if (!next) { c.status = "completed"; runningCampaign = null; persist(); render(); toast("Campaign simulation finished."); return; }
+    const roll = Math.random();
+    if (roll < 0.62) {
+      next.status = "completed";
+      next.durationSec = 35 + Math.floor(Math.random()*150);
+      next.minutes = Math.max(1, Math.ceil(next.durationSec/60));
+      state.wallet.balance = Math.max(0, state.wallet.balance - next.minutes);
+      state.calls.unshift({ id: uid(), agentId: c.agentId, agentName: c.agentName, direction: "batch", number: next.number,
+        startedAt: Date.now(), durationSec: next.durationSec, status: "completed", minutes: next.minutes,
+        sentiment: "neutral", summary: "Simulated batch call (" + c.name + "). No real call was placed — provider not connected.",
+        topics: [], transcript: [{ who:"agent", text:"(Simulated call — connect a telephony provider for real batch calling.)" }] });
+    } else if (roll < 0.82) { next.status = "no answer"; next.durationSec = 0; next.minutes = 0; }
+    else { next.status = "busy"; next.durationSec = 0; next.minutes = 0; }
+    persist(); if (currentScreen==="batch") render();
+    setTimeout(tick, 650);
+  };
+  setTimeout(tick, 500);
+}
+
+/* ================= Call Logs & Analysis ================= */
+function viewLogs(){
+  const calls = [...state.calls].sort((a,b)=>b.startedAt-a.startedAt);
+  return `
+  <div class="section-head" style="margin-top:0"><h3>All calls (${calls.length})</h3></div>
+  ${calls.length ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Agent</th><th>Number / type</th><th>Duration</th><th>Status</th><th>Cost</th><th></th></tr></thead><tbody>
+    ${calls.map(c=>`<tr class="clickable" data-call="${c.id}"><td>${fmtDate(c.startedAt)}</td><td>${esc(c.agentName)}</td>
+      <td>${esc(c.number||"—")}${c.direction==="batch"?' <span class="badge gray">sim</span>':""}</td>
+      <td>${fmtDur(c.durationSec||0)}</td><td>${statusBadge(c.status)}</td><td>${c.minutes||0} min</td>
+      <td><button class="btn btn-ghost btn-sm" data-analyse="${c.id}">Analyse</button></td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="desc" style="color:var(--muted);margin-top:12px">Click a row to see the transcript.</p>`
+  : `<div class="card empty"><div class="big">🧾</div><h4>No calls yet</h4><p>Run a test call from the Agents screen.</p></div>`}`;
+}
+
+const POS_WORDS = ["ধন্যবাদ","ভালো","খুশি","ঠিক আছে","হ্যাঁ","অবশ্যই","thank","thanks","great","good","yes","perfect","happy","love","excellent"];
+const NEG_WORDS = ["খারাপ","সমস্যা","রাগ","বিরক্ত","না","হবে না","bad","problem","angry","worst","no ","never","complaint","ভুল"];
+function analyseCall(c){
+  const userText = (c.transcript||[]).filter(m=>m.who==="user").map(m=>m.text.toLowerCase()).join(" ");
+  let score = 0;
+  POS_WORDS.forEach(w=>{ if (userText.includes(w)) score++; });
+  NEG_WORDS.forEach(w=>{ if (userText.includes(w)) score--; });
+  const sentiment = score > 0 ? "positive" : score < 0 ? "negative" : "neutral";
+  const topics = c.topics && c.topics.length ? c.topics : matchTopics(c);
+  const actions = [];
+  const all = (c.transcript||[]).map(m=>m.text.toLowerCase()).join(" ");
+  if (/callback|কল ব্যাক|আবার কল|ফোন কর/.test(all)) actions.push("Call the customer back");
+  if (/appointment|বুকিং|অ্যাপয়েন্টমেন্ট|সোমবার|monday/.test(all)) actions.push("Confirm the appointment by SMS");
+  if (/payment|পেমেন্ট|টাকা|বায়না|refund|ফেরত/.test(all)) actions.push("Check payment / refund status in wallet");
+  if (/complaint|সমস্যা|খারাপ|ভুল/.test(all)) actions.push("Escalate the reported problem to support");
+  if (!actions.length) actions.push("No follow-up detected — review transcript if needed");
+  const first = (c.transcript||[]).find(m=>m.who==="user");
+  const lastAgent = [...(c.transcript||[])].reverse().find(m=>m.who==="agent");
+  const summary = c.summary || ((first ? "Caller said: “" + first.text.slice(0,110) + "” " : "") +
+    (lastAgent ? "Agent closed with: “" + lastAgent.text.slice(0,110) + "”" : "Short call with no caller speech."));
+  return { sentiment, score, topics, actions, summary };
+}
+function matchTopics(c){
+  const agent = agentById(c.agentId);
+  if (!agent || !agent.kbId || !kbById(agent.kbId)) return [];
+  const text = (c.transcript||[]).map(m=>m.text).join(" ");
+  return kbById(agent.kbId).entries.filter(e => scoreEntry(text, e) > 0).map(e=>e.title);
+}
+function viewAnalysis(){
+  const calls = [...state.calls].sort((a,b)=>b.startedAt-a.startedAt);
+  if (!calls.length) return `<div class="card empty"><div class="big">📊</div><h4>No calls to analyse yet</h4><p>Run a test call first, then come back here.</p></div>`;
+  if (!analysisCallId || !calls.some(c=>c.id===analysisCallId)) analysisCallId = calls[0].id;
+  const c = calls.find(x=>x.id===analysisCallId);
+  const a = analyseCall(c);
+  const dotPos = a.sentiment==="positive" ? 82 : a.sentiment==="negative" ? 18 : 50;
+  return `
+  <div class="field" style="max-width:560px;margin-bottom:18px"><label>Select a call</label>
+    <select id="analysisSelect">${calls.map(x=>`<option value="${x.id}" ${x.id===c.id?"selected":""}>${fmtDate(x.startedAt)} — ${esc(x.agentName)} (${fmtDur(x.durationSec||0)})</option>`).join("")}</select></div>
+  <div class="grid two">
+    <div class="card"><h3>Summary</h3><p class="desc" style="font-size:14.5px;color:var(--ink)">${esc(a.summary)}</p>
+      <p class="desc" style="margin-top:12px">${esc(c.agentName)} · ${c.direction==="batch"?"Batch (simulation)":"Browser test call"} · ${fmtDur(c.durationSec||0)} · ${c.minutes||0} min</p></div>
+    <div class="card"><h3>Sentiment</h3>
+      <p>${statusBadge(a.sentiment==="positive"?"completed":a.sentiment==="negative"?"failed":"paused")} <b style="text-transform:capitalize">${a.sentiment}</b>
+      <span class="desc">(keyword score ${a.score>0?"+":""}${a.score})</span></p>
+      <div class="sentiment-bar"><div class="sentiment-dot" style="left:${dotPos}%"></div></div>
+      <p class="desc" style="margin-top:8px">Simple keyword scoring over the caller's words — a fuller model can plug in later.</p></div>
+    <div class="card"><h3>Topics discussed</h3>
+      ${a.topics.length ? `<div class="tag-list">${a.topics.map(t=>`<span class="badge indigo">${esc(t)}</span>`).join("")}</div>`
+        : `<p class="desc">No knowledge-base topics matched this call.</p>`}</div>
+    <div class="card"><h3>Suggested action items</h3>
+      <ul style="padding-left:18px;line-height:1.9">${a.actions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  </div>
+  <div class="section-head"><h3>Transcript</h3></div>
+  <div class="card"><div class="transcript" style="max-height:none;margin:0">
+    ${(c.transcript||[]).map(m=>`<div class="msg ${m.who}"><span class="who">${m.who==="agent"?"Agent":"Caller"}</span>${esc(m.text)}</div>`).join("") || `<p class="desc">No transcript recorded.</p>`}
+  </div></div>`;
+}
+
+/* ================= Billing ================= */
+function viewBilling(){
+  const used = state.calls.reduce((s,c)=>s+(c.minutes||0),0);
+  const usage = [...state.calls].sort((a,b)=>b.startedAt-a.startedAt).slice(0,15);
+  return `
+  <div class="grid three">
+    <div class="card stat"><div class="label">Current balance</div><div class="value">${state.wallet.balance}<span style="font-size:15px;color:var(--muted)"> min</span></div>
+      <div class="hint">Worth ≈ ৳${(state.wallet.balance*RATE_BDT).toLocaleString()}</div></div>
+    <div class="card stat"><div class="label">Minutes used (all time)</div><div class="value">${used}</div><div class="hint">≈ ৳${(used*RATE_BDT).toLocaleString()} of usage</div></div>
+    <div class="card stat"><div class="label">Rate</div><div class="value">৳${RATE_BDT}<span style="font-size:15px;color:var(--muted)">/min</span></div>
+      <div class="hint">Per started minute, test + batch</div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Top up (demo)</h3>
+    <p class="desc">Demo top-ups only — no real payment is taken. A payment gateway (bKash / card) can be connected when the platform goes commercial.</p>
+    <div class="row-actions" style="margin-top:14px">
+      <button class="btn btn-primary" data-topup="100">+100 minutes · ৳${100*RATE_BDT} (demo)</button>
+      <button class="btn btn-ghost" data-topup="500">+500 minutes · ৳${500*RATE_BDT} (demo)</button>
+    </div>
+  </div>
+  <div class="section-head"><h3>Usage history</h3></div>
+  ${usage.length ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Agent</th><th>Type</th><th>Minutes</th><th>Cost</th></tr></thead><tbody>
+    ${usage.map(c=>`<tr><td>${fmtDate(c.startedAt)}</td><td>${esc(c.agentName)}</td><td>${c.direction==="batch"?"Batch (sim)":"Browser test"}</td><td>${c.minutes||0}</td><td>৳${((c.minutes||0)*RATE_BDT).toLocaleString()}</td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="card empty"><div class="big">💳</div><h4>No usage yet</h4><p>Test calls and batch simulations will appear here.</p></div>`}`;
+}
+
+/* ================= Modal helpers ================= */
+function openModal(html, wide){
+  const box = document.getElementById("modalBox");
+  box.className = "modal" + (wide ? " wide" : "");
+  box.innerHTML = html;
+  document.getElementById("overlay").classList.add("open");
+  box.querySelectorAll("[data-close]").forEach(b => b.onclick = closeModal);
+}
+function closeModal(){
+  document.getElementById("overlay").classList.remove("open");
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+document.getElementById("overlay").addEventListener("click", e => {
+  if (e.target.id === "overlay" && !activeCall) closeModal();
+});
+function openCallDetail(id){
+  const c = state.calls.find(x=>x.id===id);
+  if (!c) return;
+  const a = analyseCall(c);
+  openModal(`
+    <div class="modal-head"><h3>Call details</h3><button class="x-btn" data-close>✕</button></div>
+    <div class="modal-body">
+      <p class="desc" style="color:var(--muted)">${esc(c.agentName)} · ${fmtDate(c.startedAt)} · ${fmtDur(c.durationSec||0)} · ${c.minutes||0} min · ${statusBadge(c.status)}</p>
+      <p style="margin:12px 0"><b>Summary:</b> ${esc(a.summary)}</p>
+      <div class="transcript" style="max-height:340px">
+        ${(c.transcript||[]).map(m=>`<div class="msg ${m.who}"><span class="who">${m.who==="agent"?"Agent":"Caller"}</span>${esc(m.text)}</div>`).join("") || `<p class="desc">No transcript.</p>`}
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" id="detailAnalyse">Open analysis</button>
+    <button class="btn btn-primary" data-close>Close</button></div>`, true);
+  document.getElementById("detailAnalyse").onclick = () => { analysisCallId = c.id; currentScreen = "analysis"; closeModal(); render(); };
+}
+
+/* ================= Test Call engine ================= */
+let activeCall = null;
+const STOP = new Set("the a an and or to of in is are i you me my we it this that for on with please কি কে কা কে আমি আপনি আমার আপনার এটা সেটা হয় হবে আছে নেই আর ও এবং তো না হ্যাঁ একটু".split(" "));
+function tokens(text){
+  return String(text||"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
+}
+function scoreEntry(utterance, entry){
+  const u = new Set(tokens(utterance));
+  const words = tokens(entry.title + " " + entry.content);
+  let s = 0; words.forEach(w => { if (u.has(w)) s++; });
+  return s;
+}
+function agentReply(call, utterance){
+  const agent = call.agent, bn = isBn(agent);
+  const low = utterance.toLowerCase();
+  // 1) Knowledge base match
+  if (agent.kbId && kbById(agent.kbId)) {
+    let best = null, bestScore = 0;
+    kbById(agent.kbId).entries.forEach(e => { const s = scoreEntry(utterance, e); if (s > bestScore) { bestScore = s; best = e; } });
+    if (best && bestScore >= 1) {
+      if (!call.topics.includes(best.title)) call.topics.push(best.title);
+      return best.content + (bn ? " আর কিছু জানতে চান?" : " Anything else I can help with?");
+    }
+  }
+  // 2) Flow steps
+  if (agent.type === "flow" && agent.steps && agent.steps.length) {
+    const cond = agent.steps.find(s => s.kind === "condition" && s.text &&
+      tokens(s.text).some(w => low.includes(w) && ["price","cost","charge","দাম","খরচ","টাকা"].includes(w)));
+    if (cond) return cond.text.replace(/^if[^,]*,\s*/i,"").replace(/^say\s+/i,"");
+    const speakable = agent.steps.filter(s => s.kind !== "condition" && s.text);
+    if (call.stepIdx < speakable.length) return speakable[call.stepIdx++].text;
+    return bn ? "ধন্যবাদ! আর কিছু লাগলে বলবেন।" : "Thank you! Let me know if you need anything else.";
+  }
+  // 3) Polite fallbacks
+  if (/ধন্যবাদ|thank/.test(low)) return bn ? "আপনাকেও ধন্যবাদ! ভালো থাকবেন।" : "You're welcome! Have a great day.";
+  if (/বিদায়|bye|রাখি|শেষ/.test(low)) return bn ? "ঠিক আছে, বিদায়! আবার কথা হবে ইনশাআল্লাহ।" : "Goodbye! Talk to you again soon.";
+  if (/হ্যালো|hello|hi|আসসালামু/.test(low)) return bn ? "জি, বলুন। আমি শুনছি।" : "Hello! I'm listening — how can I help?";
+  if (/দাম|খরচ|price|cost|charge|টাকা/.test(low))
+    return bn ? "দাম সম্পর্কে বিস্তারিত জানতে আমাদের টিমের সাথে কথা বলতে পারেন, অথবা জ্ঞানভাণ্ডারে (knowledge base) এই তথ্য যোগ করে দিন — তাহলে আমি সরাসরি উত্তর দিতে পারবো।"
+              : "For exact pricing, please add it to my knowledge base and I'll answer directly next time.";
+  return bn
+    ? "দুঃখিত, এই বিষয়ে আমার কাছে এখনো তথ্য নেই। আপনি চাইলে knowledge base-এ এই তথ্য যোগ করে দিতে পারেন, তাহলে পরের বার আমি উত্তর দিতে পারবো। অন্য কিছু জানতে চান?"
+    : "Sorry, I don't have that information yet. Add it to my knowledge base and I'll be able to answer next time. Anything else?";
+}
+function speak(call, text){
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = call.agent.language;
+  const voices = speechSynthesis.getVoices();
+  const chosen = (call.agent.voice && voices.find(v => v.name === call.agent.voice)) ||
+                 voices.find(v => v.lang && v.lang.toLowerCase().startsWith(call.agent.language.slice(0,2)));
+  if (chosen) u.voice = chosen;
+  u.rate = 1;
+  u.onstart = () => setCallStatus("Agent is speaking…");
+  u.onend = () => { if (activeCall === call) setCallStatus(call.recognition ? "Tap the mic and speak, or type below." : "Type your reply below."); };
+  speechSynthesis.speak(u);
+}
+function setCallStatus(t){ const el = document.getElementById("callStatus"); if (el) el.textContent = t; }
+function pushMsg(call, who, text){
+  call.transcript.push({ who, text });
+  const box = document.getElementById("callTranscript");
+  if (box) {
+    box.insertAdjacentHTML("beforeend",
+      `<div class="msg ${who}"><span class="who">${who==="agent"?"Agent":"You"}</span>${esc(text)}</div>`);
+    box.scrollTop = box.scrollHeight;
+  }
+}
+function handleUserUtterance(call, text){
+  if (!text.trim() || activeCall !== call) return;
+  pushMsg(call, "user", text.trim());
+  setCallStatus("Agent is thinking…");
+  setTimeout(() => {
+    if (activeCall !== call) return;
+    const reply = agentReply(call, text);
+    pushMsg(call, "agent", reply);
+    speak(call, reply);
+  }, 450);
+}
+function startTestCall(agentId){
+  const agent = agentById(agentId);
+  if (!agent) return;
+  if (state.wallet.balance <= 0) { toast("Minute balance is 0 — top up (demo) in Billing first."); currentScreen="billing"; render(); return; }
+  const call = { agent, startedAt: Date.now(), transcript: [], topics: [], stepIdx: 0, recognition: null, listening: false, timer: null };
+  activeCall = call;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  openModal(`
+    <div class="modal-head"><h3>🎙️ Test call — ${esc(agent.name)}</h3></div>
+    <div class="modal-body">
+      <div class="call-head">
+        <div class="call-avatar live">🎙️</div>
+        <div class="call-timer" id="callTimer">0:00</div>
+        <div class="call-status" id="callStatus">Connecting…</div>
+        <p class="desc" style="color:var(--muted);font-size:12.5px">Browser test call · ${agent.language==="bn-BD"?"Bangla":"English"} · ৳${RATE_BDT}/min from balance (${state.wallet.balance} min left)</p>
+      </div>
+      <div class="transcript" id="callTranscript"></div>
+      <div class="call-controls">
+        <button class="mic-btn" id="micBtn" title="${SR?"Tap and speak":"Voice input not supported in this browser"}">🎤</button>
+        <input id="callText" placeholder="${SR?"Or type your reply…":"Type your reply (voice input unavailable in this browser)…"}">
+        <button class="btn btn-primary" id="callSend">Send</button>
+        <button class="end-btn" id="endCallBtn">End call</button>
+      </div>
+      ${SR ? "" : `<p class="desc" style="color:var(--muted);font-size:12.5px;margin-top:10px">Speech recognition isn't available in this browser (try Chrome). Text chat with voice replies still works.</p>`}
+    </div>`, true);
+  call.timer = setInterval(() => {
+    const el = document.getElementById("callTimer");
+    if (el) el.textContent = fmtDur((Date.now()-call.startedAt)/1000);
+  }, 500);
+  const first = agent.firstMessage && agent.firstMessage.trim() ? agent.firstMessage.trim()
+    : (isBn(agent) ? "আসসালামু আলাইকুম! আমি কীভাবে সাহায্য করতে পারি?" : "Hello! How can I help you today?");
+  if (agent.type === "flow") { const g = (agent.steps||[]).find(s=>s.kind==="greeting"&&s.text); if (g) call.stepIdx = 1; }
+  setTimeout(() => { if (activeCall===call){ pushMsg(call,"agent",first); speak(call,first); } }, 500);
+
+  const send = () => { const inp = document.getElementById("callText"); handleUserUtterance(call, inp.value); inp.value=""; };
+  document.getElementById("callSend").onclick = send;
+  document.getElementById("callText").addEventListener("keydown", e => { if (e.key==="Enter") send(); });
+  document.getElementById("endCallBtn").onclick = () => endTestCall(call);
+  const micBtn = document.getElementById("micBtn");
+  if (SR) {
+    const rec = new SR();
+    rec.lang = agent.language; rec.interimResults = false; rec.maxAlternatives = 1;
+    call.recognition = rec;
+    rec.onresult = e => { const t = e.results[0][0].transcript; handleUserUtterance(call, t); };
+    rec.onend = () => { call.listening = false; micBtn.classList.remove("listening"); if (activeCall===call) setCallStatus("Tap the mic and speak, or type below."); };
+    rec.onerror = e => { call.listening = false; micBtn.classList.remove("listening");
+      setCallStatus(e.error==="not-allowed" ? "Microphone permission denied — type your reply instead." : "Couldn't hear that — try again or type."); };
+    micBtn.onclick = () => {
+      if (call.listening) { rec.stop(); return; }
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      try { rec.start(); call.listening = true; micBtn.classList.add("listening"); setCallStatus("Listening… speak now."); }
+      catch(e){ setCallStatus("Mic is busy — try again in a second."); }
+    };
+  } else {
+    micBtn.disabled = true; micBtn.style.opacity = .4;
+    setCallStatus("Type your reply below — the agent will answer by voice.");
+  }
+}
+function endTestCall(call){
+  if (activeCall !== call) return;
+  activeCall = null;
+  clearInterval(call.timer);
+  if (call.recognition && call.listening) { try { call.recognition.stop(); } catch(e){} }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  const durationSec = Math.max(1, Math.round((Date.now()-call.startedAt)/1000));
+  const minutes = Math.max(1, Math.ceil(durationSec/60));
+  state.wallet.balance = Math.max(0, state.wallet.balance - minutes);
+  const record = { id: uid(), agentId: call.agent.id, agentName: call.agent.name, direction: "test", number: "Browser test",
+    startedAt: call.startedAt, durationSec, status: "completed", minutes,
+    topics: call.topics, transcript: call.transcript, summary: "" };
+  record.summary = analyseCall(record).summary;
+  record.sentiment = analyseCall(record).sentiment;
+  state.calls.unshift(record);
+  persist(); closeModal(); render();
+  toast(`Call ended · ${fmtDur(durationSec)} · ${minutes} min deducted · saved to Call Logs.`);
+}
+
+/* ================= Screen binders ================= */
+const binders = {
+  dashboard(){
+    const go = (id, screen) => { const el=document.getElementById(id); if (el) el.onclick = e => { e.preventDefault(); currentScreen=screen; render(); }; };
+    go("qaBilling","billing"); go("qaBatch","batch"); go("qaLogs","logs"); go("qaTest","agents");
+    const n = document.getElementById("qaNewAgent");
+    if (n) n.onclick = () => { currentScreen="agents"; render(); openAgentEditor(null); };
+    document.querySelectorAll("[data-call]").forEach(r => r.onclick = () => openCallDetail(r.dataset.call));
+  },
+  agents(){
+    document.getElementById("newAgentBtn").onclick = () => openAgentEditor(null);
+    document.querySelectorAll("[data-test]").forEach(b => b.onclick = () => startTestCall(b.dataset.test));
+    document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openAgentEditor(agentById(b.dataset.edit)));
+    document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
+      const a = agentById(b.dataset.toggle); a.status = a.status==="active" ? "paused" : "active"; persist(); render(); });
+    document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+      const a = agentById(b.dataset.del);
+      if (confirm(`Delete agent “${a.name}”? Its past call logs stay.`)) {
+        state.agents = state.agents.filter(x=>x.id!==a.id); persist(); render(); toast("Agent deleted."); } });
+  },
+  kb(){
+    document.getElementById("newKbBtn").onclick = () => {
+      const name = document.getElementById("newKbName").value.trim();
+      if (!name) { toast("Give the knowledge base a name."); return; }
+      const kb = { id: uid(), name, entries: [], createdAt: Date.now() };
+      state.kbs.unshift(kb); openKbId = kb.id; persist(); render(); toast("Knowledge base created.");
+    };
+    document.querySelectorAll("[data-kb-open]").forEach(b => b.onclick = () => {
+      openKbId = openKbId === b.dataset.kbOpen ? null : b.dataset.kbOpen; render(); });
+    document.querySelectorAll("[data-kb-del]").forEach(b => b.onclick = () => {
+      const k = kbById(b.dataset.kbDel);
+      if (confirm(`Delete knowledge base “${k.name}” and its ${k.entries.length} entries?`)) {
+        state.kbs = state.kbs.filter(x=>x.id!==k.id);
+        state.agents.forEach(a=>{ if (a.kbId===k.id) a.kbId=""; });
+        if (openKbId===k.id) openKbId=null;
+        persist(); render(); toast("Knowledge base deleted."); } });
+    const addBtn = document.getElementById("addEntryBtn");
+    if (addBtn) addBtn.onclick = () => {
+      const title = document.getElementById("entry-title").value.trim();
+      const content = document.getElementById("entry-content").value.trim();
+      if (!title || !content) { toast("Entry needs both a title and content."); return; }
+      kbById(openKbId).entries.push({ id: uid(), title, content });
+      persist(); render(); toast("Entry added.");
+    };
+    document.querySelectorAll("[data-entry-del]").forEach(b => b.onclick = () => {
+      const [kbId, entryId] = b.dataset.entryDel.split(":");
+      const k = kbById(kbId); k.entries = k.entries.filter(e=>e.id!==entryId);
+      persist(); render(); });
+    document.querySelectorAll("[data-entry-edit]").forEach(b => b.onclick = () => {
+      const [kbId, entryId] = b.dataset.entryEdit.split(":");
+      const k = kbById(kbId), e = k.entries.find(x=>x.id===entryId);
+      openModal(`
+        <div class="modal-head"><h3>Edit entry</h3><button class="x-btn" data-close>✕</button></div>
+        <div class="modal-body"><div class="form-grid">
+          <div class="field full"><label>Title</label><input id="ee-title" value="${esc(e.title)}"></div>
+          <div class="field full"><label>Content</label><textarea id="ee-content" style="min-height:130px">${esc(e.content)}</textarea></div>
+        </div></div>
+        <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button>
+        <button class="btn btn-primary" id="eeSave">Save entry</button></div>`);
+      document.getElementById("eeSave").onclick = () => {
+        e.title = document.getElementById("ee-title").value.trim() || e.title;
+        e.content = document.getElementById("ee-content").value.trim() || e.content;
+        closeModal(); persist(); render(); toast("Entry updated.");
+      };
+    });
+  },
+  numbers(){
+    document.getElementById("addNumberBtn").onclick = () => {
+      const label = document.getElementById("num-label").value.trim();
+      const number = document.getElementById("num-number").value.trim();
+      const agentId = document.getElementById("num-agent").value;
+      if (!label || !number) { toast("Add a label and a phone number."); return; }
+      state.numbers.unshift({ id: uid(), label, number, agentId, status: "pending provider", createdAt: Date.now() });
+      persist(); render(); toast("Number saved — pending provider connection.");
+    };
+    document.querySelectorAll("[data-num-del]").forEach(b => b.onclick = () => {
+      state.numbers = state.numbers.filter(n=>n.id!==b.dataset.numDel); persist(); render(); });
+  },
+  batch(){
+    document.getElementById("createCampaignBtn").onclick = () => {
+      const name = document.getElementById("camp-name").value.trim();
+      const agentId = document.getElementById("camp-agent").value;
+      const numbers = document.getElementById("camp-numbers").value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+      if (!name) { toast("Give the campaign a name."); return; }
+      if (!agentId) { toast("Create an agent first."); return; }
+      if (!numbers.length) { toast("Paste at least one phone number."); return; }
+      state.campaigns.unshift({ id: uid(), name, agentId, agentName: agentById(agentId).name,
+        status: "pending", createdAt: Date.now(),
+        results: numbers.map(n => ({ number: n, status: "pending", durationSec: 0, minutes: 0 })) });
+      persist(); render(); toast("Campaign created — run the simulation when ready.");
+    };
+    document.querySelectorAll("[data-campaign-run]").forEach(b => b.onclick = () => runCampaign(b.dataset.campaignRun));
+    document.querySelectorAll("[data-campaign-del]").forEach(b => b.onclick = () => {
+      if (runningCampaign === b.dataset.campaignDel) { toast("That campaign is running — wait for it to finish."); return; }
+      state.campaigns = state.campaigns.filter(c=>c.id!==b.dataset.campaignDel); persist(); render(); });
+  },
+  logs(){
+    document.querySelectorAll("[data-call]").forEach(r => r.onclick = e => {
+      if (e.target.closest("[data-analyse]")) return;
+      openCallDetail(r.dataset.call); });
+    document.querySelectorAll("[data-analyse]").forEach(b => b.onclick = () => {
+      analysisCallId = b.dataset.analyse; currentScreen = "analysis"; render(); });
+  },
+  analysis(){
+    const sel = document.getElementById("analysisSelect");
+    if (sel) sel.onchange = () => { analysisCallId = sel.value; render(); };
+  },
+  billing(){
+    document.querySelectorAll("[data-topup]").forEach(b => b.onclick = () => {
+      const mins = Number(b.dataset.topup);
+      state.wallet.balance += mins; persist(); render();
+      toast(`Demo top-up: +${mins} minutes added. No real payment taken.`); });
+  }
+};
+
+/* ================= Init ================= */
+if (window.speechSynthesis) speechSynthesis.getVoices();   // warm up voice list
+state = loadLocal();
+renderAuth(); render();
+if (auth) onAuthStateChanged(auth, u => { onUser(u); });
+</script>
+</body>
+</html>

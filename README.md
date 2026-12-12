@@ -2,7 +2,19 @@
 
 A product-led plan and working prototype for a **Bangla-first Voice AI platform** for Bangladeshi businesses: AI phone agents that answer calls, qualify leads, book appointments, and follow up, in the language customers actually speak.
 
-This repository holds the product documentation behind the build: a complete PRD, a business plan, and the cost model. The interactive platform prototype (dashboard, agent builder, knowledge base, batch calling, call logs, post-call analysis, billing) runs as a hosted app with a server layer, so it cannot be exported to a single HTML file; this repo therefore contains the full product spec and business case rather than the app bundle.
+This repository holds the product documentation behind the build — a complete PRD, a business plan, and the cost model — plus the platform itself: a static build of the full app (dashboard, agent builder, knowledge base, batch calling, call logs, post-call analysis, billing) in [`app/index.html`](app/index.html).
+
+## Live platform
+
+**The platform is live at [yeasinahammed.com/voiceai](https://yeasinahammed.com/voiceai/).**
+
+The static build in `app/index.html` is the same app that runs there:
+
+- **Google sign-in** with per-user data saved in **Firestore**, so agents, knowledge bases, and call logs persist between visits
+- **Browser test calls**: talk to your agent through the microphone, with text-to-speech replies in Bangla and English, driven from the saved agent prompt and knowledge base
+- Dashboard, simple + Flow Builder agent creation, knowledge base, phone numbers, batch calls, call logs, post-call analysis, and billing by minutes
+
+One honest limit: **real phone and batch calling still need a telephony provider connection**, so outbound/inbound phone calls are simulations for now. Browser test calls are real. Connecting a telephony provider is the next milestone.
 
 ## Why Bangla voice AI
 
@@ -22,6 +34,7 @@ Most voice-AI tooling is built for English. Bangladesh runs on Bangla phone call
 
 | File | What it is |
 | --- | --- |
+| `app/index.html` | The platform itself: static build live at [yeasinahammed.com/voiceai](https://yeasinahammed.com/voiceai/) — Google sign-in, Firestore persistence, browser test calls (mic + TTS, Bangla/English) |
 | `docs/prd.html` | Complete Product Requirements Document (44 pages, ~200 ID'd requirements, FR-A to FR-T): agents, flow builder, knowledge base, telephony, batch calls, analysis, billing, roles, API |
 | `docs/prd-outline.md` | PRD outline |
 | `docs/prd-addendum-v1.1.html` | PRD Addendum v1.1: API rules, web-call finish reasons and error cases, knowledge-base vector backends, Flow Builder warnings |
@@ -37,15 +50,16 @@ Most voice-AI tooling is built for English. Bangladesh runs on Bangla phone call
 - **Guardrails against hallucination**: agents answer from the knowledge base and retrieved business data, with explicit fallback behaviour.
 - **Honest unit economics**: the cost model compares provider stacks per minute against market pricing before any build commitment.
 
-## Tech stack (prototype)
+## Tech stack (live build)
 
-- Hosted web app: dashboard, agent builder (simple + flow), knowledge base, phone numbers, batch calls, call logs, post-call analysis, billing
-- Bangla test calls driven from the saved agent prompt and knowledge base
-- Telephony provider integration is the next milestone; batch runs are simulations until a provider is connected
+- Static single-file web app (`app/index.html`): dashboard, agent builder (simple + flow), knowledge base, phone numbers, batch calls, call logs, post-call analysis, billing
+- Google sign-in (Firebase Auth) and Firestore for per-user persistence
+- Browser test calls with microphone input and text-to-speech replies in Bangla and English, driven from the saved agent prompt and knowledge base
+- Telephony provider integration is the next milestone; real phone/batch calls are simulations until a provider is connected
 
 ## Status
 
-Prototype built and clickable end to end. Product documentation complete. Next steps: connect a telephony provider for real calls, pilot with first businesses, and finalise a single unified cost model.
+Platform live at [yeasinahammed.com/voiceai](https://yeasinahammed.com/voiceai/) and clickable end to end. Product documentation complete. Next steps: connect a telephony provider for real calls, pilot with first businesses, and finalise a single unified cost model.
 
 ---
 
