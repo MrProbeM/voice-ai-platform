@@ -1,0 +1,290 @@
+{
+ "fx": 125.0,
+ "stacks": {
+  "A_twilio": {
+   "stt": 0.0092,
+   "llm": 0.003,
+   "tts": 0.06,
+   "telephony": 0.056,
+   "infra": 0.008
+  },
+  "A_local": {
+   "stt": 0.0078,
+   "llm": 0.003,
+   "tts": 0.03,
+   "telephony": 0.016,
+   "infra": 0.008
+  },
+  "B_local": {
+   "realtime": 0.03,
+   "tools": 0.005,
+   "telephony": 0.016,
+   "infra": 0.008
+  },
+  "B_flagship_twilio": {
+   "realtime": 0.096,
+   "tools": 0.005,
+   "telephony": 0.056,
+   "infra": 0.008
+  },
+  "C_own": {
+   "gpu": 0.004,
+   "telephony": 0.016,
+   "infra": 0.008
+  }
+ },
+ "stack_totals": {
+  "A_twilio": {
+   "usd": 0.1362,
+   "bdt": 17.02
+  },
+  "A_local": {
+   "usd": 0.0648,
+   "bdt": 8.1
+  },
+  "B_local": {
+   "usd": 0.059,
+   "bdt": 7.38
+  },
+  "B_flagship_twilio": {
+   "usd": 0.165,
+   "bdt": 20.62
+  },
+  "C_own": {
+   "usd": 0.028,
+   "bdt": 3.5
+  }
+ },
+ "web_only": {
+  "usd": 0.0488,
+  "bdt": 6.1
+ },
+ "price_blended": 12.0,
+ "var_bdt": 8.1,
+ "contribution": 3.9,
+ "fixed_monthly": 600000,
+ "scenarios": {
+  "10000": {
+   "minutes": 10000,
+   "revenue": 120000.0,
+   "variable": 81000,
+   "gross": 39000.0,
+   "fixed": 600000,
+   "net": -561000.0
+  },
+  "50000": {
+   "minutes": 50000,
+   "revenue": 600000.0,
+   "variable": 405000,
+   "gross": 195000.0,
+   "fixed": 600000,
+   "net": -405000.0
+  },
+  "200000": {
+   "minutes": 200000,
+   "revenue": 2400000.0,
+   "variable": 1620000,
+   "gross": 780000.0,
+   "fixed": 600000,
+   "net": 180000.0
+  }
+ },
+ "scenarios_with_fees": {
+  "50000": {
+   "minutes": 50000,
+   "revenue": 900000.0,
+   "variable": 405000,
+   "gross": 495000.0,
+   "fixed": 600000,
+   "net": -105000.0
+  },
+  "200000": {
+   "minutes": 200000,
+   "revenue": 2700000.0,
+   "variable": 1620000,
+   "gross": 1080000.0,
+   "fixed": 600000,
+   "net": 480000.0
+  }
+ },
+ "be_minutes_only": 153846,
+ "be_with_fees": 76923,
+ "platform_fee_rev": 300000,
+ "team": [
+  [
+   "Founder / Product Manager (Yeasin)",
+   0,
+   "Nijer somoy; salary hisabe dhora hoyni"
+  ],
+  [
+   "Senior backend / voice engineer (WebRTC, SIP)",
+   180000,
+   "Dhaka senior band 1,60,000-2,10,000"
+  ],
+  [
+   "ML / voice engineer (STT-TTS tuning)",
+   150000,
+   "Mid-senior band"
+  ],
+  [
+   "Frontend developer (dashboard)",
+   100000,
+   "Mid-level band"
+  ],
+  [
+   "Sales + customer support (1 jon)",
+   60000,
+   "Part-time theke full-time"
+  ],
+  [
+   "Office, device, misc",
+   30000,
+   ""
+  ],
+  [
+   "Cloud fixed + tools (GitHub, monitoring, domain)",
+   50000,
+   "Variable API khoroch alada"
+  ],
+  [
+   "Accounting, legal, compliance retainer",
+   30000,
+   ""
+  ]
+ ],
+ "team_total": 600000,
+ "phases": {
+  "phase0": {
+   "name": "Phase 0 - Validation (week 1-2)",
+   "items": [
+    [
+     "API credit + test call",
+     15000
+    ],
+    [
+     "Landing page + domain",
+     10000
+    ],
+    [
+     "Customer interview + travel",
+     10000
+    ],
+    [
+     "Misc",
+     5000
+    ]
+   ]
+  },
+  "phase1": {
+   "name": "Phase 1 - MVP (week 3-8)",
+   "items": [
+    [
+     "2 developer, 2 mash (lean/contract mix)",
+     500000
+    ],
+    [
+     "API + telephony test budget",
+     60000
+    ],
+    [
+     "Cloud infra",
+     40000
+    ],
+    [
+     "Design + misc",
+     30000
+    ]
+   ]
+  },
+  "phase2": {
+   "name": "Phase 2 - Pilot SaaS (month 3-6)",
+   "items": [
+    [
+     "Team burn, 4 mash x 6,00,000",
+     2400000
+    ],
+    [
+     "SIP route setup + legal + RJSC/trade licence",
+     300000
+    ],
+    [
+     "Sales + PoC delivery support",
+     200000
+    ]
+   ]
+  },
+  "phase3_reserve": {
+   "name": "Phase 3 reserve - nijer Bangla model (month 7-12, shorto sapekkhe)",
+   "items": [
+    [
+     "Voice data collection + annotation (200-300 hour)",
+     1200000
+    ],
+    [
+     "GPU training + inference (6 mash)",
+     900000
+    ],
+    [
+     "ML team uplift + misc",
+     500000
+    ]
+   ]
+  }
+ },
+ "phase_totals": {
+  "phase0": 40000,
+  "phase1": 630000,
+  "phase2": 2900000,
+  "phase3_reserve": 2600000
+ },
+ "total_12m": 6170000,
+ "setup": [
+  [
+   "RJSC Pvt Ltd (authorised capital 10 lakh) + stamps",
+   16000
+  ],
+  [
+   "Trade licence (Dhaka, IT/services) + TIN/BIN",
+   12000
+  ],
+  [
+   "Lawyer + professional filing fee",
+   30000
+  ],
+  [
+   "Trademark filing (1 class)",
+   10000
+  ],
+  [
+   "Bank account + seal + misc",
+   7000
+  ]
+ ],
+ "setup_total": 75000,
+ "verbex": [
+  [
+   "Basic",
+   1000,
+   100,
+   10.0
+  ],
+  [
+   "Advance",
+   2000,
+   235,
+   8.5
+  ],
+  [
+   "Professional",
+   5000,
+   628,
+   8.0
+  ],
+  [
+   "Enterprise (20,000+ min/mash)",
+   null,
+   null,
+   null
+  ]
+ ]
+}

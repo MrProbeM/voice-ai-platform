@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice AI Platform PRD - Product Requirements Document</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body { margin: 0; font-family: 'Noto Sans Bengali', 'Liberation Sans', 'Noto Sans', sans-serif; color: #1f2937; font-size: 10pt; line-height: 1.44; }
+.page { min-height: 296mm; padding: 1.35cm 1.7cm 1.55cm 1.7cm; position: relative; break-after: page; }
+.page:last-child { break-after: auto; }
+h1 { font-size: 26pt; line-height: 1.25; color: #14335c; margin: 0 0 5mm 0; }
+h2 { font-size: 15pt; color: #14335c; margin: 0 0 3.5mm 0; line-height: 1.35; border-bottom: 2.2pt solid #14335c; padding-bottom: 2mm; }
+h3 { font-size: 11pt; color: #14335c; margin: 4.5mm 0 1.8mm 0; }
+h4 { font-size: 10pt; color: #14335c; margin: 3.5mm 0 1.2mm 0; }
+p { margin: 0 0 2.6mm 0; }
+ul, ol { margin: 0 0 2.6mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 1.1mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm 0; font-size: 8.9pt; line-height: 1.33; }
+th { background: #14335c; color: #fff; text-align: left; padding: 1.3mm 1.9mm; font-weight: 700; }
+td { padding: 1.05mm 1.9mm; border-bottom: 0.4pt solid #d1d5db; vertical-align: top; }
+tr.alt td { background: #f3f6fa; }
+td.num, th.num { text-align: right; }
+.total td { font-weight: 700; background: #e8eef5; border-top: 1.2pt solid #14335c; }
+code { font-family: 'Liberation Mono', monospace; font-size: 8.6pt; background: #eef2f7; padding: 0 1mm; }
+.verdict { background: #fdf3f3; border: 1pt solid #b91c1c; border-left: 4pt solid #b91c1c; padding: 3.5mm 4.5mm; margin: 3.5mm 0; }
+.keybox { background: #eef6f5; border: 1pt solid #0f766e; border-left: 4pt solid #0f766e; padding: 3.5mm 4.5mm; margin: 3.5mm 0; }
+.notebox { background: #f3f6fa; border-left: 4pt solid #14335c; padding: 3mm 4.5mm; margin: 3.5mm 0; }
+.verdict p, .keybox p, .notebox p { margin-bottom: 1.8mm; }
+.verdict p:last-child, .keybox p:last-child, .notebox p:last-child { margin-bottom: 0; }
+.kicker { font-size: 10pt; letter-spacing: 0.12em; color: #0f766e; font-weight: 700; margin-bottom: 4mm; }
+.subtitle { font-size: 12.5pt; color: #374151; line-height: 1.5; }
+.meta { color: #6b7280; font-size: 9pt; margin-top: 6mm; }
+.bigstats { display: flex; gap: 3.5mm; margin: 4.5mm 0; }
+.stat { flex: 1; border: 0.6pt solid #d1d5db; border-top: 3pt solid #14335c; padding: 3mm; }
+.stat .v { font-size: 15pt; font-weight: 700; color: #14335c; line-height: 1.2; }
+.stat .l { font-size: 8.5pt; color: #4b5563; margin-top: 1mm; line-height: 1.4; }
+.footer { position: absolute; bottom: 1cm; left: 1.7cm; right: 1.7cm; display: flex; justify-content: space-between; font-size: 8pt; color: #9ca3af; border-top: 0.4pt solid #e5e7eb; padding-top: 1.3mm; }
+.small { font-size: 8.8pt; color: #4b5563; }
+.req { font-weight: 700; color: #14335c; white-space: nowrap; }
+.pill { display: inline-block; font-size: 8.4pt; font-weight: 700; padding: 0.2mm 1.8mm; border-radius: 2mm; color: #fff; }
+.toc td { padding-top: 0.62mm; padding-bottom: 0.62mm; }
+table.toc { font-size: 8.5pt; line-height: 1.28; }
+.tight { line-height: 1.40; }
+.tight p { margin-bottom: 1.7mm; }
+.tight h3 { margin-top: 3mm; }
+.tight h4 { margin-top: 2.4mm; }
+.tight td { padding-top: 0.85mm; padding-bottom: 0.85mm; }
+.tight table { line-height: 1.29; margin-bottom: 2.2mm; }
+.tight .toc td { padding-top: 0.62mm; padding-bottom: 0.62mm; }
+.tight h2 { margin-bottom: 2.5mm; }
+.tight { padding-top: 1.15cm; }
+.tight .notebox { padding-top: 2.2mm; padding-bottom: 2.2mm; }
+.tight2 { line-height: 1.32; }
+.tight2 table { line-height: 1.24; }
+.mvp { background: #0f766e; } .v1 { background: #14335c; } .v2 { background: #7c3aed; } .must { background: #b91c1c; }
+.arch { display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0; }
+.arch .box { border: 0.8pt solid #14335c; background: #f3f6fa; padding: 2.2mm 2.6mm; font-size: 8.6pt; flex: 1 1 30%; }
+.arch .box b { color: #14335c; display: block; font-size: 9.2pt; }
+.arch .arrow { align-self: center; color: #0f766e; font-weight: 700; flex: 0 0 auto; }
+.pipe { display: flex; align-items: stretch; gap: 1.6mm; margin: 3mm 0; }
+.pipe .step { flex: 1; background: #14335c; color: #fff; padding: 2.4mm; font-size: 8.4pt; text-align: center; }
+.pipe .step b { display: block; font-size: 9.4pt; }
+.pipe .arr { align-self: center; color: #14335c; font-weight: 700; }
+section, figure, table, .verdict, .keybox, .notebox, .stat { break-inside: avoid; page-break-inside: avoid; }
+.toc td { border-bottom: 0.4pt dotted #c7cedb; }
+</style>
+</head>
+<body>
+<!-- PAGE 1: COVER -->
+<div class="page">
+<div class="kicker">PRODUCT REQUIREMENTS DOCUMENT (PRD) - V1.0</div>
+<h1>Voice AI Platform:<br>সম্পূর্ণ Product<br>Requirements Document</h1>
+<p class="subtitle">Verbex-এর site, solution page আর সম্পূর্ণ documentation পড়ে তৈরি parity PRD. প্রতিটা documented feature - Simple Agent, Flow Builder-এর 9টি node, Tools, Knowledge Base, Telephony, Batch Call, Post-Call Analysis, Webhooks, Billing, RBAC, WAF, KMS আর API v3 - ধরে ধরে requirement লেখা হয়েছে, যাতে development-এর সময় কোনো module miss না যায়.</p>
+<div class="keybox">
+<p><strong>এই PRD-র প্রতিশ্রুতি:</strong> Appendix A-তে Verbex docs-এর প্রতিটা page-এর বিপরীতে এই PRD-র section মিলিয়ে দেওয়া আছে. কোনো feature বাদ পড়েছে কিনা, ওই checklist দেখেই যাচাই করা যাবে. যা Verbex-এ আছে কিন্তু আমাদের phase অনুযায়ী পরে আসবে, সেটাও বাদ না দিয়ে V2 হিসেবে চিহ্নিত করা হয়েছে.</p>
+</div>
+<div class="bigstats">
+<div class="stat"><div class="v">20টি</div><div class="l">Functional module (FR-A থেকে FR-T), প্রতিটিতে ID-যুক্ত requirement</div></div>
+<div class="stat"><div class="v">9টি</div><div class="l">Flow Builder node - প্রতিটার আলাদা পূর্ণাঙ্গ specification</div></div>
+<div class="stat"><div class="v">3টি</div><div class="l">Release ধাপ - MVP, V1 (parity core), V2 (নিজের বাংলা model)</div></div>
+</div>
+<h3>Document control</h3>
+<table>
+<tr><th style="width:26%">বিষয়</th><th>বিবরণ</th></tr>
+<tr><td>Product</td><td>বাংলা-first Voice AI Platform (working name পরে ঠিক হবে; এই PRD-তে "Platform" বলা হয়েছে)</td></tr>
+<tr class="alt"><td>Owner</td><td>Yeasin Ahammed - Founder / Product Manager</td></tr>
+<tr><td>Version</td><td>1.0 - 10 December 2026 (development শুরু করার baseline)</td></tr>
+<tr class="alt"><td>ভিত্তি (source)</td><td>https://verbex.ai/ এবং https://docs.verbex.ai/ - llms.txt index-এর সব page (10 Dec 2026-এ পড়া). URL তালিকা Appendix C-তে.</td></tr>
+<tr><td>সঙ্গী document</td><td>Voice AI Business Plan (pricing 12 টাকা/min blended, setup fee 50,000-1,50,000 টাকা, platform fee 20,000 টাকা/মাস/client, 12 মাসের lean budget 61,70,000 টাকা) এবং Voice AI Cost Model (Excel). এই PRD-র phase আর ওই plan-এর phase একই.</td></tr>
+<tr class="alt"><td>ভাষা নীতি</td><td>PRD বাংলায় লেখা. Technical term, field name, API path আর default value ইংরেজিতে রাখা হয়েছে, কারণ developer-রা Verbex docs-এর সঙ্গে মিলিয়ে কাজ করবেন.</td></tr>
+</table>
+<p class="meta">সতর্কতা: Verbex একটি live product, তাদের docs বদলায়. এই PRD 10 December 2026-এর docs অনুযায়ী লেখা. Development চলাকালে প্রতি sprint-এ Appendix A-র checklist একবার করে re-check করতে হবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 1</span></div>
+</div>
+<!-- PAGE 2: TOC + HOW TO USE -->
+<div class="page tight">
+<h2>সূচিপত্র</h2>
+<table class="toc">
+<tr><td>কীভাবে এই PRD পড়বেন</td><td class="num">2</td></tr>
+<tr><td>1. পণ্যের সারসংক্ষেপ - vision, সমস্যা, goal, success metric</td><td class="num">3</td></tr>
+<tr><td>2. ব্যবহারকারী, persona আর role</td><td class="num">4</td></tr>
+<tr><td>3. Use case আর industry solution</td><td class="num">4-5</td></tr>
+<tr><td>4. Scope আর release plan - MVP, V1, V2</td><td class="num">6</td></tr>
+<tr><td>5. System architecture আর voice pipeline</td><td class="num">7-9</td></tr>
+<tr><td>6. Functional requirements (FR-A থেকে FR-T)</td><td class="num">10-37</td></tr>
+<tr><td>&nbsp;&nbsp;FR-A Workspace, Organization, Profile</td><td class="num">10</td></tr>
+<tr><td>&nbsp;&nbsp;FR-B Agent management, template, version control</td><td class="num">11</td></tr>
+<tr><td>&nbsp;&nbsp;FR-C Simple Agent আর prompt system</td><td class="num">12</td></tr>
+<tr><td>&nbsp;&nbsp;FR-D Flow Builder (settings, 9 node, edge, variable)</td><td class="num">13-21</td></tr>
+<tr><td>&nbsp;&nbsp;FR-E Knowledge Base (RAG)</td><td class="num">22</td></tr>
+<tr><td>&nbsp;&nbsp;FR-F Tools - built-in, custom, Make, Zapier</td><td class="num">23-24</td></tr>
+<tr><td>&nbsp;&nbsp;FR-G Agent configuration আর advanced settings</td><td class="num">25-26</td></tr>
+<tr><td>&nbsp;&nbsp;FR-H Dynamic data &nbsp;|&nbsp; FR-I Testing</td><td class="num">27</td></tr>
+<tr><td>&nbsp;&nbsp;FR-J Telephony আর phone number</td><td class="num">28</td></tr>
+<tr><td>&nbsp;&nbsp;FR-K Outbound call আর Batch Call</td><td class="num">29</td></tr>
+<tr><td>&nbsp;&nbsp;FR-L Channel - web call, sharing, app/IoT</td><td class="num">30</td></tr>
+<tr><td>&nbsp;&nbsp;FR-M Call log, recording, monitoring</td><td class="num">31</td></tr>
+<tr><td>&nbsp;&nbsp;FR-N Post-Call Analysis</td><td class="num">32</td></tr>
+<tr><td>&nbsp;&nbsp;FR-O Webhook</td><td class="num">33</td></tr>
+<tr><td>&nbsp;&nbsp;FR-P Public API v3</td><td class="num">34</td></tr>
+<tr><td>&nbsp;&nbsp;FR-Q Billing, usage, minute, invoice</td><td class="num">35</td></tr>
+<tr><td>&nbsp;&nbsp;FR-R RBAC &nbsp;|&nbsp; FR-S WAF &nbsp;|&nbsp; FR-T KMS ও security</td><td class="num">36-37</td></tr>
+<tr><td>7. Data model</td><td class="num">38</td></tr>
+<tr><td>8. Non-functional requirements (NFR)</td><td class="num">39</td></tr>
+<tr><td>9. Compliance - বাংলাদেশ, privacy, consent, AI disclosure</td><td class="num">39</td></tr>
+<tr><td>10. Analytics ও observability &nbsp;|&nbsp; 11. Edge case</td><td class="num">40</td></tr>
+<tr><td>12. Acceptance criteria ও QA plan</td><td class="num">41</td></tr>
+<tr><td>13. Risk, dependency আর open decision</td><td class="num">41</td></tr>
+<tr><td>Appendix A - Verbex coverage checklist</td><td class="num">42-43</td></tr>
+<tr><td>Appendix B - Glossary &nbsp;|&nbsp; Appendix C - Source</td><td class="num">44</td></tr>
+</table>
+<h3>কীভাবে এই PRD পড়বেন</h3>
+<p><strong>Requirement ID:</strong> প্রতিটা requirement-এর ID আছে, যেমন <span class="req">FR-D-014</span> - FR = module, মাঝের অক্ষর = module code, শেষের সংখ্যা = ক্রমিক নম্বর. Bug, test case ও sprint ticket-এ সবসময় এই ID ব্যবহার হবে. ID বদলাবে না; বাদ গেলে "Deprecated" থেকে যাবে.</p>
+<p><strong>Priority (MoSCoW):</strong> <span class="pill must">Must</span> না হলে release হবে না. <strong>Should</strong> - জরুরি, তবে workaround থাকলে চলবে. <strong>Could</strong> - সময় থাকলে.</p>
+<p><strong>Phase:</strong> <span class="pill mvp">MVP</span> Phase 1 (সপ্তাহ 3-8) &nbsp;<span class="pill v1">V1</span> Phase 2 (মাস 3-6) &nbsp;<span class="pill v2">V2</span> Phase 3 (মাস 7-12, শর্তসাপেক্ষ). Phase ছাড়া কোনো requirement-এর কাজ শুরু হবে না.</p>
+<p><strong>Acceptance criteria:</strong> প্রতিটা module-এর শেষে "Acceptance" অংশে যাচাইয়ের শর্ত দেওয়া আছে; QA ওই শর্ত দিয়েই sign-off দেবে. Verbex docs-এর সংখ্যা (default, limit, range) হুবহু রাখা হয়েছে, যাতে developer-কে আবার docs খুঁজতে না হয়.</p>
+<div class="notebox"><p><strong>একটা সৎ কথা:</strong> এই PRD Verbex-parity লক্ষ্য করে লেখা - সব feature-ই থাকবে, কিন্তু একসঙ্গে না. MVP-তে শুধু একটা niche (telephone survey) চালানোর মতো অংশটুকু আসবে; বাকি সব V1 ও V2-তে (Section 4).</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 2</span></div>
+</div>
+<!-- PAGE 3: PRODUCT SUMMARY -->
+<div class="page tight">
+<h2>1. পণ্যের সারসংক্ষেপ</h2>
+<h3>1.1 Vision</h3>
+<p>বাংলাদেশের business-গুলো যেন কোড না লিখেই এমন Voice AI agent চালাতে পারে, যে মানুষের মতো বাংলায় কথা বলে, তথ্য নেয়, system-এ কাজ শেষ করে, আর প্রতিটা call-এর হিসাব নিজে থেকে তৈরি করে দেয়. Verbex যেটা করেছে, আমরা সেটাই করব - তবে শুরুতে একটা niche-এ গভীরভাবে, পরে platform হিসেবে.</p>
+
+<h3>1.2 সমস্যাটা কী</h3>
+<ul>
+<li>বাংলাদেশে call center ও field survey-এর খরচ বাড়ছে, কিন্তু মান ওঠানামা করে - একই script-এ 20 জন operator 20 রকমভাবে কথা বলে.</li>
+<li>কম শিক্ষিত ব্যবহারকারী app বা form ব্যবহার করতে পারে না, কিন্তু phone-এ কথা বলতে পারে. iFarmer-এর farmer survey-ই তার প্রমাণ.</li>
+<li>Global platform (Vapi, Retell) বাংলায় দুর্বল, telephony বাংলাদেশে expensive, আর support স্থানীয় না.</li>
+<li>Verbex আছে, কিন্তু দাম ও positioning সবার জন্য না. Survey, clinic, microfinance-এর মতো নির্দিষ্ট কাজে গভীর, সস্তা ও স্থানীয় বিকল্পের জায়গা খালি আছে.</li>
+</ul>
+<h3>1.3 Goal</h3>
+<table>
+<tr><th style="width:8%">#</th><th>Goal</th><th style="width:30%">মাপার উপায়</th></tr>
+<tr><td>G1</td><td>একজন non-technical operations manager 30 মিনিটে নিজে একটি survey agent বানিয়ে live করতে পারবে</td><td>Usability test, 5 জনের মধ্যে 4 জন সফল</td></tr>
+<tr class="alt"><td>G2</td><td>বাংলা telephony call-এ মানুষের মতো অভিজ্ঞতা: কম latency, natural barge-in, সঠিক সংখ্যা ও নাম শোনা</td><td>Section 8-এর latency ও WER target</td></tr>
+<tr><td>G3</td><td>প্রতিটা call শেষে structured data (PCA) এমনভাবে পাওয়া যাবে, যাতে client Excel খুললেই report পায়</td><td>PCA field accuracy 90%+ (sample audit)</td></tr>
+<tr class="alt"><td>G4</td><td>প্রতি মিনিটের খরচ এমন জায়গায় নামানো, যাতে 12 টাকা/min blended দামে margin থাকে</td><td>Cost model: local SIP-এ 8.10 টাকা, নিজের model-এ 3.50 টাকা</td></tr>
+<tr><td>G5</td><td>Verbex-parity: client Verbex থেকে migrate করতে চাইলে feature gap যেন বাধা না হয়</td><td>Appendix A checklist 100% mapped</td></tr>
+</table>
+<h3>1.4 Non-goal (এখন করব না)</h3>
+<ul>
+<li>নিজের foundation LLM বানানো না. LLM বাইরের provider থেকেই আসবে; নিজের কাজ শুধু বাংলা STT/TTS (V2-তে).</li>
+<li>MVP-তে Japanese language না. Verbex-এ English, Bangla, Japanese আছে; আমাদের order: Bangla, English, তারপর V2-তে Japanese বিবেচনা.</li>
+<li>MVP-তে hardware/IoT voice UI না. এটা V2 roadmap-এ থাকবে; প্রথম client-দের দরকার phone call.</li>
+<li>General chatbot বা text chat product না. শুধু voice.</li>
+<li>নিজের telephony carrier হওয়া না. SIP trunk partner দিয়েই চলবে.</li>
+</ul>
+<h3>1.5 Success metric (প্রথম 12 মাস)</h3>
+<table>
+<tr><th>Metric</th><th class="num">MVP শেষে</th><th class="num">V1 শেষে</th><th class="num">V2 শেষে</th></tr>
+<tr><td>Paying client</td><td class="num">1-2 (paid PoC)</td><td class="num">5-7</td><td class="num">12-15</td></tr>
+<tr class="alt"><td>মাসে billable minute</td><td class="num">2,000</td><td class="num">20,000</td><td class="num">76,923+ (break-even)</td></tr>
+<tr><td>Call completion rate (survey)</td><td class="num">55%</td><td class="num">65%</td><td class="num">70%</td></tr>
+<tr class="alt"><td>Agent containment (human ছাড়া শেষ)</td><td class="num">60%</td><td class="num">75%</td><td class="num">80%</td></tr>
+<tr><td>প্রতি মিনিটে variable cost (BDT)</td><td class="num">17.02 (Twilio)</td><td class="num">8.10 (local SIP)</td><td class="num">3.50 (নিজের model)</td></tr>
+</table>
+<p class="small">সংখ্যাগুলো Business Plan-এর model থেকে নেওয়া (Stack A 17.02, A-Local 8.10, C নিজের model 3.50 টাকা/min; break-even 76,923 min/মাস). PRD আর Business Plan-এর সংখ্যা যেন আলাদা না হয়, সেটাই নিয়ম.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 3</span></div>
+</div>
+<!-- PAGE 4: PERSONAS + USE CASES 1 -->
+<div class="page">
+<h2>2. ব্যবহারকারী, persona আর role</h2>
+<table>
+<tr><th style="width:22%">Persona</th><th>কে, কী চায়</th><th style="width:26%">মূল কাজ platform-এ</th></tr>
+<tr><td><strong>Operations Manager</strong> (primary)</td><td>Research firm, MFI বা clinic-এর ops প্রধান. কোড জানে না. চায় আজকেই campaign চালু হোক.</td><td>Agent বানানো, batch call পাঠানো, PCA report দেখা</td></tr>
+<tr class="alt"><td><strong>Conversation Designer</strong></td><td>Client-এর team বা আমাদের team-এর script লেখে এমন মানুষ. Prompt আর flow নিয়ে কাজ করে.</td><td>Flow Builder, prompt, KB, fine-tuning example</td></tr>
+<tr><td><strong>Developer / Integrator</strong></td><td>Client-এর IT বা আমাদের partner developer. CRM/ERP-র সঙ্গে জোড়া লাগায়.</td><td>API key, custom tool, webhook, API v3</td></tr>
+<tr class="alt"><td><strong>Call Analyst / QA</strong></td><td>Call শুনে মান যাচাই করে, ভুল ধরিয়ে দেয়.</td><td>Call log, recording, transcript, PCA result</td></tr>
+<tr><td><strong>Finance / Admin</strong></td><td>Minute কেনে, invoice মেলায়, workspace-এ minute ভাগ করে.</td><td>Billing, usage, invoice, minute allocation</td></tr>
+<tr class="alt"><td><strong>Organization Owner</strong></td><td>সব ক্ষমতা. Role বানায়, member যোগ করে, security policy ঠিক করে.</td><td>RBAC, WAF, KMS, organization settings</td></tr>
+<tr><td><strong>Caller (শেষ ব্যবহারকারী)</strong></td><td>কৃষক, রোগী, customer, driver. অনেকেই smartphone ব্যবহারে দুর্বল. শুধু কথা বলবে.</td><td>কিছুই শিখতে হবে না - এটাই মূল design শর্ত</td></tr>
+<tr class="alt"><td><strong>Human Agent</strong></td><td>AI থেকে transfer পেয়ে call ধরে. Context আগে থেকে পেতে চায়.</td><td>Warm transfer-এ summary ও transcript পাওয়া</td></tr>
+</table>
+<div class="notebox"><p><strong>Design শর্ত:</strong> Caller-এর জন্য কোনো training, app install বা পড়াশোনা লাগবে না. বাকি সব persona-র জন্য dashboard এমন হতে হবে, যাতে manual না পড়েই প্রথম কাজটা শেষ করা যায়. Verbex-এর ধাপগুলো (Create, Configure, Connect, Deploy, Monitor) আমাদের navigation-এর ভিত্তি হবে (FR-B-002).</p></div>
+<h2>3. Use case আর industry solution</h2>
+<p>Verbex-এর site-এ 5 ধরনের channel use case আছে. পাঁচটাই এই PRD-র scope-এ আছে, phase অনুযায়ী ভাগ করে.</p>
+<table>
+<tr><th style="width:30%">Channel use case (Verbex site)</th><th>আমাদের product-এ যা থাকবে</th><th style="width:12%">Phase</th></tr>
+<tr><td>1. Call Center / Customer Support</td><td>FAQ automation, fee ও procedure ব্যাখ্যা, inbound support, outbound reminder ও debt collection call, complaint নিয়ে ticket তৈরি ও human-এর কাছে escalation</td><td>V1</td></tr>
+<tr class="alt"><td>2. Hardware integration</td><td>Hotel check-in terminal, ticket machine, digital signage, robot ও IoT device-এ voice UI. Screen ব্যবহার কঠিন এমন জায়গার জন্য hands-free interaction</td><td>V2</td></tr>
+<tr><td>3. Web / App integration</td><td>Website ও app-এ voice widget: কথা বলে তথ্য নেওয়া, product recommendation, purchase, reservation, পরিবর্তন; in-app navigation সাহায্য</td><td>MVP (web call), V1 (widget/SDK)</td></tr>
+<tr class="alt"><td>4. Internal voice assistant</td><td>কর্মীদের daily report মুখে বলা, internal manual-এ voice search, factory/warehouse-এ hands-free কাজ, admin ও sales support</td><td>V2</td></tr>
+<tr><td>5. Field, mobile ও non-routine environment</td><td>Logistics, manufacturing, construction site-এ কাজের support; medical ও nursing care-তে তথ্য যাচাই ও record; in-car voice control; multilingual tourism support</td><td>V1 (field survey), V2 (বাকি)</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 4</span></div>
+</div>
+<!-- PAGE 5: USE CASES 2 -->
+<div class="page">
+<h3>3.1 Industry অনুযায়ী solution</h3>
+<table>
+<tr><th style="width:18%">Industry</th><th>প্রধান scenario</th><th style="width:24%">সাফল্য মাপা হবে</th></tr>
+<tr><td>Survey ও research (আমাদের প্রথম niche)</td><td>Telephone survey: structured প্রশ্ন, উত্তরের ধরন অনুযায়ী পরের প্রশ্ন, অসম্পূর্ণ survey আবার চেষ্টা, শেষে PCA দিয়ে সরাসরি dataset</td><td>Completed survey সংখ্যা, cost per complete (লক্ষ্য 60-80 টাকা)</td></tr>
+<tr class="alt"><td>Government helpline</td><td>333-ধাঁচের helpline: FAQ, সেবার তথ্য, complaint গ্রহণ, জরুরি হলে human transfer. Verbex case study-তে 80% call AI নিজে resolve করেছে, waiting time 90% কমেছে - এটাই benchmark</td><td>Containment rate, waiting time</td></tr>
+<tr><td>Agriculture / NGO</td><td>কৃষকের কাছ থেকে ফসল, দাম ও সমস্যার তথ্য নেওয়া (iFarmer ধাঁচের; Verbex-এ 70% efficiency বৃদ্ধির case আছে)</td><td>সফল তথ্য সংগ্রহের হার</td></tr>
+<tr class="alt"><td>Healthcare</td><td>Hospital ও clinic appointment booking, reminder call, patient support, follow-up</td><td>Booking completion, no-show হ্রাস</td></tr>
+<tr><td>Finance / Microfinance</td><td>Account query, loan reminder, debt collection reminder, fraud alert, kisti সংক্রান্ত তথ্য</td><td>Promise-to-pay হার, সংগ্রহের হার</td></tr>
+<tr class="alt"><td>Retail / E-commerce</td><td>Order confirmation (COD), order status, delivery সমন্বয়, product recommendation, loyalty, upsell/cross-sell</td><td>Confirm rate, return হ্রাস</td></tr>
+<tr><td>Education</td><td>ভর্তি সংক্রান্ত জিজ্ঞাসা, academic FAQ, lead qualification</td><td>Qualified lead সংখ্যা</td></tr>
+<tr class="alt"><td>Hospitality</td><td>Reservation, check-in support, feedback সংগ্রহ</td><td>Reservation completion</td></tr>
+<tr><td>Logistics</td><td>Driver onboarding, trip তথ্য, delivery সমন্বয় (founder-এর নিজের Truck Lagbe অভিজ্ঞতার জায়গা)</td><td>Onboarding completion</td></tr>
+</table>
+<h3>3.2 Flagship scenario: telephone survey (MVP-র প্রাণ)</h3>
+<ol>
+<li>Operations Manager CSV-তে respondent তালিকা (E.164 নম্বর + variable) upload করে Batch Call তৈরি করেন (FR-K).</li>
+<li>System minute balance যাচাই করে, schedule অনুযায়ী call শুরু করে. Concurrency phone number-এর সীমা মেনে চলে.</li>
+<li>Agent বাংলায় নিজের পরিচয় দেয়, AI বলে সৎভাবে জানায়, consent নেয়, তারপর Collection node ধাপে ধাপে প্রশ্ন করে (FR-D).</li>
+<li>উত্তর অস্পষ্ট হলে agent আবার জিজ্ঞেস করে. উত্তরদাতা মাঝপথে "মানুষের সঙ্গে কথা বলব" বললে escape পথে transfer বা callback হয়.</li>
+<li>Call শেষে PCA প্রতিটা প্রশ্নের উত্তর structured field-এ বের করে (FR-N). Webhook দিয়ে client-এর system-এ পাঠানো যায় (FR-O).</li>
+<li>Analyst dashboard-এ completion rate দেখেন, recording শোনেন, CSV export নেন.</li>
+</ol>
+<div class="keybox"><p><strong>কেন এই scenario-টাই MVP:</strong> script নির্দিষ্ট, call ছোট (3-6 মিনিট), ফলাফল সংখ্যায় মাপা যায়, latency-র চাপ inbound support-এর চেয়ে কম, আর প্রতি completed survey হিসেবে দাম নেওয়া যায়. এই একটা scenario ঠিকমতো চললেই বাকি সব use case একই engine-এ বসবে.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 5</span></div>
+</div>
+<!-- PAGE 6: SCOPE -->
+<div class="page">
+<h2>4. Scope আর release plan</h2>
+<table>
+<tr><th style="width:16%">ধাপ</th><th>যা থাকবে (scope)</th><th style="width:20%">Exit gate</th></tr>
+<tr><td><span class="pill mvp">MVP</span><br>সপ্তাহ 3-8<br>Budget 6,30,000</td><td>Web call + Twilio phone call; Simple Agent; 1টি language (Bangla) + English; KB (document upload); built-in tool: End Call, Transfer (cold), Send Email; custom HTTP tool (basic); web test call; call log + recording + transcript; PCA (4 field type); single workspace; manual minute হিসাব (admin panel); survey template 1টি</td><td>1টি paid PoC client-এর survey live; completion 55%+; প্রতি মিনিটের আসল খরচ মাপা হয়েছে</td></tr>
+<tr class="alt"><td><span class="pill v1">V1</span><br>মাস 3-6<br>Budget 29,00,000</td><td>Flow Builder (9 node সম্পূর্ণ); local Bangladesh SIP + Twilio দুটোই; Batch Call; Calendar tool (Cal.com) + warm transfer; Make/Zapier pattern; workspace + minute allocation; billing package, usage, invoice, payment (SSLCommerz/ShurjoPay); public API v3 (core); webhook (4 event, PUSH); RBAC (custom role); dynamic data; agent version control; live dashboard</td><td>3-5 paying client; 20,000 min/মাস; local SIP-এ খরচ 8.10 টাকা/min যাচাই করা</td></tr>
+<tr><td><span class="pill v2">V2</span><br>মাস 7-12<br>Reserve 26,00,000</td><td>নিজের বাংলা STT/TTS (PIA-ধাঁচের in-house voice, লক্ষ্য 12-18টি voice); realtime model path সম্পূর্ণ; public sharing ও embed SDK; PULL webhook + signing rotation UI; WAF; KMS (BYOK: AWS/GCP); Japanese language বিবেচনা; hardware/IoT channel; internal assistant template; advanced analytics ও alert</td><td>Volume 76,923 min/মাসের পথে; নিজের model-এ খরচ 3.50 টাকা/min; WER target অর্জন (Section 8)</td></tr>
+</table>
+<h3>4.1 MoSCoW সারসংক্ষেপ</h3>
+<ul>
+<li><strong>Must (MVP+V1 মিলিয়ে):</strong> Simple Agent, Flow Builder-এর 9 node, KB RAG, built-in ও custom tool, Twilio + BD SIP telephony, batch call, PCA, call log, webhook PUSH, API v3 core, billing ও minute, RBAC basic, recording consent ও AI disclosure.</li>
+<li><strong>Should:</strong> Template library বিস্তৃত করা, live dashboard alert, invoice automation, pronunciation editor UI, fine-tuning example UI, KB playground.</li>
+<li><strong>Could:</strong> Voice cloning, sentiment-এর উপর real-time coaching, multi-agent (agentic transfer), Japanese, IoT channel.</li>
+<li><strong>Won't (এই বছরে না):</strong> নিজের LLM, নিজের telephony carrier হওয়া, text chatbot, video avatar.</li>
+</ul>
+<div class="verdict"><p><strong>Scope-এর সবচেয়ে কঠিন সিদ্ধান্ত:</strong> Flow Builder MVP-তে নেই. কারণ survey-এর মতো নির্দিষ্ট কাজ Simple Agent + Collection-ধাঁচের prompt দিয়েই চালানো যায়, আর canvas builder বানাতে গেলে MVP-র 6 সপ্তাহ শেষ হয়ে যাবে. কিন্তু data model এমনভাবে বানাতে হবে, যাতে V1-তে Flow Builder বসাতে গিয়ে agent model ভাঙতে না হয়. এই কারণে API v3-তে প্রথম দিন থেকেই <code>llm_type: simple | flow</code> দুটোই থাকবে (FR-P-006).</p></div>
+<h3>4.2 Dependency-র ক্রম</h3>
+<p>Voice pipeline (Section 5) ছাড়া কিছুই চলবে না, তাই সেটা সবার আগে. তারপর Agent, তারপর Telephony, তারপর Batch ও PCA. Billing V1-এর আগে লাগবে না, তবে minute metering-এর event প্রথম দিন থেকেই log করতে হবে, নইলে পরে হিসাব মেলানো যাবে না (FR-Q-004).</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 6</span></div>
+</div>
+<!-- PAGE 7: ARCHITECTURE -->
+<div class="page">
+<h2>5. System architecture</h2>
+<p>Platform-এর গঠন 5 স্তরে ভাগ করা. প্রতিটা স্তর আলাদা service হিসেবে বানানো যাবে, যাতে একটা বদলালে বাকিগুলো ভাঙে না.</p>
+<div class="arch">
+<div class="box"><b>1. Channel Layer</b>PSTN phone (SIP), Web call (WebRTC), Mobile app SDK, IoT/device (V2)</div>
+<div class="box"><b>2. Telephony Layer</b>SIP trunk (Twilio Elastic / local BD provider), media server (LiveKit-ধাঁচের), recording, DTMF</div>
+<div class="box"><b>3. Conversation Runtime</b>Session manager, VAD ও endpointing, barge-in, flow engine (graph executor), tool executor</div>
+<div class="box"><b>4. AI Services</b>STT provider, LLM provider, TTS provider, realtime model, KB retrieval (RAG), PCA worker</div>
+<div class="box"><b>5. Platform Services</b>Agent config, workspace, billing ও metering, webhook dispatcher, API gateway, RBAC, audit log</div>
+<div class="box"><b>6. Data Layer</b>PostgreSQL (config, billing), object storage (recording), vector DB (KB), Redis (session, cache, WAF), queue (batch, PCA, webhook retry)</div>
+</div>
+<h3>5.1 একটা call-এর জীবনচক্র</h3>
+<ol>
+<li><strong>Setup:</strong> Inbound হলে dialed number থেকে agent mapping পাওয়া যায়; outbound হলে API বা batch থেকে request আসে. Workspace-এর minute balance আগে যাচাই হয়.</li>
+<li><strong>Connect:</strong> Media session তৈরি হয়, agent-এর নির্দিষ্ট version-এর config load হয় (language, STT, LLM, TTS, prompt, KB, tool, advanced settings).</li>
+<li><strong>Conversation:</strong> প্রতিটা turn-এ audio, STT, LLM, tool, TTS চক্র চলে (Section 5.2). Flow agent হলে graph engine node অনুযায়ী এগোয়.</li>
+<li><strong>End:</strong> End Call, transfer, max duration, silence বা caller hangup - যেকোনো একটায় call শেষ হয়. Recording বন্ধ হয়, metering চূড়ান্ত হয়.</li>
+<li><strong>Post-call:</strong> Transcript সংরক্ষণ, PCA async চালু (সাধারণত 1-30 সেকেন্ডে শেষ), webhook event পাঠানো, billing ledger-এ entry.</li>
+</ol>
+<h3>5.2 Chained বনাম Realtime - দুটো path-ই থাকবে</h3>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Chained pipeline (STT, LLM, TTS আলাদা)</th><th>Realtime model (speech-to-speech)</th></tr>
+<tr><td>গঠন</td><td>Audio, STT text, LLM text/tool, TTS audio - প্রতিটা ধাপ আলাদা provider দিয়ে বদলানো যায়</td><td>একটাই model audio শোনে ও বলে (যেমন GPT-Realtime, Gemini Live). আলাদা STT লাগে না</td></tr>
+<tr class="alt"><td>শক্তি</td><td>Provider বাছাইয়ের স্বাধীনতা, খরচ নিয়ন্ত্রণ, বাংলা STT/TTS আলাদাভাবে tuning, debug সহজ</td><td>সবচেয়ে কম latency, interruption স্বাভাবিক, turn-taking মসৃণ</td></tr>
+<tr><td>দুর্বলতা</td><td>ধাপ বেশি বলে latency যোগ হয়; প্রতিটা ধাপে ভুল জমতে পারে</td><td>দাম বেশি (flagship 20.62 টাকা/min পর্যন্ত), provider lock-in, tool calling-এ নিয়ন্ত্রণ কম</td></tr>
+<tr class="alt"><td>আমাদের ব্যবহার</td><td>Default path. MVP ও V1-এর সব agent</td><td>V1-তে Conversation node-এ option হিসেবে; V2-তে বিস্তৃত. খরচের কারণে শুধু premium use case-এ</td></tr>
+</table>
+<p class="small">Verbex-ও এই দুই পথই রাখে: realtime model বেছে নিলে STT লক হয়ে যায়, তবে TTS আলাদাভাবে override করা যায়. আমরাও একই নিয়ম রাখব (FR-D-087).</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 7</span></div>
+</div>
+<!-- PAGE 8: PIPELINE -->
+<div class="page">
+<h3>5.3 Voice pipeline - ধাপে ধাপে</h3>
+<div class="pipe">
+<div class="step"><b>Audio In</b>8kHz telephony / 16kHz+ web, noise</div><div class="arr">&gt;</div>
+<div class="step"><b>VAD</b>কথা শুরু ও শেষ শনাক্ত</div><div class="arr">&gt;</div>
+<div class="step"><b>STT</b>Streaming transcription</div><div class="arr">&gt;</div>
+<div class="step"><b>LLM</b>Reasoning, tool call, flow</div><div class="arr">&gt;</div>
+<div class="step"><b>TTS</b>Streaming synthesis</div><div class="arr">&gt;</div>
+<div class="step"><b>Audio Out</b>Caller-এর কানে</div>
+</div>
+<table>
+<tr><th style="width:24%">উপাদান</th><th>Requirement</th></tr>
+<tr><td><span class="req">PIPE-01</span> Streaming</td><td>STT partial transcript streaming হবে; caller কথা শেষ করার আগেই LLM প্রস্তুতি শুরু করতে পারবে. TTS sentence-by-sentence stream হবে, পুরো উত্তর শেষ হওয়ার অপেক্ষা না.</td></tr>
+<tr class="alt"><td><span class="req">PIPE-02</span> VAD ও endpointing</td><td>Voice Activity Detection threshold configurable (API-তে <code>vad_activation_threshold</code> 0.10-0.90). Flow agent-এ <code>wait_time_before_detecting_end_of_speech</code> default 0.2s ও <code>max_endpointing_delay</code> default 2.0s; দ্বিতীয়টি প্রথমটির চেয়ে বড় হতেই হবে. Language অনুযায়ী আলাদা default থাকবে (Verbex-এ Japanese VAD বারবার retune হয়েছে - বাংলা-র ক্ষেত্রেও একই যত্ন লাগবে).</td></tr>
+<tr><td><span class="req">PIPE-03</span> Barge-in</td><td>Caller agent-এর কথার মাঝে বললে agent থামবে. তবে cough বা "হুম" জাতীয় ছোট শব্দে থামবে না. দুটো gate: minimum speech duration (default 0.5s, range 0.5-15) আর minimum words (default 2, range 0-10 API-তে; Flow workflow-এ 0-50). বিস্তারিত FR-G-তে.</td></tr>
+<tr class="alt"><td><span class="req">PIPE-04</span> Filler ও hold sound</td><td>Tool বা KB lookup-এ সময় লাগলে নীরবতা থাকবে না. "এক মিনিট, দেখছি" ধরনের language-matched filler বাজবে. System-এর বলা filler line LLM-এর chat context-এ ঢুকবে না, নইলে agent নিজের filler-কেই কথোপকথন ভাববে.</td></tr>
+<tr><td><span class="req">PIPE-05</span> Mic open নিয়ম</td><td>Non-realtime session-এ লম্বা Call API node চলার সময় caller-এর mic খোলা থাকবে; তার বলা কথা transcript-এ যাবে ও পরের node-এর context-এ যাবে. কমপক্ষে 8 সেকেন্ড ব্যবধানে escalating hold acknowledgment বাজবে. Realtime session-এ function node চলাকালে caller muted থাকবে. End Call, Transfer, Decision, Variable Extraction node-এ সবসময় muted.</td></tr>
+</table>
+<h3>5.4 Latency budget - এটাই আসল যুদ্ধ</h3>
+<table>
+<tr><th>ধাপ</th><th class="num">Target (p50)</th><th class="num">সীমা (p95)</th><th>মন্তব্য</th></tr>
+<tr><td>Endpointing (কথা শেষ শনাক্ত)</td><td class="num">300 ms</td><td class="num">700 ms</td><td>বেশি হলে agent দেরিতে উত্তর দেয়, কম হলে মাঝপথে কেটে দেয়</td></tr>
+<tr class="alt"><td>STT final transcript</td><td class="num">200 ms</td><td class="num">450 ms</td><td>Streaming partial আগেই পাওয়া যায়</td></tr>
+<tr><td>LLM first token</td><td class="num">350 ms</td><td class="num">800 ms</td><td>Model বাছাইয়ে সবচেয়ে বড় প্রভাব</td></tr>
+<tr class="alt"><td>TTS first audio</td><td class="num">200 ms</td><td class="num">450 ms</td><td>প্রথম sentence তৈরি হলেই বাজবে</td></tr>
+<tr><td><strong>মোট: কথা শেষ থেকে প্রথম শব্দ</strong></td><td class="num"><strong>800 ms</strong></td><td class="num"><strong>1,200 ms</strong></td><td>1 সেকেন্ডের বেশি হলেই robotic লাগে - এটা launch gate</td></tr>
+</table>
+<p class="small">Target-গুলো আমাদের নিজেদের engineering লক্ষ্য (Verbex প্রকাশিত সংখ্যা না). প্রতি release-এ একই test set দিয়ে মাপতে হবে; p95 1,200 ms ছাড়ালে release আটকে যাবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 8</span></div>
+</div>
+<!-- PAGE 9: CATALOGS -->
+<div class="page">
+<h3>5.5 Model catalog - STT, LLM, TTS</h3>
+<p>Verbex-এর মতো আমরাও provider catalog রাখব. Agent বানানোর সময় provider-এর নাম বা credential পাঠাতে হবে না; catalog থেকে ID বেছে নিলেই হবে (FR-P-005). Catalog admin দ্বারা নিয়ন্ত্রিত, tenant নিজে provider যোগ করতে পারবে না - তবে OpenAI-compatible custom LLM যোগ করা যাবে (FR-G-006).</p>
+<h4>STT provider (শুরুর তালিকা)</h4>
+<table>
+<tr><th>Provider</th><th>ভাষা</th><th>নোট</th></tr>
+<tr><td>Deepgram (Nova family)</td><td>EN, BN, JA</td><td>Default. কম latency, ভালো accuracy. Rate যাচাই করা: $0.0092/min (multilingual)</td></tr>
+<tr class="alt"><td>OpenAI Whisper</td><td>EN, BN, JA</td><td>General accuracy শক্তিশালী</td></tr>
+<tr><td>Google Cloud STT</td><td>EN, BN, JA</td><td>Enterprise পছন্দ</td></tr>
+<tr class="alt"><td>Groq Whisper</td><td>EN, BN, JA</td><td>খুব কম latency</td></tr>
+<tr><td>Azure STT</td><td>EN, BN, JA</td><td>Enterprise</td></tr>
+<tr class="alt"><td>AssemblyAI</td><td>EN শুধু</td><td>Noisy পরিবেশে ভালো; BN/JA workflow-তে picker থেকে বাদ যাবে</td></tr>
+<tr><td>Speechmatics</td><td>EN, JA</td><td>Bangla নেই - BN workflow-তে দেখানো যাবে না</td></tr>
+<tr class="alt"><td>নিজের Bangla STT (V2)</td><td>BN</td><td>আমাদের মূল সম্পদ. লক্ষ্য WER: web 7-এর নিচে, telephony 11 বা তার নিচে (Verbex-এর প্রকাশিত মানের সঙ্গে মিলিয়ে)</td></tr>
+</table>
+<h4>LLM catalog (সারসংক্ষেপ; বিস্তারিত তুলনা FR-G-তে)</h4>
+<p>OpenAI GPT-4.1 / 4.1-mini / 4.1-nano, GPT-4o / 4o-mini, GPT-5 ও GPT-6 series (উপলব্ধ হলে), Realtime: GPT-Realtime, Gemini Live (2.0 Flash Live, 2.5 Flash Preview), Groq: Llama 3.3 70B Versatile ও Llama 3.1 8B Instant, Anthropic Claude (Sonnet/Haiku), Google Gemini (Pro/Flash), Cerebras-hosted model, নিজের Bangla-optimized mini model (Verbex Bangla Mini-র ধাঁচে, V2) এবং OpenAI-compatible custom endpoint.</p>
+<h4>TTS provider ও voice</h4>
+<table>
+<tr><th>Provider</th><th>ভাষা</th><th>নোট</th></tr>
+<tr><td>ElevenLabs</td><td>EN, JA, BN (নতুন model)</td><td>Multilingual v2: $0.06/min ধরা হয়েছে cost model-এ; Flash সস্তা</td></tr>
+<tr class="alt"><td>OpenAI TTS</td><td>EN</td><td>Alloy, Echo, Fable, Onyx, Nova, Shimmer</td></tr>
+<tr><td>Cartesia</td><td>EN, JA</td><td>Streaming-optimized, কম latency</td></tr>
+<tr class="alt"><td>Deepgram Aura</td><td>EN</td><td>Streaming voice</td></tr>
+<tr><td>Azure / Google TTS</td><td>EN; Google BN = bn-IN</td><td>সতর্কতা: Google-এর bn-BD voice নেই, bn-IN শোনায়. BD Bangla-র জন্য নিজের voice-ই ভরসা</td></tr>
+<tr class="alt"><td>নিজের TTS "PIA-ধাঁচের" (V2)</td><td>BN, JA, EN</td><td>লক্ষ্য 18টি named voice (নারী ও পুরুষ মিশিয়ে; Verbex-এর Maria, Rashida, Hena, Niloy, Rafiq-এর মতো নামকরণের ধাঁচ, তবে আমাদের নিজের voice ও নাম)</td></tr>
+</table>
+<p class="small">Language বদলালে অমিল STT/TTS স্বয়ংক্রিয়ভাবে ওই ভাষার default-এ reset হবে; LLM বদলাবে না, কারণ LLM language-agnostic. Default: English - Deepgram Nova + high-tier LLM + stock voice; Bangla - Deepgram + high-tier LLM + নিজের Bangla voice (MVP-তে ElevenLabs BN).</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 9</span></div>
+</div>
+<!-- PAGE 10: FR-A -->
+<div class="page">
+<h2>6. Functional requirements</h2>
+<h3>FR-A. Workspace, Organization, Profile ও Account</h3>
+<p>Verbex-এর ভিত্তি হলো Organization, তার ভিতরে Workspace. Agent, number, minute, member - সব workspace অনুযায়ী আলাদা. এই isolation প্রথম দিন থেকেই ঠিক করতে হবে; পরে বদলানো প্রায় অসম্ভব.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-A-001</td><td><strong>Organization:</strong> নাম, email, phone, currency (default BDT), website, ঠিকানা (country, state, city, street, address line 1/2, postal code) ও bank information (account holder, bank, branch, account number, routing, SWIFT) সংরক্ষণ ও edit করা যাবে. বাধ্যতামূলক field লাল তারকা দিয়ে চিহ্নিত থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-A-002</td><td><strong>Default workspace:</strong> প্রতিটা account-এ "My Workspace" নামে default workspace থাকবে. শুধু এখানেই Knowledge Base তৈরি করা যাবে. বাকি workspace এখান থেকেই তৈরি ও পরিচালিত হবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-A-003</td><td><strong>Workspace তৈরি:</strong> শুধু Owner পারবে. নাম ও currency দিয়ে তৈরি; তৈরি হলেই top navigation-এর switcher-এ দেখা যাবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-A-004</td><td><strong>Isolation:</strong> Agent তালিকা, phone number, minute balance, member ও usage - workspace বদলালে সব বদলে যাবে. এক workspace-এর data অন্য workspace থেকে কোনোভাবেই দেখা যাবে না (API-তেও 404 ফেরত আসবে, 403 না - যাতে অন্যের data আছে কিনা অনুমান করা না যায়).</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-A-005</td><td><strong>Member আমন্ত্রণ:</strong> email দিয়ে invite, role assign, invitation accept হলে member সক্রিয়. Members তালিকায় নাম, email, role, status, invited by, invited at, member since দেখা যাবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-A-006</td><td><strong>Minute allocation:</strong> শুধু Owner workspace-এ minute বণ্টন করতে পারবে - subscription source, minute সংখ্যা, cost per minute, pulse ও currency দিয়ে. Remaining minute dashboard-এ, allocation history ও usage report আলাদা থাকবে (বিস্তারিত FR-Q).</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-A-007</td><td><strong>Profile:</strong> username, email, phone (country code সহ) দেখা ও edit. <strong>Change password</strong> আলাদা নিরাপদ প্রবাহে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-A-008</td><td><strong>Auth:</strong> Email/password + Google OAuth (Verbex API-তে user identity OAuth subject দিয়ে চেনা হয়). Session, password reset, account lockout নীতি Section 8 অনুযায়ী.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-A-009</td><td><strong>MVP সরলীকরণ:</strong> MVP-তে একটাই workspace ও Owner/Member দুটো ভূমিকা থাকবে, তবে database-তে organization ও workspace দুটো entity-ই থাকবে, যাতে V1-তে migration না লাগে.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<p><strong>Acceptance:</strong> দুটো workspace বানিয়ে একটার agent, number ও minute অন্যটায় দেখা যায় না - এই test pass না হলে FR-A sign-off হবে না. Owner ছাড়া কেউ minute allocate বা KB তৈরি করতে পারবে না.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 10</span></div>
+</div>
+<!-- PAGE 11: FR-B -->
+<div class="page">
+<h3>FR-B. Agent management, template ও version control</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-B-001</td><td><strong>Agent তালিকা:</strong> Workspace অনুযায়ী agent list, search, status (ACTIVE ইত্যাদি), তৈরি ও সম্পাদনার সময়. List API-তে cursor pagination, নতুন আগে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-B-002</td><td><strong>তৈরির 5 ধাপ:</strong> Dashboard-এর মূল প্রবাহ হবে Create, Configure, Connect (tools), Deploy, Monitor - Verbex-এর step-by-step workflow-এর ধাঁচে. "Create New Agent" বোতাম থেকে শুরু.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-B-003</td><td><strong>দুই ধরনের agent:</strong> Simple Agent (prompt-ভিত্তিক) ও Flow Builder Agent (graph-ভিত্তিক). API-তে <code>llm_type</code> হবে <code>simple</code> বা <code>flow</code>. পুরনো "agentic" ধরন নতুন করে তৈরি করা যাবে না (Verbex v3-তেও বন্ধ; 422 error ফেরত আসবে).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-B-004</td><td><strong>Template থেকে তৈরি:</strong> Pre-built template gallery: appointment booking, customer support, complaint resolution, lead generation, telephone survey (আমাদের নিজের যোগ), order confirmation, reminder. Template বাছলে prompt, tool ও config আগে থেকে ভরা থাকবে; সব বদলানো যাবে.</td><td>Must</td><td>MVP (survey), V1 (বাকি)</td></tr>
+<tr><td class="req">FR-B-005</td><td><strong>Blank থেকে তৈরি:</strong> সম্পূর্ণ custom agent, সব setting-এর উপর নিয়ন্ত্রণ.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-B-006</td><td><strong>Version control:</strong> প্রতিবার save হলেই নতুন version তৈরি হবে. History বোতামে version তালিকা; প্রতিটা version-এর নাম বদলানো ও restore করা যাবে. বর্তমান version সবার উপরে "latest" tag সহ থাকবে. Restore মানে পুরনো config দিয়ে নতুন version তৈরি.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-B-007</td><td><strong>Duplicate ও delete:</strong> Agent duplicate করা যাবে. Delete হবে soft delete - data সঙ্গে সঙ্গে মুছবে না, audit-এর জন্য থাকবে.</td><td>Should</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-B-008</td><td><strong>Agent-Phone mapping:</strong> Phone number import-এর সময় agent assign করা বাধ্যতামূলক. একটা number inbound ও outbound-এর জন্য আলাদা agent ধারণ করতে পারবে (FR-J).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-B-009</td><td><strong>Draft বনাম Live:</strong> Test call draft config দিয়ে চলবে; live call চলবে published version দিয়ে. Draft বদলালে চলমান live agent বদলাবে না.</td><td>Must</td><td>V1</td></tr>
+</table>
+<p><strong>Acceptance:</strong> Template দিয়ে agent বানিয়ে, দুইবার edit করে, আগের version restore করে test call-এ আগের আচরণ ফিরে পাওয়া যাবে. Soft-deleted agent list-এ থাকবে না, কিন্তু API-তে তার পুরনো call log পাওয়া যাবে.</p>
+<div class="notebox"><p><strong>Developer note:</strong> Agent config একটা মাত্র JSON document হিসেবে versioned থাকবে (prompt, model catalog ID, KB reference, tool reference, advanced settings সবসহ). Flow agent-এর ক্ষেত্রে graph_data-ই হবে config-এর অংশ. এতে export, import, restore ও API - চারটাই একই আকারে কাজ করবে.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 11</span></div>
+</div>
+<!-- PAGE 12: FR-C -->
+<div class="page">
+<h3>FR-C. Simple Agent ও prompt system</h3>
+<p>Simple Agent হলো prompt-চালিত agent: একটা behavior prompt, একটা welcome message, বাছাই করা model, voice, KB আর tool. FAQ, appointment, survey-এর মতো সোজা কাজে এটাই যথেষ্ট, আর MVP-র মূল agent এটাই.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-C-001</td><td><strong>Behavior prompt:</strong> Free-text system prompt. এতে identity, mission, scope, tool ব্যবহারের নিয়ম ও tone থাকবে. Prompt ইংরেজিতে লেখার পরামর্শ UI-তে থাকবে (LLM ইংরেজি instruction সবচেয়ে ভালো মানে), তবে উদাহরণ উত্তর caller-এর ভাষায় লিখতে হবে. Agent একবারে এক ভাষাতেই উত্তর দেবে - একই agent-এ multilingual response সমর্থিত নয়.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-C-002</td><td><strong>Welcome message:</strong> Call শুরুর প্রথম বার্তা. সংক্ষিপ্ত, বন্ধুসুলভ, আর agent যে AI/কোন company-র পক্ষ থেকে বলছে তা পরিষ্কার থাকবে (Section 9-এর disclosure নিয়মও দেখুন). Dynamic variable ব্যবহার করা যাবে, যেমন <code>{{agent_name}}</code>, <code>{{company_name}}</code>.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-C-003</td><td><strong>5-block prompt কাঠামো:</strong> Prompt editor-এ গাইডেড কাঠামো থাকবে: (1) Identity - নাম, company, role; (2) Mission - এক বাক্যে মূল কাজ; (3) Scope - 3-6টি বিষয়; (4) Safety ও Truth guardrail; (5) Conversation rules. Mini template ও Full template দুটোই "copy করে শুরু করুন" হিসেবে থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-C-004</td><td><strong>Truth sources guardrail (anti-hallucination):</strong> Agent শুধু তিন উৎস থেকে তথ্য বলতে পারবে: (1) দেওয়া data (KB, document, link), (2) connected tool/API থেকে যাচাই করা ফল, (3) caller-এর নিজের কথা. তথ্য না থাকলে agent বলবে সে নিশ্চিত করতে পারছে না, একটা ছোট প্রশ্ন করবে, অথবা পরের ধাপ (message নেওয়া, support, transfer) প্রস্তাব করবে. দাম, policy, তারিখ, eligibility বানিয়ে বলা সম্পূর্ণ নিষেধ. এই guardrail prompt-এ default হিসেবে যুক্ত থাকবে, মুছে ফেলা যাবে না, শুধু সম্পাদনা করা যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-C-005</td><td><strong>Call closing-এর single source:</strong> Call কখন শেষ হবে, তার নিয়ম শুধু prompt-এর "Call Closing" অংশেই থাকবে. অন্য অংশে closing নির্দেশ থাকলে editor সতর্ক করবে. Agent call শেষ করতে পারবে যখন: কাজ শেষ ও caller-এর আর কিছু লাগছে না; অথবা সেরা পরের ধাপ প্রস্তাব করা হয়েছে ও caller রাজি; অথবা caller নিজে শেষ করতে চায়. প্রশ্ন করার সঙ্গে সঙ্গে, caller মাঝপথে ব্যস্ত থাকলে, বা caller বিভ্রান্ত থাকলে call শেষ করা যাবে না.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-C-006</td><td><strong>Conversation rules default:</strong> উত্তর ছোট ও পরিষ্কার (2-3 বাক্য), একবারে একটা প্রশ্ন, মূল তথ্য নিশ্চিত করা, caller বিভ্রান্ত হলে সহজ ভাষায় আবার বলা. Fallback ladder: একটা প্রশ্ন, তারপর পরের ধাপের প্রস্তাব, তারপর (থাকলে) escalation/transfer.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-C-007</td><td><strong>Tool নির্দেশের ধরন:</strong> Prompt-এ tool-এর কথা সাধারণভাবে লিখতে হবে ("check calendar availability tool ব্যবহার করো"), শুধু কাজের নাম লিখলে ("calendar দেখো") tool চিনতে ভুল হতে পারে - editor এই বিষয়ে hint দেবে. বহু ধাপের কাজে ক্রম লিখে দিতে হবে (availability দেখা, option বলা, নিশ্চিত করা, booking, email confirmation).</td><td>Should</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-C-008</td><td><strong>Prompt quality checklist:</strong> Save করার আগে স্বয়ংক্রিয় যাচাই: identity পরিষ্কার কিনা, mission এক বাক্যে কিনা, scope 3-6টি কিনা, truth guardrail আছে কিনা, fallback ladder আছে কিনা, closing নিয়ম এক জায়গাতেই আছে কিনা. কোনোটা না থাকলে warning, তবে save আটকাবে না.</td><td>Should</td><td>V1</td></tr>
+<tr><td class="req">FR-C-009</td><td><strong>Scope-এর বাইরের প্রশ্ন:</strong> Caller অপ্রাসঙ্গিক কিছু জিজ্ঞেস করলে agent ভদ্রভাবে বলবে সে কোন কোন বিষয়ে সাহায্য করতে পারে, এবং সেদিকে ফিরিয়ে আনবে.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<p><strong>Acceptance:</strong> KB-তে নেই এমন দাম জিজ্ঞেস করলে agent বানিয়ে বলবে না - এই hallucination test (20টি প্রশ্নের set) MVP-র launch gate. Prompt checklist 6টির মধ্যে কোনোটা বাদ থাকলে warning দেখা যাবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 12</span></div>
+</div>
+<!-- PAGE 13: FR-D OVERVIEW -->
+<div class="page">
+<h3>FR-D. Flow Builder - ধারণা, workspace ও workflow setting</h3>
+<p>Flow Builder হলো no-code visual designer. Node টেনে canvas-এ বসানো, তীর (edge) দিয়ে জোড়া দেওয়া, ডানদিকের property panel-এ প্রতিটা node সাজানো - এভাবেই পুরো call script তৈরি হয়. Agent কথা বলে, শোনে, সিদ্ধান্ত নেয়, API ডাকে, transfer করে ও call শেষ করে - সবই এই workflow অনুযায়ী.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-D-001</td><td><strong>মূল ধারণা:</strong> একটা workflow = একটা সম্পূর্ণ agent. একটা entry point (Start), ভিতরে যেকোনো গঠন, এক বা একাধিক exit (End Call বা Transfer). Node = একটা ধাপ. Edge = "এটা শেষ হলে ওটায় যাও". Variable = call জুড়ে বয়ে চলা তথ্যের বাক্স.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-002</td><td><strong>Workspace-এর অংশ:</strong> Top toolbar (workflow নাম, language picker, Test Agent, Stop Test, Knowledge Base, Import, Export, settings), মাঝে canvas (zoom, pan, minimap), বাঁয়ে node palette, ডানে property panel, validation feedback, প্রয়োজনে test panel. Panel ভাঁজ করে রাখা যাবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-003</td><td><strong>তিন স্তরের নির্দেশ:</strong> Agent তিন স্তরের নির্দেশে গড়া: global prompt (brand voice), prompt preset (tone ও accuracy নিয়ম), node-level instruction (এই ধাপে কী করতে হবে). Runtime-এ যুক্ত হওয়ার ক্রম: global prompt, তারপর preset, তারপর node instruction, সবশেষে fine-tuning example.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-004</td><td><strong>Workflow language:</strong> English, Bangla, Japanese - একটা workflow-তে ঠিক একটা ভাষা. ভাষা বদলালে STT/TTS dropdown ওই ভাষা সমর্থন করে এমন provider-এ সীমাবদ্ধ হবে; অমিল selection default-এ reset হবে. LLM বদলাবে না. Prompt বা instruction স্বয়ংক্রিয়ভাবে অনুবাদ হবে না. Node অনুযায়ী TTS voice override করে একই ভাষার ভিতরে accent বদলানো যাবে, কিন্তু workflow language একটাই থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-005</td><td><strong>দ্বিভাষিক বিকল্প:</strong> সত্যিকারের bilingual flow workflow-এর ভিতরে হবে না. দরকার হলে দুটো আলাদা workflow বানিয়ে telephony স্তরে routing করতে হবে. UI-তে এই সীমাবদ্ধতা পরিষ্কার লেখা থাকবে.</td><td>Should</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-006</td><td><strong>Global prompt:</strong> সব Conversation node, সব Collection step ও AI-generated farewell-এ আগে থেকে যুক্ত হবে. <code>{{variable}}</code> interpolation চলবে. Hard limit 20,000 character - validator আটকে দেবে. পরামর্শ: 1-4 বাক্য; লম্বা global prompt প্রতি turn-এ token খরচ বাড়ায়. ধাপে ধাপে flow বা শুধু এক node-এর নির্দেশ এখানে লেখা যাবে না.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-007</td><td><strong>Workflow identity:</strong> নাম (toolbar ও export filename-এ), বিবরণ (ঐচ্ছিক, listing-এ), workflow ID (auto-generated, edit ও export জুড়ে স্থির).</td><td>Must</td><td>V1</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 13</span></div>
+</div>
+<!-- PAGE 14: PRESETS + PRONUNCIATION + DEFAULTS -->
+<div class="page">
+<h4>FR-D (চলমান). Prompt preset - 9টি vetted নির্দেশ</h4>
+<p>Preset হলো পরীক্ষিত instruction snippet, toggle দিয়ে চালু করা যায়. একাধিক preset একসঙ্গে চলতে পারে, নিজেদের মধ্যে সংঘর্ষ হয় না. Preset-এর নিয়ম global prompt বা node instruction-এ নকল করে লেখা যাবে না.</p>
+<table>
+<tr><th style="width:22%">বিভাগ ও preset</th><th>আচরণ</th><th style="width:12%">Default</th></tr>
+<tr><td><strong>Personality:</strong> Warm &amp; Concise</td><td>বন্ধুসুলভ, ধীর গতি; প্রতি turn-এ 2-3 বাক্য; পুনরাবৃত্তি নয়; উত্তর দেওয়ার আগে caller-কে acknowledge করা</td><td>On</td></tr>
+<tr class="alt"><td><strong>Personality:</strong> Filler Phrases</td><td>Tool lookup-এর আগে "এক মিনিট", "দেখছি" ধরনের স্বাভাবিক filler, মিতব্যয়ীভাবে</td><td>Off</td></tr>
+<tr><td><strong>Personality:</strong> Emotional Awareness</td><td>উত্তর দেওয়ার আগে হতাশা, উদ্বেগ বা বিভ্রান্তি সংক্ষেপে স্বীকার করা. Support ও complaint flow-তে কাজের</td><td>Off</td></tr>
+<tr class="alt"><td><strong>Accuracy:</strong> Read-Back Confirmation</td><td>কাজ করার আগে নাম, phone, email, code, তারিখ ও টাকার পরিমাণ ফিরে বলে নিশ্চিত করা. Alphanumeric code অক্ষরে অক্ষরে বলা</td><td>Off</td></tr>
+<tr><td><strong>Accuracy:</strong> Phonetic Spelling</td><td>অক্ষরে অক্ষরে বলার সময় NATO phonetic alphabet ("A as in Alpha")</td><td>Off</td></tr>
+<tr class="alt"><td><strong>Accuracy:</strong> Natural Speech Output</td><td>চিহ্ন ও সংখ্যাকে বলার মতো আকারে বদলানো: দাম "seven hundred fifty-eight dollars"-এর ধাঁচে, তারিখ কথায়, URL "dot/slash" বলে, phone number অঙ্কে অঙ্কে</td><td>Off (প্রায় সবসময় চালু রাখার পরামর্শ)</td></tr>
+<tr><td><strong>Accuracy:</strong> Phonetic Tolerance</td><td>কাছাকাছি শোনানো নামের variant গ্রহণ করা; একাধিক কাছাকাছি প্রার্থী থাকলে caller-কে নিশ্চিত করতে বলা</td><td>Off</td></tr>
+<tr class="alt"><td><strong>Trust:</strong> Honest Identity</td><td>Caller "তুমি কি মানুষ?" জিজ্ঞেস করলে সত্যি ও সংক্ষেপে উত্তর. নিজে থেকে আগ বাড়িয়ে বলবে না; কখনো মানুষ বলে দাবি করবে না</td><td>On</td></tr>
+<tr><td><strong>Trust:</strong> Stay In Scope</td><td>শুধু prompt, KB ও চলমান কথোপকথন থেকে উত্তর. অজানা বিষয় স্বীকার করা; তথ্য, দাম বা policy বানানো যাবে না</td><td>Off</td></tr>
+</table>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-D-008</td><td><strong>সুপারিশকৃত সমন্বয়:</strong> Customer service workflow-র জন্য default সাজেশন থাকবে: Warm &amp; Concise + Emotional Awareness + Read-Back Confirmation + Natural Speech Output + Honest Identity + Stay In Scope.</td><td>Should</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-009</td><td><strong>Pronunciation table:</strong> Workflow-জুড়ে term ও replacement-এর তালিকা. TTS কোন শব্দ কীভাবে বলবে তা নিয়ন্ত্রণ করে. নিয়ম: দুই পাশের whitespace trim; খালি term-এর rule নীরবে বাদ; case-insensitive মিল; একই term দুইবার থাকলে শেষটা জেতে, কিন্তু তালিকায় অবস্থান আগেরটাই থাকে. <strong>সীমা:</strong> শুধু TTS audio-তে প্রভাব; LLM-এর reasoning, transcript, call log, variable মান বা decision logic-এ কোনো প্রভাব নেই. <strong>সতর্কতা:</strong> মিলটা literal text, whole-word নয় - <code>API</code>-র rule অন্য শব্দের মাঝখানেও লেগে যেতে পারে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-010</td><td><strong>Default STT/LLM/TTS:</strong> Workflow স্তরে তিনটা dropdown. Node অনুযায়ী override করা যাবে (FR-D-088). ভাষা অনুযায়ী default Section 5.5 অনুযায়ী.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-011</td><td><strong>Workflow voice behavior:</strong> Start node-এ দুটো setting পুরো call নিয়ন্ত্রণ করে: minimum speech to interrupt (ms) ও minimum words to interrupt (0-50). Node অনুযায়ী আরও কঠোর করা যাবে. Schema-তে সব timing field millisecond-এ (<code>minResponseDelayMs</code>, <code>maxResponseDelayMs</code>, <code>detectionDelayMs</code>), প্রতিটার সীমা 60,000.</td><td>Must</td><td>V1</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 14</span></div>
+</div>
+<!-- PAGE 15: START + CONVERSATION 1 -->
+<div class="page">
+<h4>FR-D (চলমান). Node specification 1-2: Start ও Conversation</h4>
+<p>Flow Builder-এ ঠিক 9টি node type থাকবে: <strong>Start, Conversation, Collection, Variable Extraction, Call API, Decision, Transfer, End Call, Math.</strong> Compiler এই 9টিকেই চিনবে (<code>start, conversation, collection, variable-extraction, call-api, decision, transfer, end-call, math</code>). প্রতিটা node-এর specification-এ থাকবে: উদ্দেশ্য, connection নিয়ম, configuration, runtime আচরণ, নিষেধ ও test idea.</p>
+<h4>Node 1: Start</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য</td><td>Workflow-এর একমাত্র entry point. Call কোথা থেকে শুরু হবে তা চিহ্নিত করে, আর workflow-জুড়ে pacing setting (interruption sensitivity, tool-loop সীমা) ধারণ করে.</td></tr>
+<tr class="alt"><td>Connection</td><td>ঠিক একটা outgoing (প্রথম আসল node-এর দিকে). কোনো incoming নয়.</td></tr>
+<tr><td>Configuration</td><td>Label; <strong>User-away timeout</strong> (default 30s, range 0-3600) - এতক্ষণ নীরব থাকলে caller-কে "away" ধরা হবে; <strong>Maximum tool steps per turn</strong> (default 3, range 0-100) - এক turn-এ tool loop আটকানোর safety cap; workflow-wide interruption sensitivity (FR-D-011).</td></tr>
+<tr class="alt"><td>Runtime</td><td>Call connect হলে language default ও interruption নিয়ম প্রয়োগ করে সঙ্গে সঙ্গে পরের node-এ হস্তান্তর. Start নিজে কখনো কথা বলে না, সম্পূর্ণ structural.</td></tr>
+<tr><td>নিষেধ</td><td>Workflow-তে ঠিক একটা Start থাকবে. Start-এ model override, instruction, opening message, KB বা tool থাকবে না.</td></tr>
+</table>
+<h4>Node 2: Conversation - সাধারণ কথোপকথনের node</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য</td><td>Agent কথা বলে, শোনে, যুক্তি দেয়, প্রয়োজনে KB দেখে, tool ডাকে, আর caller-এর কথা অনুযায়ী কোন outgoing edge নেবে ঠিক করে.</td></tr>
+<tr class="alt"><td>Connection</td><td>এক বা একাধিক incoming; এক বা একাধিক outgoing. Caller-এর intent ও edge-এর condition অনুযায়ী agent বেছে নেয়.</td></tr>
+<tr><td>Mode (3টি)</td><td><strong>Default:</strong> নির্দেশ মেনে স্বাভাবিকভাবে বাক্য গড়ার স্বাধীনতা. <strong>Prompt-only:</strong> লিখে দেওয়া ধাপে ধাপে script কঠোরভাবে মেনে চলা. <strong>Static-only:</strong> ঠিক এক লাইন হুবহু বলা, তারপর caller-এর উত্তর অনুযায়ী edge বাছাই.</td></tr>
+<tr class="alt"><td>Configuration</td><td>Label; Instructions (free-text, <code>{{variable}}</code> চলবে); Exact opening line (Static-only-তে); Opening message (Full mode-এ: No greeting / Static text / AI-generated); KB attach (ঐচ্ছিক); Allow ending call (চালু থাকলে caller "goodbye" বললে agent call শেষ করতে পারবে, বন্ধ থাকলে ভদ্রভাবে ফিরিয়ে আনবে); Additional end-call guidance; Fine-tuning examples (Section FR-D-090).</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 15</span></div>
+</div>
+<!-- PAGE 16: CONVERSATION 2 + COLLECTION -->
+<div class="page">
+<h4>Node 2: Conversation (চলমান) - voice, tool, global node, runtime</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>Per-node voice setting</td><td>Allow interruptions toggle; <strong>Minimum pause</strong> (<code>minResponseDelayMs</code>, default 500 ms, সর্বোচ্চ 60,000) - caller থামার পর agent কতক্ষণ অপেক্ষা করে উত্তর দেবে; <strong>Maximum pause</strong> (<code>maxResponseDelayMs</code>, default 6,000 ms) - এর বেশি নীরবতায় agent আবার বলবে. <strong>Unit সতর্কতা:</strong> schema সবসময় millisecond. UI-তে "seconds" লেবেল থাকলে conversion নিশ্চিত করতে হবে - raw field-এ 6 লিখলে তা 6 ms, 6 সেকেন্ড নয়.</td></tr>
+<tr class="alt"><td>Tools tab</td><td>এই conversation-এ agent যেসব API action ডাকতে পারবে. প্রতিটা tool-এ name, description, parameter, timeout, retry count ও ঐচ্ছিক "wait message" (tool চলার সময় agent যা বলে). <strong>Tool response mapping:</strong> tool-এর response থেকে JSON path দিয়ে variable-এ মান লেখা যাবে (Call API-র মতোই coercion নিয়ম). <strong>Request encoding:</strong> Content-Type অনুযায়ী body JSON, form-urlencoded বা multipart হবে. Retry ও failure speech Call API-র মতোই (<code>retryMessage</code>, <code>errorFallbackMessage</code>, <code>errorTerminalMessage</code>).</td></tr>
+<tr><td>Global node setting</td><td>একটা Conversation node-কে global করা যায় - call-এর যেকোনো জায়গা থেকে agent এখানে ঝাঁপ দিতে পারবে (যেমন "human-এর কাছে দাও" handler). তিনটি setting বাধ্যতামূলক: <strong>Trigger condition</strong> (স্বাভাবিক ভাষায় নিয়ম), <strong>Cooldown steps</strong> (আবার চালু হওয়ার আগে কত ধাপ যেতে হবে, 0-1000), <strong>Return behavior</strong> (default: আগের node-এ ফেরত).</td></tr>
+<tr class="alt"><td>Model configuration</td><td>STT, LLM, TTS override. <strong>Realtime model toggle:</strong> চালু হলে একটাই low-latency speech-in/speech-out model চলবে; STT ও LLM ওই provider-এ লক হবে, TTS আলাদা override করা যাবে.</td></tr>
+<tr><td>Runtime</td><td>ঢুকলে opening message (থাকলে) বলে, তারপর শোনে. KB attach থাকলে সেখান থেকে তথ্য আনে, প্রয়োজনে tool ডাকে, উত্তর দেয়. বলার পর outgoing edge মূল্যায়ন করে পরের জায়গা ঠিক করে. একাধিক edge মিললে সবচেয়ে উপযুক্তটা; কোনোটাই পরিষ্কার না মিললে default edge.</td></tr>
+<tr class="alt"><td>নিষেধ</td><td>Static-only mode-এ KB attach করা যাবে না (LLM call-ই হয় না). Outgoing edge শূন্য রাখা যাবে না - call dead-end হবে. এখনো তৈরি হয়নি এমন variable reference করা যাবে না (খালি হয়ে যাবে).</td></tr>
+</table>
+<h4>Node 3: Collection - ধাপে ধাপে তথ্য সংগ্রহ</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য</td><td>ক্রমানুসারে প্রশ্ন করে প্রতি ধাপে একটা করে তথ্য নেওয়া. উত্তরের ধরন না মিললে agent আবার জিজ্ঞেস করে. সব ধাপ শেষ হলে workflow এগোয়. Survey ও form-filling-এর মূল node এটাই.</td></tr>
+<tr class="alt"><td>Connection</td><td>এক বা একাধিক incoming; ঠিক একটা outgoing (শেষ হলে যেখানে যাবে); ঐচ্ছিক early-exit পথ.</td></tr>
+<tr><td>Step-এর গঠন</td><td>প্রতিটা step ঠিক একটা variable সংগ্রহ করে: Description (প্রসঙ্গ, <code>{{variable}}</code> চলবে, বলা হয় না), Instructions (কীভাবে জিজ্ঞেস করবে), Exact opening line (ঐচ্ছিক, হুবহু বলা হবে), Field name (lowercase, digit, underscore; অক্ষর বা underscore দিয়ে শুরু), Field type (string, number, boolean, enum), Field description (extraction-এর জন্য অত্যন্ত জরুরি), Allowed values (শুধু enum-এ), Required/Optional.</td></tr>
+<tr class="alt"><td>Optional step</td><td>Step optional (<code>required: false</code>) হলে compiler একটা sibling <code>skip_&lt;step&gt;</code> tool তৈরি করবে ও scope-এ skip clause যোগ করবে, যাতে agent caller-এর সঙ্গে নিশ্চিত হয়ে মান ছাড়াই এগোতে পারে. সব step বাধ্যতামূলক ধরে নেওয়া যাবে না.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 16</span></div>
+</div>
+<!-- PAGE 17: COLLECTION 2 + VARIABLE EXTRACTION -->
+<div class="page">
+<h4>Node 3: Collection (চলমান)</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>আরও configuration</td><td>Opening message (প্রথম step-এর আগে একবার বলা হয়, <code>{{variable}}</code> চলবে; খালি থাকলে প্রথম step সরাসরি শুরু); per-step model override (STT, LLM, TTS); per-step voice setting; "Use separate TTS" latency optimization; Allow ending call ও Additional end-call guidance (Conversation-এর মতোই); <strong>Early-exit condition</strong> - প্রতি step-এর পর যাচাই হয়, সত্যি হলে বাকি step বাদ দিয়ে early-exit target-এ যায়.</td></tr>
+<tr class="alt"><td>Runtime</td><td>Opening message একবার. তারপর প্রতি step: opening line বা improvisation দিয়ে প্রশ্ন, শোনা, ধরন অনুযায়ী extraction-এর চেষ্টা, ব্যর্থ হলে ভদ্রভাবে আবার জিজ্ঞেস. সফল হলে মান variable-এ জমা. প্রতি step-এর পর early-exit যাচাই. সব শেষে একমাত্র outgoing edge.</td></tr>
+<tr><td>Escape tool (গুরুত্বপূর্ণ)</td><td>Collection চলাকালীন caller মাঝপথে বের হতে পারবে. Compiler নিজে থেকে escape tool বসাবে: global node handoff, end call ও transfer - তিনটাই slot-filling-এর মাঝখান থেকে কাজ করবে. অর্থাৎ অর্ধেক তথ্য দেওয়ার পর "মানুষের সঙ্গে কথা বলব" বললে agent বর্তমান প্রশ্ন আবার জিজ্ঞেস করবে না. এই tool author নিজে যোগ করতে পারবে না, আবার Collection node-এ নিজের tool বা KB attach করাও যাবে না.</td></tr>
+<tr class="alt"><td>নিষেধ</td><td>Collection node বা step-এ fine-tuning example দেওয়া যাবে না (schema-তে field-ই নেই). Step খারাপ extract করলে ঠিক করার জায়গা হলো field description, step instruction বা LLM override. Field description বাদ দেওয়া যাবে না. অনেক অসম্পর্কিত field এক Collection-এ ঢোকানো যাবে না - যৌক্তিক কাজ অনুযায়ী ভাগ করতে হবে. Caller-এর সঙ্গে আড্ডা-জাতীয় কথোপকথন দরকার হলে Collection নয়, Conversation ব্যবহার হবে.</td></tr>
+</table>
+<h4>Node 4: Variable Extraction - নীরবে তথ্য বের করা</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য</td><td>পর্দার আড়ালে নীরব node. ইতিমধ্যে হয়ে যাওয়া কথোপকথন পড়ে এক বা একাধিক typed মান variable-এ বের করে - caller-কে কিছুই জিজ্ঞেস না করে. Caller নিজে থেকে তথ্য দিয়ে ফেললে তা কাজে লাগানোর উপায় এটাই.</td></tr>
+<tr class="alt"><td>Connection</td><td>এক বা একাধিক incoming; ঠিক একটা outgoing.</td></tr>
+<tr><td>Configuration</td><td>Label; Fields তালিকা (প্রতিটা: Name, Type - string/number/boolean/enum, Description - LLM কী খুঁজবে, Allowed values - enum-এর জন্য); Fine-tuning (response) example - জটিল extraction-এ জোরালোভাবে সুপারিশকৃত; Model configuration - শুধু LLM override (STT/TTS এখানে ব্যবহৃত হয় না).</td></tr>
+<tr class="alt"><td>Runtime</td><td>Node-এ ঢুকলে বিদ্যমান conversation history-র উপর একটা LLM call হয়. মিল পেলে প্রতিটা field ভরে; না পেলে খালি থাকে (string/enum-এর জন্য <code>""</code>, number/boolean-এর জন্য <code>null</code>). তারপর সঙ্গে সঙ্গে outgoing edge - কোনো বিরতি নেই, caller কিছু টের পায় না.</td></tr>
+<tr><td>নিষেধ</td><td>তথ্য সংগ্রহের জন্য এটা নয় (সেটা Collection-এর কাজ). Extraction সবসময় সফল হবে ধরে নেওয়া যাবে না - পরের Decision node-এ খালি/null যাচাই বাধ্যতামূলক. এক call-এ অনেক বেশি field দিলে accuracy কমে - field বাড়লে node ভাগ করতে হবে.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 17</span></div>
+</div>
+<!-- PAGE 18: CALL API + DECISION -->
+<div class="page">
+<h4>Node 5: Call API - call চলাকালে HTTP request</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য</td><td>Call চলার মাঝখানে বাইরের service-এ HTTP request পাঠানো, প্রয়োজনে "অপেক্ষা করুন" লাইন বলা, আর response থেকে মান variable-এ রাখা.</td></tr>
+<tr class="alt"><td>Connection</td><td>এক বা একাধিক incoming; একটা outgoing success-এর জন্য; একটা outgoing error/timeout-এর জন্য (fallback edge). Error edge বাঁধা প্রায় বাধ্যতামূলক - API ব্যর্থ হতেই পারে.</td></tr>
+<tr><td>Configuration</td><td>Label; HTTP method (GET, POST, PUT, PATCH, DELETE); URL (<code>{{variable}}</code> চলবে, মান স্বয়ংক্রিয়ভাবে URL-encode হবে); Headers (key/value, দুটোতেই <code>{{variable}}</code>); Request body (POST/PUT/PATCH-এ; Content-Type অনুযায়ী JSON, form-urlencoded বা multipart. JSON-এ উদ্ধৃতিসহ <code>"{{var}}"</code> লিখলে JSON-typed literal হবে - number ও boolean-এর উদ্ধৃতি নিজে থেকে খুলে যাবে. উদ্ধৃতি ছাড়া placeholder হুবহু বসে, string-এর জন্য ঝুঁকিপূর্ণ); <strong>Response mapping</strong> (JSON path যেমন <code>$.data.account.status</code>, variable name, value type: Auto/String/Number/Boolean); Speak while waiting (ঐচ্ছিক লাইন); <strong>Timeout</strong> 0-300s; <strong>Retry count</strong> 0-10 (default 0); Retry message (প্রতি retry-এর আগে বলা হবে - retry আর নীরব নয়); Error fallback message (error edge না থাকলে, success edge নেওয়ার আগে বলা হবে); Error terminal message (কোনো পথই না থাকলে, বন্ধ হওয়ার আগে).</td></tr>
+<tr class="alt"><td>বার্তার নিয়ম</td><td>তিন ধরনের বার্তাতেই <code>{{variable}}</code> চলবে ও static text হিসেবে validate হবে. না দিলে ভাষা অনুযায়ী default আসবে - যাতে বাংলা বা Japanese workflow-র মাঝখানে ইংরেজি filler না বাজে.</td></tr>
+<tr><td>Runtime ও reliability</td><td>Variable interpolate করে request পাঠানো, waiting line বলা, response parse, mapping অনুযায়ী variable লেখা, success edge. Timeout, network failure বা non-OK status হলে error edge. HTTP redirect follow হবে. Header মানের আগ-পিছের whitespace ও control character কেটে ফেলা হবে. 2xx status-এর সঙ্গে malformed JSON এলেও node ভাঙবে না. Request body call log-এ থাকবে, debug timeline-এ API response payload দেখা যাবে (সংবেদনশীল plain text redact করে). Template-format ত্রুটি retry block-এর ভিতরে ধরা পড়বে, যাতে তা error edge-এ যায়, node crash না করে. Retry একই interpolate করা request আবার পাঠায় - variable নতুন করে মূল্যায়ন হয় না, তাই খালি variable-জনিত ভুল URL retry দিয়ে ঠিক হবে না.</td></tr>
+</table>
+<h4>Node 6: Decision - নীরব router</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য ও connection</td><td>শর্ত মূল্যায়ন করে call-কে একাধিক outgoing edge-এর একটায় পাঠায়. Caller কিছুই শোনে না. এক বা একাধিক incoming; প্রতি শর্তে একটা করে outgoing, সঙ্গে ঠিক একটা default (else) edge.</td></tr>
+<tr class="alt"><td>দুই পদ্ধতি</td><td><strong>Math expression:</strong> নির্ধারিত (deterministic) - variable তুলনা, একই input-এ সবসময় একই output. <strong>LLM condition:</strong> সম্ভাবনামূলক - agent কথোপকথনের প্রসঙ্গ ও প্রতিটা branch-এর স্বাভাবিক ভাষার বিবরণ পড়ে সবচেয়ে উপযুক্তটা বেছে নেয় (যেমন "caller বিরক্ত মনে হচ্ছে").</td></tr>
+<tr><td>Configuration</td><td>Label; Decision method; Conditions (ক্রমানুসারে তালিকা: label, math mode-এ clause (variable + operator + value, AND/OR দিয়ে যুক্ত), LLM mode-এ prompt description, target edge); Fine-tuning (transition) example - শুধু LLM mode-এ. <strong>Model override নেই:</strong> LLM-mode Decision workflow default LLM-এই চলবে.</td></tr>
+<tr class="alt"><td>Runtime</td><td>শর্তগুলো উপর থেকে নিচে ক্রমে মূল্যায়ন হয়. প্রথম মিলটাই জেতে. কোনোটা না মিললে default edge. তাই শর্ত সাজাতে হবে সবচেয়ে নির্দিষ্ট থেকে সবচেয়ে সাধারণের দিকে.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 18</span></div>
+</div>
+<!-- PAGE 19: TRANSFER + END CALL + MATH -->
+<div class="page">
+<h4>Node 7: Transfer - মানুষ বা অন্য agent-এর কাছে হস্তান্তর</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য ও connection</td><td>Caller-কে phone number, queue বা অন্য agent-এর কাছে দেওয়া. এক বা একাধিক incoming; সাধারণত একটা outgoing (transfer ব্যর্থ হলে বা caller ফিরলে যে পথ).</td></tr>
+<tr class="alt"><td>তিন ধরন</td><td><strong>Cold:</strong> সঙ্গে সঙ্গে transfer, গন্তব্যের সঙ্গে আগে কথা হয় না. <strong>Warm (non-agentic):</strong> caller hold-এ থাকে, system আলাদা করে human গন্তব্যে call করে, দুই পা তৈরি হলে bridge করে. <strong>Warm (agentic):</strong> একই, তবে গন্তব্য আরেকটা AI agent; consultation instruction দিয়ে বলা যায় ওই agent কীভাবে আচরণ করবে.</td></tr>
+<tr><td>Configuration</td><td>Label; Transfer type; Destination (আন্তর্জাতিক আকারে phone number, যেমন <code>+15555550123</code>, অথবা SIP address); Hold message (শুধু warm-এ); Consultation agent instructions (শুধু warm-agentic-এ); Timeout (গন্তব্য উত্তর দেওয়া পর্যন্ত অপেক্ষা); Ringing timeout (শুধু warm-এ - human গন্তব্য কতক্ষণ বাজবে, তারপর leg বাতিল করে caller agent-এর কাছে ফিরবে); <strong>Error Fallback Message</strong> (transfer ব্যর্থ হলেও failure branch থাকলে এটা বলে কথোপকথন চলবে, যেমন "যোগাযোগ করতে পারলাম না - আমরা চালিয়ে যাই"); <strong>Error Terminal Message</strong> (failure branch না থাকলে এটা বলে call শেষ হবে). দুটো বার্তারই সীমা 500 character.</td></tr>
+<tr class="alt"><td>Runtime</td><td>Cold transfer call signaling দিয়ে সঙ্গে সঙ্গে হয়. Warm-এ caller hold-এ, গন্তব্যে call, bridge. Ringing timeout পেরিয়ে গেলে leg বাতিল, caller agent-এর কাছে ফিরে আসে. Transfer node চলাকালে caller muted থাকে.</td></tr>
+<tr><td>নিষেধ</td><td>নিজের নিয়ন্ত্রণে নেই বা test করা হয়নি এমন number-এ transfer করা যাবে না. Workflow-এর মাঝখানে Transfer রেখে caller স্বয়ংক্রিয়ভাবে ফিরে আসবে এমন আশা করা যাবে না - transfer মানেই call-এর নিয়ন্ত্রণ ছেড়ে দেওয়া.</td></tr>
+</table>
+<h4>Node 8: End Call</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য ও connection</td><td>Call পরিষ্কারভাবে শেষ করা, ঐচ্ছিক farewell ও ঐচ্ছিক post-call webhook সহ. এক বা একাধিক incoming; কোনো outgoing নেই.</td></tr>
+<tr class="alt"><td>Configuration</td><td>Label; <strong>Farewell type:</strong> No farewell (সঙ্গে সঙ্গে hang up), Static text (<code>{{variable}}</code> চলবে), AI-generated (নির্দেশ অনুযায়ী agent বিদায় বার্তা গড়বে, যা ঘটেছে তার সারসংক্ষেপসহ); Farewell text বা instructions; Webhook URL (ঐচ্ছিক, HTTPS, URL-এ <code>{{variable}}</code> চলবে); Disposition tags (ঐচ্ছিক free-form label, যেমন <code>resolved</code>, <code>transferred</code>, <code>callback_required</code> - analytics-এর জন্য); Delete room on end (default on). <strong>Model override নেই</strong> - AI-generated farewell workflow default LLM ও TTS-এ চলবে.</td></tr>
+<tr><td>Runtime ও সতর্কতা</td><td>ক্রম: farewell বলা, hang up, webhook fire, resource পরিষ্কার. Webhook একবারই fire হয়, retry নেই - তাই এটা দিয়ে hard guarantee-র কাজ করা যাবে না, শুধু best-effort logging. প্রতিটা workflow-তে অন্তত একটা End Call থাকতেই হবে; না থাকলে call অনির্দিষ্টভাবে ঝুলে থাকতে পারে.</td></tr>
+</table>
+<h4>Node 9: Math - নীরব হিসাব</h4>
+<table>
+<tr><th style="width:20%">বিষয়</th><th>Specification</th></tr>
+<tr><td>উদ্দেশ্য</td><td>LLM ছাড়া, caller-কে কিছু না বলে, পেছনে সংখ্যার হিসাব করা. ক্রমানুসারে সংজ্ঞায়িত operation দিয়ে numeric variable হালনাগাদ করে.</td></tr>
+<tr class="alt"><td>Configuration</td><td>প্রতিটা operation: target Variable, Operator (যেমন Add), Number বা অন্য Variable (<code>{{variable}}</code> দিয়ে), Description (ঐচ্ছিক নোট). "+ Add operation" দিয়ে একাধিক হিসাব পরপর সাজানো যায়.</td></tr>
+<tr><td>Runtime</td><td>নীরব ও তাৎক্ষণিক. Operation তালিকার ক্রমেই প্রয়োগ হয়, পরের ধাপ আগের ফলের উপর দাঁড়াতে পারে. Arithmetic ত্রুটি হলে (যেমন শূন্য দিয়ে ভাগ) target variable অপরিবর্তিত থাকে ও flow নির্দিষ্ট error edge নেয়. Non-numeric variable-কে target করা যাবে না; error edge বাঁধা বাধ্যতামূলক.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 19</span></div>
+</div>
+<!-- PAGE 20: EDGES + OPERATORS + VARIABLES -->
+<div class="page tight tight2">
+<h4>FR-D (চলমান). Edge, decision operator ও variable system</h4>
+<h4>Edge-এর ধরন (8টি)</h4>
+<p><strong>Direct</strong> - শর্ত ছাড়া, source শেষ হলেই. <strong>Conditional (LLM)</strong> - শুধু Conversation থেকে; agent প্রসঙ্গ দেখে ঠিক করে. <strong>Conditional (math)</strong> - শুধু Conversation থেকে; নির্ধারিত variable যাচাই. <strong>On-reply</strong> - caller-এর প্রথম উত্তরের পরই fire হয়; on-reply edge থাকলে Conversation-এ অন্য outgoing edge থাকতে পারবে না. <strong>Session-start</strong> - Start থেকে একমাত্র edge. <strong>Logic-branch</strong> - Decision-এর শর্তের edge. <strong>Logic-default</strong> - Decision-এর fallback. <strong>Error-fallback</strong> - Call API node-এর error edge.</p>
+<p><strong>Edge-এ যা সাজানো যায়:</strong> Label (static text, এতে <code>{{variable}}</code> interpolate হয় না); Edge type; Condition method; Prompt condition (LLM edge-এ <code>{{variable}}</code> চলবে); Equation clauses (math edge-এ); <strong>Memory mode</strong> - পরের node পুরো history পাবে (<code>full</code>) নাকি নতুন করে শুরু করবে (<code>fresh</code>). পুরনো <code>summarized</code> import-এ <code>full</code> হয়ে যাবে.</p>
+<p><strong>Edge-এর নিয়ম:</strong> Edge-এ variable তৈরি করা যায় না. একাধিক conditional edge ক্রমে মূল্যায়ন হয়, প্রথম মিল জেতে. Self-loop সম্ভব, কিন্তু validator সতর্ক করবে. Node মুছলে তার সব edge মুছে যাবে. Start থেকে End Call পর্যন্ত অন্তত একটা পথ থাকতেই হবে. Canvas চিহ্ন: solid = direct/default, long-dashed = LLM-conditional, short-dashed = on-reply, dotted = error-fallback.</p>
+<h4>Math operator (Decision ও conditional edge-এ অভিন্ন)</h4>
+<table>
+<tr><th style="width:24%">শ্রেণি</th><th>Operator ও আচরণ</th></tr>
+<tr><td>Equality</td><td><code>==</code> (case-sensitive), <code>!=</code>, <code>equals_ci</code> (case-insensitive - LLM-ভরা মানের জন্য নিরাপদ), <code>not_equals_ci</code>. Boolean type-aware: <code>True == "true"</code> ও <code>True == "yes"</code> দুটোই true. মানের আগ-পিছের whitespace নিজে থেকে কাটা হয়.</td></tr>
+<tr class="alt"><td>Numeric</td><td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> - দুই পাশই সংখ্যা হলে numeric তুলনা, নইলে lexicographic. Non-numeric মান numeric variable-এর বিরুদ্ধে গেলে validator warning দেবে.</td></tr>
+<tr><td>Date</td><td>একই operator ISO-8601 (<code>YYYY-MM-DD</code>) হলে calendar তুলনা. Non-ISO তারিখ text তুলনায় পড়ে ভুল ফল দেয় - তারিখ সবসময় ISO-তে বাধ্যতামূলক.</td></tr>
+<tr class="alt"><td>Containment</td><td><code>contains</code> - list-এ element বা string-এ substring আছে কিনা. Case-sensitive.</td></tr>
+<tr><td>Existence</td><td><code>exists</code> - শুধু আসল মানেই true; null, খালি string, শুধু whitespace হলে false. <code>not_exists</code> তার উল্টো. Value field উপেক্ষিত হয়.</td></tr>
+<tr class="alt"><td>Clause যুক্ত করা</td><td>AND (সব সত্যি) ও OR (অন্তত একটা সত্যি), তবে এক স্তরেই - nested group নেই. Nested logic লাগলে দুটো Decision node-এ ভাগ করতে হবে.</td></tr>
+</table>
+<h4>Variable system</h4>
+<p><strong>ঘোষণা:</strong> Variables panel থেকে name, type, বিবরণ ও default মান দিয়ে. <strong>নামকরণ:</strong> lowercase letter, digit, underscore; সর্বোচ্চ 64 character; case-sensitive; পুরো workflow-তে অনন্য (Collection step, Variable Extraction field ও Call API mapping-এর নামসহ); reserved keyword নিষিদ্ধ; তিনটি internal নাম নিষিদ্ধ - <code>_previous_node</code>, <code>_global_cooldown</code>, <code>_secret_vars</code> (শুধু এই তিনটাই).</p>
+<p><strong>Type (6টি):</strong> string (alias: text), number, boolean, enum (নির্দিষ্ট allowed value), date (<code>YYYY-MM-DD</code>), list (মূলত <code>contains</code>-এর জন্য).</p>
+<p><strong>Interpolation হয়:</strong> Conversation ও Collection-এর instruction, opening, description ও exact line-এ; Call API-র URL, header, body ও waiting line-এ; retry/fallback/terminal বার্তায়; Transfer hold message-তে; End Call farewell ও webhook URL-এ; global prompt-এ; fine-tuning example-এর turn text-এ; LLM-mode Decision ও conditional edge-এর prompt condition-এ. <strong>হয় না:</strong> edge label-এ, variable নামে, math clause-এ (সেখানে নাম দিয়ে সরাসরি reference হয়).</p>
+<p><strong>Rendering:</strong> boolean - lowercase <code>true</code>/<code>false</code>; missing বা null - খালি string (agent "none" বলবে না); number - যেমন আছে; list - comma দিয়ে যুক্ত; URL-এ - URL-encoded; JSON body-তে উদ্ধৃতিসহ placeholder - JSON-typed literal. বানান ভুল variable (<code>{{misspelled_var}}</code>) error না দিয়ে খালি string হয় - validator design সময়ে undeclared reference ধরবে.</p>
+<p><strong>Response coercion (Call API ও tool mapping-এ):</strong> Auto (JSON মান হুবহু; Decision-এ অমিলের ঝুঁকি), String (সব text), Number (সংখ্যার মতো text আসল সংখ্যায়; না মিললে অপরিবর্তিত), Boolean (<code>"yes"/"true"/"1"/1</code> থেকে true; <code>"no"/"false"/"0"/0</code> থেকে false). Decision-এ ব্যবহৃত variable-এর type সবসময় স্পষ্টভাবে বেছে নিতে হবে.</p>
+<p><strong>System dynamic variable (ঘোষণা ছাড়াই পাওয়া যায়):</strong> <code>{{from_number}}</code>, <code>{{to_number}}</code>, <code>{{call_id}}</code>, <code>{{call_direction}}</code>, <code>{{current_date_time_utc}}</code>, <code>{{sip_call_id}}</code> (শুধু inbound phone call-এ; outbound ও web call-এ খালি).</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 20</span></div>
+</div>
+<!-- PAGE 21: FINE-TUNING + VALIDATION -->
+<div class="page">
+<h4>FR-D (চলমান). Fine-tuning example, model override, validation ও save</h4>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-D-090</td><td><strong>Fine-tuning example:</strong> Node অনুযায়ী LLM-কে শেখানোর ছোট কথোপকথনের নমুনা. দুই ধরন: <strong>Response example</strong> (কীভাবে উত্তর দেবে) - Conversation ও Variable Extraction-এ; <strong>Transition example</strong> (কোন edge নেবে) - Conversation, LLM-mode Decision ও Call API-তে. Math-mode Decision-এ example চলে না. <strong>Collection-এ কোনো example-ই চলে না.</strong> Example-এর গঠন: ক্রমানুসারে turn (user turn, agent turn, function-call turn, function-result turn), transition-এর ক্ষেত্রে target edge. পরামর্শ: node প্রতি 2-5টি, আগে সাধারণ ঘটনা, পরে edge case; আসল call transcript থেকে নেওয়া example সবচেয়ে ভালো; turn ছোট রাখা; প্রয়োজনে turn text-এ <code>{{variable}}</code>.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-091</td><td><strong>Model override matrix:</strong> Override শুধু তিন জায়গায়: Conversation node (STT+LLM+TTS), Collection step (STT+LLM+TTS), Variable Extraction node (শুধু LLM). Decision ও End Call-এ override field-ই থাকবে না - দুটোই workflow default LLM-এ চলবে. Static-only Conversation-এ LLM override-এর শ্রাব্য প্রভাব নেই.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-092</td><td><strong>KB attach (flow-তে):</strong> KB শুধু Conversation node-এ যুক্ত হবে (বিস্তারিত FR-E). Top-K default 3, range 0-50. মুছে ফেলা KB reference থাকলে validation error. খালি KB error নয়, শুধু search ফল শূন্য.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-093</td><td><strong>Validation:</strong> সবসময় চলমান যাচাই. তিন জায়গায় প্রতিক্রিয়া: node/edge-এ লাল highlight, validation panel (severity অনুযায়ী তালিকা), আর blocking error থাকলে Test Agent ও Export বোতাম disabled. <strong>Blocking error-এর মধ্যে:</strong> Start নেই বা একাধিক; Start থেকে পৌঁছানো যায় না এমন node; মুছে যাওয়া node-এর দিকে edge; on-reply-এর সঙ্গে অন্য outgoing edge; Decision-এ default branch নেই; নেই এমন variable reference; Collection step-এ field name/description নেই; অবৈধ বা duplicate extraction field নাম; Call API URL/body-তে syntax ভুল; variable দুইবার ঘোষণা; reserved internal নামের ব্যবহার; length limit বা numeric range লঙ্ঘন. <strong>Warning (আটকায় না):</strong> ঘোষিত কিন্তু অব্যবহৃত variable; End Call নয় এমন dead-end node; একই variable-এ দুই node-এর লেখা; খালি term-এর pronunciation; অসমর্থিত node-এ example.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-094</td><td><strong>Enforced limit:</strong> Global prompt 20,000 character; node prompt/instruction 16,000; static text ও description 7,000; JSON request body 32,768; URL 2,048; identifier ও tool name 64; node label 80. Numeric range: timeout 0-300s; retry 0-10; KB top-K 0-50; user-away timeout 0-3600s; max tool steps 0-100; min words to interrupt 0-50; global cooldown 0-1000; DTMF detection delay 0-60,000 ms; response delay 0-60,000 ms. সব range-এর সর্বনিম্ন 0.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-095</td><td><strong>Auto-save:</strong> প্রতিটা বদল সঙ্গে সঙ্গে save হবে (Save বোতাম নেই). Verbex-এর সীমাবদ্ধতা - local storage-এ save, device বদলালে পাওয়া যায় না - আমরা সেটা করব না: save হবে server-এ, যেকোনো device থেকে পাওয়া যাবে. এটা আমাদের সচেতন উন্নতি.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-D-096</td><td><strong>Import / Export:</strong> Workflow JSON হিসেবে export হবে - node, edge, variable, preset, global prompt, pronunciation, agent default, language ও fine-tuning example সবসহ. Blocking error থাকলে export হবে না. Import বর্তমান workflow প্রতিস্থাপন করবে (আগে backup-এর সতর্কতা). পুরনো schema-র export import-এ পরিষ্কার error দিয়ে প্রত্যাখ্যান হবে, নীরবে বদলে দেওয়া হবে না.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-D-097</td><td><strong>Canvas interaction:</strong> Palette থেকে drag করে node যোগ; port টেনে edge তৈরি (নিয়ম ভাঙলে সতর্কতাসহ প্রত্যাখ্যান); node টেনে সাজানো (শুধু visual); Auto Layout বোতামে উপর থেকে নিচে ক্রমানুসারে সাজানো; zoom (control বা mouse wheel), pan (spacebar+drag বা middle-click drag), minimap; click করে select, খালি canvas-এ click করে deselect. Verbex-এ multi-select, copy/paste ও undo/redo নেই - আমাদের V1-তে অন্তত <strong>undo/redo থাকবে</strong>, কারণ বড় flow-তে এটা ছাড়া কাজ করা যায় না. বড় বদলের আগে Export দিয়ে backup নেওয়ার পরামর্শ UI-তে থাকবে.</td><td>Must</td><td>V1</td></tr>
+</table>
+<p><strong>Acceptance (FR-D সামগ্রিক):</strong> 9টি node-এর প্রতিটা দিয়ে অন্তত একটা করে test workflow বানিয়ে test call চালানো যাবে. Validation-এর প্রতিটা blocking error ইচ্ছাকৃতভাবে তৈরি করে দেখা যাবে যে Test ও Export আটকে যায়. Export করা JSON নতুন workflow-তে import করে হুবহু একই আচরণ পাওয়া যাবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 21</span></div>
+</div>
+<!-- PAGE 22: FR-E KB -->
+<div class="page">
+<h3>FR-E. Knowledge Base (RAG)</h3>
+<p>Knowledge Base হলো তথ্যের কেন্দ্রীয় ভাণ্ডার, যেখান থেকে agent সঠিক ও সামঞ্জস্যপূর্ণ উত্তর দেয়. কাজের ধরন হলো RAG (Retrieval Augmented Generation): প্রশ্ন এলে প্রাসঙ্গিক অংশ (chunk) খুঁজে LLM-এর context-এ দেওয়া হয়, LLM সেই ভিত্তিতে উত্তর দেয়.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-E-001</td><td><strong>কেন্দ্রীয় ব্যবস্থাপনা:</strong> KB তৈরি, সম্পাদনা ও মুছে ফেলা শুধু Owner, শুধু My Workspace থেকে. তৈরি হওয়া KB যেকোনো workspace-এ যুক্ত করা যাবে. Member KB তৈরি করতে পারবে না, কিন্তু agent-এ যুক্ত করতে পারবে. (অধিকার ছক FR-A ও workspace KB access নিয়ম অনুযায়ী.)</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-E-002</td><td><strong>KB তৈরি:</strong> নাম, বিবরণ ও <strong>ভাষা</strong> (একটা KB-তে একটাই ভাষার document থাকবে). Directory/folder আকারে সাজানো যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-E-003</td><td><strong>Document upload:</strong> সমর্থিত format: PDF, DOCX, TXT, MD, XLSX, XLS (API ingestion অনুযায়ী). মোট file আকারের সীমা প্রতি KB 100 MB - এর বেশি হলে search ধীর হয়. এছাড়া manual Q&amp;A pair যোগ করা যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-E-004</td><td><strong>Website ingestion:</strong> URL দিয়ে web page যোগ করা. দুই ধাপ: প্রথমে website-এর URL আবিষ্কার (discovery), তারপর বেছে নেওয়া page crawl. সীমা প্রতি KB 300 page. Website data শুধু যোগ করার সময় একবারই নেওয়া হয়, live টানা হয় না - UI-তে এই কথা পরিষ্কার থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-E-005</td><td><strong>Async ingestion:</strong> Upload বা crawl সঙ্গে সঙ্গে 202 দিয়ে গৃহীত হবে; parsing, chunking, embedding ও indexing পেছনে worker-এ চলবে. Document status (processing/completed/failed) দেখা যাবে. শুধু <strong>Completed</strong> হওয়া document-ই search-এ আসবে. কোনো document update করার পথ থাকবে না - প্রতিটা submission নতুন document ID তৈরি করবে; তথ্য বদলাতে হলে পুরনোটা মুছে আবার দিতে হবে (ক্রমটা atomic নয়, UI সতর্ক করবে).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-E-006</td><td><strong>Chunking strategy (5টি):</strong> Fixed Size, Semantic, Sentence, Paragraph, Recursive. Default Recursive (সাধারণ কাজে সবচেয়ে উপযুক্ত). প্রতিটা document-এর indexed chunk পরীক্ষা করা যাবে (Inspect Chunks).</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-E-007</td><td><strong>Embedding model:</strong> দুটো পছন্দ - Large (সেরা accuracy, default) ও Small (দ্রুত ও সস্তা). Vector backend বাছাইয়ের সুযোগ থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-E-008</td><td><strong>Hybrid search:</strong> Retrieval হবে semantic (vector) ও keyword search-এর সমন্বয়ে. উন্নত, context-aware chunking; বড় volume-এ টেকসই ingestion (retry, duplicate প্রতিরোধ); জটিল PDF-এর জন্য fallback extraction; Bangla ও Japanese-সহ বহুভাষিক indexing. KB মুছলে তার document ও vector স্থায়ীভাবে মুছে যাবে, ফেরত আনা যাবে না.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-E-009</td><td><strong>Agent-এ যুক্ত করা:</strong> Simple Agent-এর configuration থেকে, আর Flow Builder-এ শুধু Conversation node থেকে. Top-K সাজানো যাবে (flow-তে default 3, 0-50; playground-তে default 5, 1-10).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-E-010</td><td><strong>Runtime আচরণ:</strong> Caller প্রশ্ন করলে LLM search query তৈরি করে, top-K chunk আসে, context-এ যোগ হয়, LLM উত্তর দেয়. প্রাসঙ্গিক chunk না মিললে agent KB ছাড়াই উত্তর দেবে - তবে Stay In Scope preset চালু থাকলে বানিয়ে বলবে না. Retrieval চলার সময় ভাষা অনুযায়ী ছোট wait message বাজবে ("এক মিনিট, দেখছি"), যাতে line মৃত না লাগে. Query ও ফল দুটোই debug timeline-এ লগ হবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-E-011</td><td><strong>Playground:</strong> KB পরীক্ষার জায়গা - নমুনা প্রশ্ন লিখলে কোন chunk আসছে ও relevance score কত, তা দেখা যাবে. Playground শুধু retrieval দেখায়, agent-এর সম্পূর্ণ উত্তর তৈরি করে না - UI-তে পরিষ্কার লেখা থাকবে.</td><td>Should</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-E-012</td><td><strong>Best practice নির্দেশনা:</strong> Product-এর ভিতরেই guide থাকবে: heading ও bullet দিয়ে পরিষ্কার গঠন; সহজ, jargon-মুক্ত ভাষা; গুরুত্বপূর্ণ তথ্য ছবি বা table-এর ভিতরে লুকিয়ে না রেখে text-এ স্পষ্ট লেখা; table-এ পরিষ্কার header, এককসহ মান, merged cell পরিহার, table-এর আগে-পরে ব্যাখ্যা; একই তথ্য নানা ভঙ্গিতে লেখা (ব্যবহারকারীর আসল প্রশ্নের ভাষাসহ); FAQ আকারের entry; document-এর ভাষা ও prompt-এ বলা search query-এর ভাষা এক রাখা.</td><td>Should</td><td>V1</td></tr>
+<tr><td class="req">FR-E-013</td><td><strong>Semantic Search API:</strong> API দিয়ে KB-তে search করে ranked chunk পাওয়া যাবে (FR-P).</td><td>Should</td><td>V1</td></tr>
+</table>
+<p><strong>Acceptance:</strong> 100 MB-র বেশি upload আটকে যাবে; 301তম web page যোগ করা যাবে না; processing অবস্থায় থাকা document search-এ আসবে না, Completed হলেই আসবে; বাংলা document-এর KB-তে বাংলা প্রশ্নে সঠিক chunk ফিরবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 22</span></div>
+</div>
+<!-- PAGE 23: FR-F BUILT-IN TOOLS -->
+<div class="page">
+<h3>FR-F. Tools - built-in tool</h3>
+<p>Tool থাকলেই agent শুধু কথা না বলে কাজও করতে পারে: appointment বুক করা, email পাঠানো, তথ্য খুঁজে আনা, call transfer. দুই ধরনের tool থাকবে: built-in (আগে থেকে তৈরি) ও custom (নিজের API দিয়ে). Tool চালু হয় যখন agent বুঝতে পারে কাজটা দরকার; agent function call তৈরি করে, tool সেটা কার্যকর করে.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-F-001</td><td><strong>Built-in tool তালিকা:</strong> End Call, Transfer Call, Send Email, Book Calendar. প্রতিটা tool dashboard ও API দুইভাবেই agent-এ যোগ, দেখা, সম্পাদনা ও মোছা যাবে (CRUD).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-F-002</td><td><strong>End Call tool:</strong> কাজ শেষ হলে বা caller শেষ করতে চাইলে কথোপকথন বন্ধ করে. Simple Agent-এ built-in হিসেবে থাকবে (Flow Builder-এ এর জায়গা End Call node).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-F-003</td><td><strong>Send Email (Gmail):</strong> শুধু Gmail integration. শর্ত: Gmail account, Google-এ 2-Factor Authentication চালু, App Password তৈরি (16 character). Configuration: From Email, App Password, Description. Template দিয়ে email শুরু করা যাবে. ব্যবহার: confirmation email, meeting summary, গুরুত্বপূর্ণ তথ্য পাঠানো, follow-up. নিরাপত্তা: App Password কখনো দেখানো বা log করা যাবে না; rotate ও revoke করার পথ থাকবে (Google Account থেকে app password মুছলেই access বন্ধ).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-F-004</td><td><strong>Transfer Call tool (Simple Agent-এর জন্য):</strong> Configuration: LLM prompt/description (কখন transfer হবে), Transfer to (number), Transfer type (Cold/Warm), Show transferee's number (caller-কে গন্তব্যের number দেখানো হবে কিনা), Waiting message (খালি থাকলে default), Failure message (খালি থাকলে default). Warm-এর অতিরিক্ত: Consultation instructions (human-কে আগে কী বলা হবে - সমস্যার সারসংক্ষেপ, transfer-এর কারণ, গুরুত্বপূর্ণ বিবরণ) ও Ringing timeout (যেমন 15s). Cold-এ AI human-কে আগে brief করে না; Warm-এ করে.</td><td>Must</td><td>MVP (cold), V1 (warm)</td></tr>
+<tr><td class="req">FR-F-005</td><td><strong>Calendar (Cal.com):</strong> Cal.com-কে কেন্দ্র করে Google Calendar, Outlook ইত্যাদি যুক্ত হবে. শর্ত: Cal.com account, calendar connect, API key, Event Type তৈরি (title, description, duration) ও Event Type ID সংগ্রহ. Configuration: Cal.com API Key, Event Type ID, Time Zone (আকার: <code>Region/City</code>, যেমন <code>Asia/Dhaka</code>; case-sensitive). Function: Book Appointment - নতুন meeting বুক, attendee তথ্য পরিচালনা, স্বয়ংক্রিয় confirmation, Cal.com-এর buffer time ও availability নিয়ম মানা. একাধিক event type (15 মিনিটের পরামর্শ, 30 মিনিটের demo, 1 ঘণ্টার session) সমর্থিত হবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-F-006</td><td><strong>Tool বাছাইয়ের সতর্কতা:</strong> Tool ব্যবহার করা agent-এর জন্য শক্তিশালী model দরকার. UI-তে সতর্কতা থাকবে: GPT-4o-mini ধরনের দুর্বল model-এ tool calling অবিশ্বস্ত হতে পারে; tool থাকলে GPT-4o / GPT-4.1 শ্রেণির model সুপারিশ করা হবে (FR-G-এর model তুলনা অনুযায়ী).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-F-007</td><td><strong>Tool execution নিয়ম:</strong> Tool পরপর (sequentially) চলবে, যাতে সংঘর্ষ না হয়. Backend duplicate call সামলাতে পারবে (idempotency). Tool-এর input যাচাই ছাড়া execution হবে না. Tool response যত ছোট ও প্রয়োজনীয় রাখা যাবে, কথোপকথনে দেরি তত কম - এই নির্দেশনা tool তৈরির পর্দায় থাকবে. Tool-এর performance ও ব্যবহার পর্যবেক্ষণ করা যাবে (FR-M).</td><td>Must</td><td>MVP</td></tr>
+</table>
+<p><strong>Acceptance:</strong> Agent কথোপকথনের মাঝে email পাঠাতে, calendar-এ booking করতে ও cold transfer করতে পারবে. Warm transfer-এ human agent call ধরার আগেই সমস্যার সারসংক্ষেপ শুনবে. ভুল Event Type ID দিলে booking ব্যর্থ হবে ও তা log-এ স্পষ্ট ধরা পড়বে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 23</span></div>
+</div>
+<!-- PAGE 24: FR-F CUSTOM TOOLS -->
+<div class="page">
+<h4>FR-F (চলমান). Custom tool ও automation integration</h4>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-F-008</td><td><strong>Custom tool (HTTP Endpoint):</strong> Dashboard-এ "Add Tool, HTTP Endpoint" দিয়ে REST request-এর আকারে tool তৈরি: Name (বর্ণনামূলক, যেমন <code>create_salesforce_lead</code>), Description (agent যাতে বুঝতে পারে কখন ব্যবহার করবে), Endpoint URL, HTTP Method (GET, POST ইত্যাদি), Headers, Query params ও Body parameters (প্রতিটার type সহ). উদাহরণ ব্যবহার: order status দেখা, CRM-এ lead তৈরি, appointment নেওয়া, customer record হালনাগাদ.</td><td>Must</td><td>MVP (basic), V1 (পূর্ণ)</td></tr>
+<tr class="alt"><td class="req">FR-F-009</td><td><strong>Authentication:</strong> Header-এ API key, Bearer scheme, OAuth credential বা custom পদ্ধতি. Credential vault-এ encrypted থাকবে, কখনো conversation, log বা prompt-এ প্রকাশ হবে না (FR-T).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-F-010</td><td><strong>Parameter-এর নিয়ম:</strong> প্রতিটা parameter-এর format prompt-এ স্পষ্ট লেখার সুযোগ থাকবে (যেমন "user_id-এর আকার হবে <code>USR-XXXXX</code>", "amount ধনাত্মক সংখ্যা, সর্বোচ্চ 2 দশমিক"). Tool-এর trigger শর্ত prompt-এ পরিষ্কার লিখতে হবে ("ব্যবহারকারী আবহাওয়া জিজ্ঞেস করলে get_weather ডাকো").</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-F-011</td><td><strong>Make.com integration pattern:</strong> Custom tool হিসেবে Make webhook যুক্ত করার সম্পূর্ণ নির্দেশিত প্রবাহ থাকবে: Make-এ scenario (Custom Webhook, কাজের module যেমন Google Sheets Update Row, Webhook Response), webhook URL সংগ্রহ, তারপর আমাদের platform-এ tool তৈরি (name, description, endpoint, POST, body parameter). <strong>গুরুত্বপূর্ণ নিয়ম:</strong> Body parameter-এর field নাম Make-এ পাঠানো test data-র নামের হুবহু এক হতে হবে - আলাদা নাম (যেমন <code>phone</code> বনাম <code>phone_number</code>) হলে mapping হবে না. Test call দিয়ে যাচাইয়ের ধাপ guide-এ থাকবে.</td><td>Should</td><td>V1</td></tr>
+<tr><td class="req">FR-F-012</td><td><strong>Zapier integration pattern:</strong> একই ধাঁচে Zapier Zap (Catch Hook trigger, তারপর Google Sheets Create Row-এর মতো action) custom tool হিসেবে যুক্ত করা যাবে. Webhook URL দিয়ে tool তৈরি, test data পাঠিয়ে Zap-এর data structure শেখানো, তারপর web call-এ পরীক্ষা. Guide-এ থাকবে: বর্ণনামূলক নাম, পুঙ্খানুপুঙ্খ test, credential নিরাপদে রাখা, নিয়মিত monitoring.</td><td>Should</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-F-013</td><td><strong>CRM pattern (Salesforce উদাহরণ):</strong> পরিচিত CRM-এর জন্য তৈরি recipe থাকবে - lead তৈরি, record খোঁজা, record হালনাগাদ - যাতে integrator শূন্য থেকে শুরু না করে.</td><td>Could</td><td>V1</td></tr>
+<tr><td class="req">FR-F-014</td><td><strong>Tool test:</strong> Agent live করার আগেই প্রতিটা tool আলাদাভাবে test করা যাবে (নমুনা input দিয়ে আসল endpoint-এ ডেকে ফল দেখা). Test-এর ফলাফল (status, সময়, response) দেখা যাবে.</td><td>Must</td><td>V1</td></tr>
+</table>
+<div class="notebox"><p><strong>Flow Builder-এর সঙ্গে সম্পর্ক:</strong> Flow agent-এ author-configured tool শুধু Conversation node-এ যুক্ত হয়. Call API node হলো তার নির্ধারিত (deterministic) রূপ - কখন ডাকা হবে তা flow ঠিক করে, LLM না. দুটোই একই tool registry ও credential vault ব্যবহার করবে, যাতে একই integration দুইবার বানাতে না হয়.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 24</span></div>
+</div>
+<!-- PAGE 25: FR-G CONFIGURE -->
+<div class="page">
+<h3>FR-G. Agent configuration - language, model, STT, voice</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-G-001</td><td><strong>Language:</strong> Agent-এর প্রধান ভাষা বাছাই (Bangla, English, Japanese - V2). ভাষা STT ও TTS দুটোকেই প্রভাবিত করে. লক্ষ্য দর্শক অনুযায়ী ভাষা বাছাইয়ের hint UI-তে থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-G-002</td><td><strong>LLM বাছাই:</strong> Catalog থেকে model বাছাই (Section 5.5). প্রতিটা model-এর কার্ডে থাকবে: intelligence স্তর, latency, cost স্তর, context window, tool calling সক্ষমতা ও কোন কাজে সেরা. নিচের তুলনা ছক UI-তেই দেখানো হবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-G-003</td><td><strong>STT বাছাই:</strong> ভাষা অনুযায়ী ছাঁটা তালিকা থেকে STT module বাছাই. Realtime model বাছলে STT বাছাই নিষ্ক্রিয় থাকবে (আলাদা STT লাগে না).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-G-004</td><td><strong>Voice বাছাই:</strong> ভাষা, লিঙ্গ, accent, speaking style ও brand মিল অনুযায়ী voice বাছাই. Voice preview: Flow Builder-এ আলাদা preview বোতাম না থাকলেও আমাদের পণ্যে <strong>voice preview বোতাম থাকবে</strong> (Verbex-এর ঘাটতি আমরা পূরণ করব) - না হলে test call দিয়েই শুনতে হবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-G-005</td><td><strong>নিজের Bangla model:</strong> Verbex Bangla Mini-র ধাঁচে বাংলা-বিশেষ model catalog-এ থাকবে (V2): বাংলায় tool calling-এ দক্ষ, GPT-4o/4.1-এর চেয়ে দ্রুত. Model card আলাদা page-এ থাকবে.</td><td>Must</td><td>V2</td></tr>
+<tr class="alt"><td class="req">FR-G-006</td><td><strong>Custom model:</strong> OpenAI-compatible যেকোনো LLM যুক্ত করা যাবে. শর্ত: OpenAI-compatible হতে হবে, streaming response সমর্থন করতে হবে, tool calling সমর্থন করতে হবে. Custom model শুধু নিজের organization-এরই হবে.</td><td>Should</td><td>V1</td></tr>
+</table>
+<h4>Model তুলনা (UI-তে হুবহু এই ছক)</h4>
+<table>
+<tr><th>Model</th><th>Performance</th><th>Cost</th><th>সেরা যে কাজে</th><th>Tool calling</th></tr>
+<tr><td>GPT-4.1</td><td>সর্বোচ্চ</td><td>সর্বোচ্চ</td><td>জটিল কাজ, 1M token পর্যন্ত context</td><td>চমৎকার</td></tr>
+<tr class="alt"><td>GPT-4.1-mini</td><td>উচ্চ</td><td>মাঝারি</td><td>ভারসাম্যপূর্ণ performance ও খরচ (PCA-র default-ও এই শ্রেণি)</td><td>চমৎকার</td></tr>
+<tr><td>GPT-4.1-nano</td><td>মাঝারি</td><td>কম</td><td>সহজ কাজ, classification</td><td>সীমিত</td></tr>
+<tr class="alt"><td>GPT-4o</td><td>উচ্চ</td><td>বেশি</td><td>জটিল নির্দেশ, Simple Agent-এর প্রথম পছন্দ</td><td>চমৎকার</td></tr>
+<tr><td>GPT-4o Mini</td><td>মাঝারি</td><td>কম</td><td>সহজ প্রশ্ন, tool ছাড়া</td><td>সীমিত</td></tr>
+<tr class="alt"><td>GPT-Realtime</td><td>উচ্চ</td><td>বেশি</td><td>Real-time voice, live interaction</td><td>চমৎকার</td></tr>
+<tr><td>GPT-4o-Realtime-Preview</td><td>উচ্চ</td><td>বেশি</td><td>Real-time-এ বাড়তি reasoning</td><td>চমৎকার</td></tr>
+<tr class="alt"><td>Groq Llama 3.3 70B</td><td>উচ্চ</td><td>কম</td><td>জটিল reasoning, সাশ্রয়ী</td><td>চমৎকার</td></tr>
+<tr><td>Groq Llama 3.1 8B</td><td>মাঝারি</td><td>সর্বনিম্ন</td><td>দ্রুত উত্তর, সহজ কাজ</td><td>ভালো</td></tr>
+</table>
+<p class="small">এছাড়া catalog-এ থাকবে GPT-5 ও GPT-6 series (efficiency ও accuracy-র জন্য, উপলব্ধ হলে), Gemini-2.0-Flash-Live-001 ও Gemini-Live-2.5-Flash-Preview (realtime), Claude Sonnet/Haiku, Gemini Pro/Flash, Cerebras-hosted model. Provider-ভিত্তিক runtime আচরণ: OpenAI call-এ priority service tier চাওয়া হবে; Gemini-র "thinking" latency-র জন্য সর্বনিম্নে রাখা হবে; parallel tool call শুধু OpenAI পরিবারেই পাঠানো হবে (Google তা প্রত্যাখ্যান করে).</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 25</span></div>
+</div>
+<!-- PAGE 26: ADVANCED SETTINGS -->
+<div class="page">
+<h4>FR-G (চলমান). Advanced settings - প্রতিটা default সহ</h4>
+<p>Advanced settings দিয়ে call-এর আচরণ সূক্ষ্মভাবে সাজানো যায়: কতক্ষণ call চলবে, নীরবতা ও interruption কীভাবে সামলানো হবে, agent কেমন শোনাবে. নিচের প্রতিটা default Verbex docs থেকে হুবহু নেওয়া - developer এগুলোই বসাবে.</p>
+<table>
+<tr><th style="width:26%">Setting</th><th class="num" style="width:13%">Default</th><th>আচরণ</th></tr>
+<tr><td>End Call Delay</td><td class="num">2s</td><td>Call শেষ করার সিদ্ধান্তের পর আসলে disconnect করার আগে অপেক্ষা</td></tr>
+<tr class="alt"><td>Silence Reminder</td><td class="num">Disabled</td><td>চালু হলে নীরব caller-কে agent নিজে থেকে মনে করিয়ে দেয়. সংশ্লিষ্ট: Reminder Duration (কতক্ষণ নীরব থাকলে প্রথম reminder), Max Number of Reminders, Interval Between Reminders</td></tr>
+<tr><td>End Call Instruction</td><td class="num">খালি = default আচরণ</td><td>কখন ও কীভাবে call শেষ হবে তার custom নির্দেশ, যেমন "ধন্যবাদ জানাও, আর কিছু লাগবে কিনা জিজ্ঞেস করো, না থাকলে ভদ্রভাবে শেষ করো"</td></tr>
+<tr class="alt"><td>Maximum Call Duration</td><td class="num">1800s (30 min)</td><td>এই সীমায় পৌঁছলে call শেষ হয়ে যাবে</td></tr>
+<tr><td>Welcome Message Delay</td><td class="num">2s</td><td>Call শুরু হওয়ার পর welcome message বলার আগে অপেক্ষা</td></tr>
+<tr class="alt"><td>Enable User Interruptions</td><td class="num">Enabled</td><td>চালু থাকলে caller মাঝপথে বললে agent থেমে শুনবে; বন্ধ থাকলে agent বাক্য শেষ করে তারপর শুনবে</td></tr>
+<tr><td>Minimum Words for Interruption</td><td class="num">2 words</td><td>এর কম বললে interruption ধরা হবে না - background noise থেকে রক্ষা</td></tr>
+<tr class="alt"><td>Voice Detection Sensitivity</td><td class="num">0.5</td><td>বেশি হলে নরম কণ্ঠও ধরা পড়ে, তবে noise-ও ধরা পড়তে পারে; কম হলে উল্টোটা. "Use English Default (0.5)" পছন্দ থাকবে. API পরিসর 0.10-0.90</td></tr>
+<tr><td>Adaptive Interruption</td><td class="num">-</td><td>সঙ্গে সঙ্গে থেমে না গিয়ে agent caller-কে জিজ্ঞেস করে সে interruption চায় কিনা. শুধু Japanese ও Bengali-তে সমর্থিত - agent-এর ভাষা এর যেকোনো একটা হতে হবে</td></tr>
+<tr class="alt"><td>Speech Speed</td><td class="num">1.0</td><td>1.0-এর নিচে ধীরে, উপরে দ্রুত (যেমন ধীরের জন্য 0.8, দ্রুতের জন্য 1.2). <strong>বাস্তবায়ন নোট:</strong> এই speed factor agent configuration থেকে আসে, Flow Builder canvas-এ field হিসেবে থাকে না - তাই flow ধীর বা দ্রুত শোনালে প্রথমে agent config দেখতে হবে. Time-stretch পদ্ধতি (librosa/WSOLA) pipeline-এ ব্যবহার হবে না</td></tr>
+<tr><td>Temperature</td><td class="num">0.1</td><td>কম হলে ধারাবাহিক ও অনুমানযোগ্য উত্তর; বেশি হলে বৈচিত্র্যময়. Console পরিসর 0-2; মান না পাঠালে catalog model-এর temperature-ই থাকবে (0 পাঠালে 0-ই সংরক্ষিত হবে)</td></tr>
+<tr class="alt"><td>Maximum Length</td><td class="num">4096 tokens</td><td>একটা response-এ model সর্বোচ্চ কত token তৈরি করবে. এটা call-এর মোট সময়ের সীমা নয়. মান catalog থেকে ভরা হয়</td></tr>
+<tr><td>Ambient Sound ও Volume</td><td class="num">Volume 1</td><td>Call চলাকালে background sound বাছাই (বা None) ও তার জোর agent-এর কণ্ঠের তুলনায়</td></tr>
+<tr class="alt"><td>Voicemail Detection</td><td class="num">Disabled</td><td>চালু হলে agent বুঝতে পারবে call মানুষ না voicemail/answering machine ধরেছে; তখন সাধারণ কথোপকথন না চালিয়ে নির্দিষ্ট Voicemail Message রেখে দেবে. Message শুধু detection চালু থাকলেই প্রাসঙ্গিক</td></tr>
+<tr><td>Agent Timezone</td><td class="num">Platform default</td><td>তারিখ ও সময় বোঝার জন্য, যেমন <code>Asia/Dhaka</code>. Appointment, schedule ও business hour-এর জন্য অপরিহার্য</td></tr>
+<tr class="alt"><td>Pronunciations</td><td class="num">-</td><td>শব্দ ও তার উচ্চারণের জোড়া (company নাম, product নাম, ব্যক্তির নাম, abbreviation, পেশাগত শব্দ). একাধিক rule যোগ করা যাবে. Flow workflow-র ক্ষেত্রে বিস্তারিত নিয়ম FR-D-009-এ</td></tr>
+</table>
+<p><strong>Acceptance:</strong> প্রতিটা setting বদলে test call-এ তার প্রভাব দেখা যাবে. বিশেষ করে: max duration 600s দিলে call 10 মিনিটে শেষ হবে; interruption বন্ধ করলে agent বাক্য শেষ করবে; voicemail detection চালু করে answering machine-এ call গেলে agent message রেখে শেষ করবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 26</span></div>
+</div>
+<!-- PAGE 27: FR-H + FR-I -->
+<div class="page">
+<h3>FR-H. Dynamic data management</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-H-001</td><td><strong>ধারণা:</strong> Dynamic data হলো বিশেষ <code>{{variable}}</code> syntax, যা কোনো নির্দিষ্ট call-এর জন্য agent configuration-এ বসানো যায়. এতে প্রতিটা caller-এর প্রসঙ্গ অনুযায়ী আচরণ বদলায়, মূল কথোপকথনের কাঠামো না বদলে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-H-002</td><td><strong>ব্যবহারের জায়গা:</strong> Simple Agent-এ system prompt ও welcome message-এ. Flow agent-এ FR-D-এর variable system অনুযায়ী সব জায়গায়.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-H-003</td><td><strong>Default variable:</strong> <code>{{current_date_time_utc}}</code>, <code>{{call_id}}</code>, <code>{{from_number}}</code>, <code>{{to_number}}</code> - কোনো configuration ছাড়াই পাওয়া যাবে. Flow-তে অতিরিক্ত <code>{{call_direction}}</code> ও <code>{{sip_call_id}}</code>.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-H-004</td><td><strong>Custom data পাঠানো:</strong> Outbound call-এর API-তে <code>pia_llm_dynamic_data</code> ধরনের object দিয়ে call-ভিত্তিক তথ্য পাঠানো যাবে (customer_name, customer_email, last_order_date, last_ordered_product ইত্যাদি). Inbound-এ system-generated data (caller number, সময়) স্বয়ংক্রিয়ভাবে prompt-এ যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-H-005</td><td><strong>Missing variable নিয়ম (গুরুত্বপূর্ণ):</strong> Custom variable reference থাকলেও runtime-এ মান না দিলে Verbex-এ error ওঠে. আমরা দুই স্তরের নিয়ম রাখব: API দিয়ে call শুরু করার সময় সব referenced custom variable আছে কিনা আগেই যাচাই করে পরিষ্কার error দেওয়া হবে (call মাঝপথে ভাঙবে না); আর Flow runtime-এ missing variable খালি string হিসেবে render হবে (FR-D variable নিয়ম). কোন পথে কোন নিয়ম, তা API document-এ স্পষ্ট লেখা থাকবে.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<h3>FR-I. Testing - web test call ও Test Agent</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-I-001</td><td><strong>Web test call (Simple Agent):</strong> Agent পর্দার ডান panel থেকে "Test Call", তারপর "Connect". কথোপকথন live দেখা যাবে. আগে happy case, তারপর unhappy case চেষ্টা করার নির্দেশনা থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-I-002</td><td><strong>Test Agent (Flow Builder):</strong> Toolbar-এর বোতামে browser-এই আসল voice session শুরু হবে. আগে validation চলবে - error থাকলে test আটকে যাবে ও কী ঠিক করতে হবে তা দেখাবে. কয়েক সেকেন্ডে test panel বেরিয়ে agent live হবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-I-003</td><td><strong>Session সীমা:</strong> Test session 15 মিনিটে নিজে থেকে শেষ হবে. একবারে একটাই test session চলবে (বোতাম disabled থাকবে). Stop Test দিয়ে আগেই শেষ করা যাবে. Test call-এ আসল STT/LLM/TTS খরচ হয় - অলস ফেলে রাখা যাবে না, সতর্কতা দেখানো হবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-I-004</td><td><strong>Test চলাকালীন control:</strong> Mic mute/unmute, stop, audio level indicator (দুই পক্ষই শোনা যাচ্ছে কিনা). End Call node fire হলে agent নিজেই test শেষ করতে পারবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-I-005</td><td><strong>Live debug timeline:</strong> Test panel-এর ডানে live stream হবে: দুই পক্ষের transcript (আলাদা রঙে), প্রতিটা tool call (argument ও ফলসহ, ব্যর্থতা চিহ্নিত), variable update (নাম ও নতুন মান), HTTP request (method, URL, status, সময়; request body call log-এ), API response payload (সংবেদনশীল অংশ redact করে), KB search (query ও ফল), node transition-এর breadcrumb, Decision-এর ফল (কোন শর্ত মিলল ও কেন - math mode-এ variable মান, operator ও প্রত্যাশিত মানসহ), Collection step-এর শুরু ও শেষের চিহ্ন. Canvas-এ বর্তমান node highlight হবে, edge অতিক্রমের সময় ঝলকাবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-I-006</td><td><strong>Voice preview-এর সীমা:</strong> Voice picker-এর পাশে এক-click preview আমাদের পণ্যে থাকবে (FR-G-004). তবু আসল কথোপকথনে voice কেমন শোনায়, তা যাচাইয়ের প্রধান উপায় test call-ই থাকবে.</td><td>Should</td><td>V1</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 27</span></div>
+</div>
+<!-- PAGE 28: FR-J TELEPHONY -->
+<div class="page">
+<h3>FR-J. Telephony ও phone number</h3>
+<p>Web call সহজ, phone call-ই আসল কঠিন অংশ. SIP trunk, 8kHz phone audio, call drop আর noise - এই স্তরটা ঠিক না হলে বাকি সব বৃথা. দুটো পথ থাকবে: Twilio (শুরুতে, আন্তর্জাতিক) ও Bangladesh local SIP (খরচের জন্য অপরিহার্য).</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-J-001</td><td><strong>Twilio Elastic SIP Trunking:</strong> নির্দেশিত সংযোগ প্রবাহ থাকবে - (1) Twilio-তে Elastic SIP Trunk তৈরি; (2) Credential List (friendly name, username, password); (3) Termination settings-এ Termination SIP URI ও credential authentication; (4) Origination settings-এ আমাদের SIP URI যোগ (priority ও weight, default 10, enabled); (5) Phone Numbers থেকে number কেনা বা trunk-এ আনা ও assign করা; (6) আমাদের platform-এ number import: phone number, friendly name, termination SIP URI, SIP trunk username ও password, infrastructure region (সাধারণত Global). Dashboard ও API দুই পথেই import করা যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-J-002</td><td><strong>Bangladesh phone number:</strong> স্থানীয় SIP provider দিয়ে BD number সংযোগ. Import form-এ <strong>Concurrency limit</strong> field থাকবে - inbound ও outbound দুটোর জন্যই, অর্থাৎ ওই number-এ একসঙ্গে কয়টা call চলতে পারবে. Agent assign করা বাধ্যতামূলক. Concurrency বাড়ানো organization স্তরে admin অনুমোদন দিয়ে হবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-J-003</td><td><strong>Number ব্যবস্থাপনা:</strong> List (pagination: <code>page_size</code>, <code>page_token</code>), Get (SIP trunk বিবরণসহ সম্পূর্ণ config), Create (SIP trunk দিয়ে import), Update (শুধু পাঠানো field-ই বদলাবে - inbound/outbound agent, concurrency বদলানো যাবে), Delete. সব API-তে (FR-P).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-J-004</td><td><strong>Inbound routing:</strong> Number-এ assign করা agent call ধরবে. Number ও agent একই workspace-এ থাকতে হবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-J-005</td><td><strong>PBX ও call center সংযোগ:</strong> বিদ্যমান call center system-এর সঙ্গে SIP trunking ও PBX integration দিয়ে যুক্ত হওয়া যাবে, যাতে client-কে পুরো ব্যবস্থা বদলাতে না হয়.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-J-006</td><td><strong>Audio মান:</strong> Telephony audio 8kHz - STT-কে এর জন্য আলাদাভাবে tune করতে হবে. VAD inference 8kHz-এ চলবে. Phone line-এর noise-এর জন্য denoise ও sensitivity tuning (FR-G) থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-J-007</td><td><strong>Troubleshooting নির্দেশনা:</strong> Product guide-এ থাকবে - outbound না হলে termination setting ও credential মিলিয়ে দেখা; inbound না হলে origination-এ আমাদের SIP server ঠিক আছে কিনা দেখা ও test call দিয়ে log পরীক্ষা; বদল প্রতিফলিত না হলে উভয় দিকের config পুনরায় চালু করা.</td><td>Should</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-J-008</td><td><strong>Concurrency পর্যবেক্ষণ:</strong> একসঙ্গে কয়টা call চলছে তা live দেখা যাবে (RBAC-তে "View Concurrency" আলাদা permission). সীমা পেরিয়ে গেলে নতুন call queue বা busy নীতি অনুযায়ী চলবে - কোনটা হবে তা number অনুযায়ী সাজানো যাবে.</td><td>Must</td><td>V1</td></tr>
+</table>
+<div class="verdict"><p><strong>খরচের সিদ্ধান্ত:</strong> Twilio Bangladesh rate $0.056/min - একাই প্রায় 7 টাকা. Local SIP আনুমানিক 2 টাকা/min (চুক্তিতে যাচাই করতে হবে). Business Plan-এর হিসাব অনুযায়ী এই এক বদলেই মোট খরচ 17.02 থেকে 8.10 টাকায় নামে. তাই FR-J-002 V1-এর সবচেয়ে গুরুত্বপূর্ণ requirement - এটা দেরি হলে পুরো business model আটকে যাবে.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 28</span></div>
+</div>
+<!-- PAGE 29: FR-K OUTBOUND + BATCH -->
+<div class="page">
+<h3>FR-K. Outbound call ও Batch Call</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-K-001</td><td><strong>একক outbound call (API):</strong> REST API দিয়ে call শুরু. Parameter: <code>from_number</code> (বাধ্যতামূলক, E.164, আমাদের platform-এ নিবন্ধিত, outbound agent assign করা ও outbound concurrency সেট থাকতে হবে), <code>to_number</code> (বাধ্যতামূলক, E.164; নিবন্ধিত হওয়া লাগবে না, তবে DND তালিকার number-এ call প্রত্যাখ্যান হবে), <code>direction</code> (বাধ্যতামূলক, <code>outbound</code> ছাড়া অন্য কিছু হলে 422), <code>metadata</code> (ঐচ্ছিক key-value), <code>override_ai_agent_id</code> (ঐচ্ছিক, বিশেষ ক্ষেত্রে - পরে আসবে), <code>pia_llm_dynamic_data</code> (এই call-এর জন্য agent-এর dynamic data).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-K-002</td><td><strong>Batch Call:</strong> একসঙ্গে অনেক outbound call. প্রবাহ: Customer Console, Batch Call, Create New Batch. Workspace-ভিত্তিক - agent ও number একই workspace-এর হতে হবে. বাছাই করা agent-এর সঙ্গে সক্রিয় number mapped থাকতেই হবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-K-003</td><td><strong>Batch-এর field:</strong> Batch Name, Agent, Phone Number, Country, Recipients Upload (CSV), Send Time (Send Now বা Schedule), Estimated Duration Per Call, Estimated Total Call Duration (প্রতি call-এর আনুমানিক সময় গুণ মোট number - নিজে থেকে হিসাব হবে).</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-K-004</td><td><strong>CSV-এর নিয়ম:</strong> Plain CSV, header row বাধ্যতামূলক. <code>phone_number</code> কলাম বাধ্যতামূলক, E.164 আকারে (<code>+</code>, country code, number - যেমন <code>+8801748887525</code>). <code>variable1</code>, <code>variable2</code> ইত্যাদি ঐচ্ছিক কলাম agent-এর variable হিসেবে যাবে. Recipients Upload Template download করা যাবে. <strong>Spreadsheet সতর্কতা UI-তে থাকবে:</strong> Excel/Sheets-এ number লিখলে <code>+</code> হারিয়ে যেতে পারে; cell-এ আগে apostrophe (<code>'</code>) দিলে text হিসেবে থাকবে, export হওয়া CSV-তে apostrophe থাকবে না.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-K-005</td><td><strong>Batch যাচাই:</strong> তৈরি করার সময় system minute balance যাচাই করবে (আনুমানিক মোট সময় অনুযায়ী). Duplicate ও অবৈধ number বাদ দেওয়ার সতর্কতা আসবে. Concurrency নেওয়া হবে phone number থেকে (default 1; organization স্তরে বাড়ানো যাবে).</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-K-006</td><td><strong>Batch report:</strong> প্রতিটা সম্পূর্ণ batch-এর report থাকবে - সব call-এর বিবরণ ও PCA ফলসহ. Batch-এর অগ্রগতি (কয়টা শেষ, কয়টা ব্যর্থ, কয়টা বাকি) live দেখা যাবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-K-007</td><td><strong>ত্রুটির বার্তা:</strong> "Phone number not found for the selected agent" (mapping নেই), "Insufficient Minutes" (minute কিনতে হবে বা recipient/সময় কমাতে হবে), অবৈধ number (E.164 মনে করিয়ে দেওয়া), অপ্রত্যাশিত concurrency (number-এর setting দেখা, বাড়াতে যোগাযোগ). প্রতিটা বার্তার সঙ্গে সমাধানের পরের ধাপ লেখা থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-K-008</td><td><strong>Retry নীতি:</strong> Busy, no-answer বা network ব্যর্থতায় পুনরায় চেষ্টার নীতি campaign অনুযায়ী সাজানো যাবে (কয়বার, কতক্ষণ পরে, কোন সময়ে). DND ও opt-out তালিকা প্রতিবার যাচাই হবে - একবার opt-out করা number-এ আর কখনো call যাবে না.</td><td>Must</td><td>V1</td></tr>
+</table>
+<p><strong>Acceptance:</strong> 1,000 number-এর CSV দিয়ে batch চালালে concurrency সীমা কখনো লঙ্ঘন হবে না; minute অপর্যাপ্ত হলে batch শুরুই হবে না; DND তালিকার number বাদ পড়বে ও report-এ তার কারণ দেখা যাবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 29</span></div>
+</div>
+<!-- PAGE 30: FR-L CHANNELS -->
+<div class="page">
+<h3>FR-L. Channel - web call, public sharing, app ও device</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-L-001</td><td><strong>Web call (API):</strong> API দিয়ে web-based call session তৈরি করা যাবে. Browser-এ mic দিয়ে সরাসরি agent-এর সঙ্গে কথা হবে. Web call-এর audio 16kHz বা তার বেশি হতে পারে, তাই STT মান telephony-র চেয়ে ভালো হবে - দুটো path-এর tuning আলাদা থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-L-002</td><td><strong>Public shared web call:</strong> Shared link দিয়ে web call তৈরি করা যাবে - যার কাছে link (shared key) আছে, সে login ছাড়াই agent-এর সঙ্গে কথা বলতে পারবে. Demo ও website visitor-এর জন্য এটাই পথ.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-L-003</td><td><strong>Public Sharing ব্যবস্থাপনা:</strong> Share তৈরি (agent-কে shared key দিয়ে উন্মুক্ত করা), Get (key ও configuration দেখা), Delete (সরিয়ে নিলে ওই key দিয়ে agent আর পাওয়া যাবে না). Share key ফাঁস হলে সঙ্গে সঙ্গে delete করে নতুন তৈরি করার পথ থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-L-004</td><td><strong>Website widget:</strong> Client-এর website-এ বসানোর মতো embeddable voice widget - "Try our Voice AI"-এর ধাঁচে. Visitor কথা বলে তথ্য নিতে, product সম্পর্কে জানতে, reservation করতে পারবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-L-005</td><td><strong>Mobile app integration:</strong> App-এর ভিতরে voice customer service, product recommendation, voice দিয়ে purchase/reservation/পরিবর্তন, member support ও FAQ, in-app navigation সাহায্য. SDK বা WebView ভিত্তিক সংযোগের document থাকবে.</td><td>Should</td><td>V1-V2</td></tr>
+<tr class="alt"><td class="req">FR-L-006</td><td><strong>Hardware ও IoT channel:</strong> Hotel check-in/check-out terminal, train station ও commercial facility-র ticket machine ও information terminal, দোকানের digital signage, robot ও IoT device. Screen চালানো কঠিন, contactless বা hands-free দরকার - এমন পরিবেশের জন্য.</td><td>Could</td><td>V2</td></tr>
+<tr><td class="req">FR-L-007</td><td><strong>Internal ও field channel:</strong> একই engine দিয়ে internal voice assistant (daily report মুখে বলা, internal manual-এ voice search, factory/warehouse-এ hands-free, admin ও sales support) এবং field পরিবেশ (logistics, manufacturing, construction; medical ও nursing care-তে তথ্য যাচাই ও record; in-car voice control; পর্যটনে multilingual support) চালানো যাবে.</td><td>Could</td><td>V2</td></tr>
+<tr class="alt"><td class="req">FR-L-008</td><td><strong>ERP/CRM সংযোগ:</strong> Channel যেটাই হোক, agent পেছনের business system (ERP, CRM) থেকে তথ্য পড়তে ও লিখতে পারবে - reservation system-এ entry, CRM-এ log - FR-F tool দিয়েই. শুধু কথোপকথন নয়, backend প্রক্রিয়া শেষ করাই লক্ষ্য.</td><td>Must</td><td>V1</td></tr>
+</table>
+<div class="notebox"><p><strong>পরিমাপের নীতি:</strong> Channel বাড়ানো সহজ, কিন্তু প্রতিটা নতুন channel মানে নতুন audio পরিবেশ, নতুন latency চরিত্র ও নতুন test set. তাই V2-র আগে কোনো channel-এ যাওয়ার শর্ত হলো: ওই channel-এর জন্য অন্তত একজন paying client-এর লিখিত চাহিদা.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 30</span></div>
+</div>
+<!-- PAGE 31: FR-M MONITORING -->
+<div class="page">
+<h3>FR-M. Call log, recording, monitoring ও live dashboard</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-M-001</td><td><strong>Call Logs:</strong> সব call activity-র কেন্দ্রীয় তালিকা - timestamp, duration, status, direction (inbound/outbound/web), জড়িত phone number, agent assignment. Filter ও pagination থাকবে. API-তে List Calls (filter ও sorting সহ) ও Get Call (ID দিয়ে সম্পূর্ণ বিবরণ).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-M-002</td><td><strong>Call detail:</strong> প্রতিটা call খুললে দেখা যাবে - duration metric, সম্পূর্ণ transcript, conversation analysis, call status-এর বিবরণ, PCA ফল (FR-N), disposition tag, ব্যবহৃত variable-এর মান, tool call-এর ইতিহাস, Call API request/response (সংবেদনশীল অংশ redact করে).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-M-003</td><td><strong>Recording:</strong> প্রতিটা call record হবে (Section 9-এর consent নিয়ম মেনে). Recording পাওয়ার পথ হবে pre-signed URL দিয়ে - সরাসরি স্থায়ী link নয়, মেয়াদসহ signed URL. Recording সংরক্ষণের মেয়াদ workspace অনুযায়ী সাজানো যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-M-004</td><td><strong>Live dashboard:</strong> Real-time dashboard-এ চলমান কথোপকথন, সক্রিয় call সংখ্যা, call duration, call volume-এর trend ও response time দেখা যাবে. Data কয়েক সেকেন্ডের মধ্যে হালনাগাদ হবে. AI accuracy, response time ও agent effectiveness পর্যবেক্ষণ করা যাবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-M-005</td><td><strong>Custom report:</strong> প্রয়োজন অনুযায়ী report তৈরি করা যাবে - agent, তারিখ, disposition, PCA field অনুযায়ী ছাঁটা. CSV export থাকবে.</td><td>Should</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-M-006</td><td><strong>Alert ও notification:</strong> মূল KPI-তে অস্বাভাবিকতা এলে (containment হঠাৎ কমে যাওয়া, error rate বেড়ে যাওয়া, minute প্রায় শেষ) email বা in-platform notification যাবে.</td><td>Should</td><td>V1</td></tr>
+<tr><td class="req">FR-M-007</td><td><strong>ক্রমাগত উন্নতির চক্র:</strong> Platform "বানিয়ে ভুলে যাওয়ার" জিনিস নয়. প্রতিদিনের conversation log ও analytics থেকে response accuracy ও scenario refinement-এর কাজ চলবে. Analyst যেন সহজে ভুল call চিহ্নিত করে conversation designer-এর কাছে পাঠাতে পারে, সেই প্রবাহ (flag ও note) থাকবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-M-008</td><td><strong>Fine-tuning-এর উপকরণ:</strong> Call recording, KB document ও উদাহরণ কথোপকথন দিয়ে custom fine-tuning করা যাবে. Custom fine-tuning-এর সাধারণ সময়সীমা 3-4 সপ্তাহ (scope অনুযায়ী) - এটি professional service হিসেবে বিক্রি হবে, self-serve feature নয়.</td><td>Could</td><td>V2</td></tr>
+</table>
+<p><strong>Acceptance:</strong> শেষ হওয়া call 1 মিনিটের মধ্যে log-এ সম্পূর্ণ বিবরণসহ আসবে. Signed URL মেয়াদ শেষ হলে recording আর খুলবে না. Live dashboard-এ চলমান call সংখ্যা আসল সংখ্যার সঙ্গে মিলবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 31</span></div>
+</div>
+<!-- PAGE 32: FR-N PCA -->
+<div class="page">
+<h3>FR-N. Post-Call Analysis (PCA)</h3>
+<p>PCA হলো প্রতিটা call-এর স্বয়ংক্রিয় report card. Call শেষ হলেই পেছনে চালু হয়ে পুরো কথোপকথন বিশ্লেষণ করে, আগেই সাজিয়ে রাখা field অনুযায়ী structured তথ্য বের করে সংরক্ষণ করে. Survey business-এর জন্য এটাই আসল পণ্য - কারণ client মিনিট কেনে না, dataset কেনে.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-N-001</td><td><strong>কাজ:</strong> ব্যবহারকারীর সন্তুষ্টি মাপা, কথোপকথন থেকে structured data বের করা, কথোপকথনকে শ্রেণিতে ভাগ করা, সারসংক্ষেপ তৈরি, agent-এর performance মাপা.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-N-002</td><td><strong>4 ধরনের field:</strong> (1) <strong>Text</strong> - বিস্তারিত note, মন্তব্য, সারসংক্ষেপের জন্য; (2) <strong>Yes/No</strong> - boolean প্রশ্নের জন্য (যেমন "সমস্যা সমাধান হয়েছে কি?"); (3) <strong>Choice</strong> - নির্দিষ্ট option তালিকা থেকে শ্রেণিবিন্যাস; (4) <strong>Number</strong> - rating, score বা গণনার জন্য (যেমন 1-5 rating).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-N-003</td><td><strong>Field তৈরির প্রবাহ:</strong> Dashboard-এ Post Call Analysis, Add Field, ধরন বাছাই, তারপর: পরিষ্কার নাম (lowercase ও underscore, যেমন <code>customer_satisfaction</code>) ও Description - যেটা আসলে একটা prompt. Description লেখার নিয়ম: ক্রিয়াপদ দিয়ে শুরু (Extract, Identify, Determine), শর্ত ও মাপকাঠি স্পষ্ট, format-এর শর্ত থাকলে তা লেখা, প্রসঙ্গ দেওয়া, edge case কী হবে তা বলা, প্রয়োজনে উদাহরণ. অস্পষ্ট description (যেমন শুধু "Customer satisfied?") দিলে UI ভালো উদাহরণ দেখিয়ে সতর্ক করবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-N-004</td><td><strong>Analysis model:</strong> PCA তৈরিতে default model হবে GPT-4.1 শ্রেণির (Verbex-এ GPT-4.1-ই PCA-র default). Model বাছাই workspace অনুযায়ী বদলানো যাবে, তবে খরচের কারণে default বদলাতে সতর্কতা আসবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-N-005</td><td><strong>সময়:</strong> PCA সাধারণত call শেষের 1-30 সেকেন্ডের মধ্যে তৈরি হবে. তৈরি হলেই webhook event যাবে (FR-O), যাতে client সঙ্গে সঙ্গে ফল পায়.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-N-006</td><td><strong>ফল দেখা:</strong> Call Logs থেকে call খুললেই তার PCA দেখা যাবে. Agent অনুযায়ী PCA configuration দেখা (Get), হালনাগাদ (Update), তৈরি (Create) ও মোছা (Delete) API-তে থাকবে. নির্দিষ্ট call-এর PCA ফল API দিয়ে পাওয়া যাবে (Get PCA Results).</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-N-007</td><td><strong>Survey-এর উদাহরণ (আমাদের template):</strong> প্রতিটা survey প্রশ্নের জন্য একটা করে PCA field: rating প্রশ্নের জন্য Number field (1-5, শুধু পূর্ণ সংখ্যা), হ্যাঁ/না প্রশ্নের জন্য Yes/No field (শুধু স্পষ্টভাবে বললেই Yes), বিভাগের জন্য Choice field (একাধিক উল্লেখ থাকলে বর্তমানটা), খোলা প্রশ্নের জন্য Text field (ইতিবাচক ও উদ্বেগের বিষয় আলাদা করে, উদাহরণসহ অনুচ্ছেদ). এই template MVP-র survey agent-এর সঙ্গে তৈরি থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-N-008</td><td><strong>যাচাই:</strong> Field বানানোর পর test call দিয়ে যাচাই করার প্রবাহ থাকবে. ফল আশানুরূপ না হলে description শোধরানোর পরামর্শ আসবে. প্রাথমিক ফলের উপর ভিত্তি করে field নিয়মিত শোধরানো হবে - এই cycle-টা product-এর ভিতরেই উৎসাহিত করা হবে.</td><td>Should</td><td>MVP</td></tr>
+<tr><td class="req">FR-N-009</td><td><strong>Export:</strong> PCA ফল batch ও campaign অনুযায়ী CSV/Excel আকারে বের করা যাবে - প্রতি সারিতে একটা call, প্রতি কলামে একটা PCA field. এটাই survey client-এর মূল deliverable.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<p><strong>Acceptance:</strong> 20টি হাতে-লেবেল করা call-এর উপর PCA field accuracy কমপক্ষে 90% হবে (Number ও Choice-এ 95%). PCA 95% call-এ 30 সেকেন্ডের মধ্যে তৈরি হবে.</p>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 32</span></div>
+</div>
+<!-- PAGE 33: FR-O WEBHOOKS -->
+<div class="page tight">
+<h3>FR-O. Webhook</h3>
+<p>Webhook দিয়ে client-এর system call-এর ঘটনা real-time-এ জানতে পারে - polling ছাড়াই. CRM হালনাগাদ, workflow চালু করা, PCA তৈরি হলেই তা তুলে নেওয়া - এসবের ভিত্তি এটাই.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-O-001</td><td><strong>4টি event:</strong> <code>CallHandler.CallStarted</code> (নতুন session শুরু), <code>CallHandler.CallEnded</code> (call শেষ), <code>CallHandler.CallTransferred</code> (human বা বাইরের গন্তব্যে transfer শুরু), <code>callAnalysis.pcaCompleted</code> (PCA তৈরি, সাধারণত শেষের 1-30s পরে).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-O-002</td><td><strong>Endpoint-এর শর্ত:</strong> Method POST, HTTPS বাধ্যতামূলক, custom domain বাধ্যতামূলক (IP address চলবে না), Content-Type <code>application/json</code>. Header-এ যাবে <code>X-Webhook-Event</code>, <code>X-Webhook-Traceid</code> (body-র <code>traceId</code>-র একই), <code>X-Webhook-Timestamp</code> (ISO 8601). Payload-এ <code>traceId</code>, <code>organizationId</code>, <code>eventName</code>, <code>event</code>, <code>timestamp</code> ও event-ভিত্তিক <code>payload</code> (call_id, agent_id, status) থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-O-003</td><td><strong>Transfer event-এর বিশেষ payload:</strong> call_id, agent_id, status (<code>pending / initiated / success / failed</code>), transfer_to (SIP address, number বা extension), caller phone number, call_summary (duration_seconds, topics_discussed, actions_taken, transfer_reason, customer_sentiment: positive/neutral/negative, unresolved_issues), সম্পূর্ণ transcript (role: user/agent ও content), metadata (call_start_time, call_end_time, language).</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-O-004</td><td><strong>দুই delivery mode:</strong> <strong>PUSH</strong> - ঘটনা ঘটলেই নির্দিষ্ট URL-এ POST. Configuration: name, webhook URL, workspaces, agents, description, enable signed webhook. <strong>PULL</strong> - ঘটনা platform-এ জমা থাকে, client নিজে সময়মতো তুলে নেয়; URL লাগে না, signed webhook দেখানো হয় না. PUSH real-time integration-এর জন্য, PULL on-demand প্রক্রিয়াকরণের জন্য.</td><td>Must</td><td>MVP (PUSH), V2 (PULL)</td></tr>
+<tr><td class="req">FR-O-005</td><td><strong>Subscription API:</strong> Create, Get, List (cursor pagination), Update, Delete, Rotate secret. Create-এর field: <code>name</code> (বাধ্যতামূলক, organization-এ অনন্য), <code>url</code> (বাধ্যতামূলক), <code>active</code> (বাধ্যতামূলক), <code>enable_signed_webhooks</code> (বাধ্যতামূলক - বাদ দিলে 400), <code>events</code> (ঐচ্ছিক; খালি array বা <code>["*"]</code> মানে সব event; নাম case-sensitive <code>Service.Event</code> আকারে), <code>headers</code> (ঐচ্ছিক custom header), <code>description</code> (সর্বোচ্চ 1500 character), <code>agent_ids</code>, <code>workspace_ids</code> (scope অনুযায়ী). Scope নিজে থেকে ঠিক হবে: ORGANIZATION, WORKSPACE বা AGENT.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-O-006</td><td><strong>Update-এর নিয়ম:</strong> PUT হবে full-replacement - রাখতে চাওয়া প্রতিটা field পাঠাতে হবে, না পাঠালে মুছে বা reset হতে পারে. <code>delivery_mode</code> বাদ দিলে PUSH-এ reset হবে. সাময়িক বন্ধ করতে হলে delete না করে <code>active: false</code> করতে হবে; delete স্থায়ী ও অপরিবর্তনীয়.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-O-007</td><td><strong>Signing:</strong> Signed webhook চালু থাকলে প্রতিটা delivery HMAC দিয়ে sign হবে. Secret-এর prefix <code>whsec_</code>. Secret শুধু তৈরির সময় একবারই দেখানো হবে; read endpoint কখনো secret ফেরত দেবে না (শুধু <code>signing_enabled</code> জানা যাবে). Receiver-কে প্রতিটা delivery-তে <code>X-Webhook-Signature</code> যাচাই করতে হবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-O-008</td><td><strong>Secret rotation:</strong> নতুন secret তৈরি হবে, আগেরটা 72 ঘণ্টা grace window পর্যন্ত বৈধ থাকবে. ওই সময়ে প্রতিটা delivery দুটো secret দিয়েই sign হবে (<code>X-Webhook-Signature</code>-এ দুটো <code>v1=</code> মান). নতুন secret একবারই ফেরত আসবে. Update দিয়ে signing বন্ধ করলে secret অপরিবর্তনীয়ভাবে মুছে যাবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-O-009</td><td><strong>Retry ও timeout:</strong> Subscription অনুযায়ী retry policy থাকবে (<code>retryStrategy</code>, <code>maxRetryAttempts</code>, <code>maxRetryDelayMs</code>; উদাহরণ মান: FIXED_DELAY, 3 বার, 10,000 ms). Per-attempt <code>request_timeout_ms</code> default 1,000.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-O-010</td><td><strong>ক্রম ও পুনরাবৃত্তি:</strong> Event ক্রমের বাইরে আসতে পারে (network-এর কারণে). Receiver-কে <code>traceId</code> দিয়ে deduplicate করতে হবে; record-এর স্থায়ী পরিচয় হবে <code>call_id</code>. আমাদের document-এ এই সতর্কতা স্পষ্ট থাকবে. Payload-এর গঠন বদলাতে পারে - receiver পুরো payload JSON হিসেবে সংরক্ষণ করবে ও অজানা field-এ error দেবে না, এই নির্দেশনাও থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-O-011</td><td><strong>Dashboard ব্যবস্থাপনা:</strong> Dashboard-এর Webhooks অংশে Add Webhook দিয়ে HTTPS endpoint নিবন্ধন করা যাবে (API ছাড়াও). End Call node-এর নিজস্ব একক webhook (FR-D, Node 8) এর থেকে আলাদা - ওটা একবারই fire হয়, retry নেই.</td><td>Must</td><td>V1</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 33</span></div>
+</div>
+<!-- PAGE 34: FR-P API -->
+<div class="page tight">
+<h3>FR-P. Public API v3</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-P-001</td><td><strong>Base URL ও auth:</strong> <code>https://api.verbex.ai</code>-র ধাঁচে আমাদের নিজের domain-এ API (যেমন <code>https://api.&lt;our-domain&gt;</code>). Authentication: Bearer API key, header-এ <code>Authorization: Bearer &lt;API_KEY&gt;</code>. Content-Type সবসময় <code>application/json</code>.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-P-002</td><td><strong>API key ব্যবস্থাপনা:</strong> List, Create, Get, Revoke. Create-এর field: <code>name</code> (বাধ্যতামূলক, যেমন <code>Production</code>), <code>expires_at</code> (ঐচ্ছিক, RFC 3339; অতীতের তারিখ হলে 422). প্রতিটা key-এর সঙ্গে organization, workspace ও role আসবে. <strong>Plain key শুধু তৈরির সময় একবারই ফেরত আসবে</strong> - আমরা hashed আকারে রাখব. Revoke অপরিবর্তনীয়; revoke হলে নতুন key তৈরি করতে হবে. Owner role-এর key তৈরি করতে পারবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-P-003</td><td><strong>Response envelope:</strong> সব response-এর একই গঠন: <code>status</code> (success/error), <code>message</code> (মানুষের পড়ার মতো), <code>data</code> (payload বা null), <code>error_details</code> (error থাকলে বা null). সফল creation-এ 201.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-P-004</td><td><strong>Validation error:</strong> অবৈধ input-এ 422 Unprocessable Entity - <code>message</code>-এ "Request validation failed", <code>error_details</code>-এ field অনুযায়ী ভুলের তালিকা (যেমন <code>llm_id: String should have at least 1 character</code>). Endpoint-এর আগে ভুলের নমুনা document-এ থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-P-005</td><td><strong>Catalog ID নীতি:</strong> LLM, STT ও TTS কোনো স্বাধীন string নয় - catalog থেকে বাছাই করা ID: <code>llm.llm_id</code>, <code>stt.provider_id</code> + <code>model_id</code>, <code>tts.provider_id</code> + <code>voice_id</code>. Catalog পেতে হবে list endpoint থেকে (List LLMs, STT Providers/Models, TTS Providers/Voices). ভুল ID দিলে 422. এই নীতিতেই provider বদল সহজ হয় - client-এর code-এ provider-এর নাম hard-code থাকে না.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-P-006</td><td><strong>Create AI Agent:</strong> <code>POST /v3/agents</code>. Body: <code>name</code> (বাধ্যতামূলক, সর্বোচ্চ 255), <code>description</code> (ঐচ্ছিক, 1000), <code>llm_type</code> (বাধ্যতামূলক, <code>simple</code> বা <code>flow</code>; <code>agentic</code> হলে 422), <code>llm</code> object (llm_id, prompt, max_tokens, temperature, prompt_presets, pronunciation), <code>stt</code> object (provider_id, model_id, language, punctuation, smart_format, filler_words), <code>tts</code> object (provider_id, voice_id, speed). Response-এ agent_id, created_at, updated_at ফিরবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-P-007</td><td><strong>Agent-এর বাকি operation:</strong> List Agents, Get Agent, Update Agent (আংশিক - শুধু পাঠানো field বদলাবে; name, description, llm, stt, tts ও tool বদলানো যাবে), Delete Agent (soft delete: তালিকা থেকে যাবে, Get করলে 404, workspace থেকে মুছবে না).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-P-008</td><td><strong>Tools API:</strong> List Tools, Create Tool, Get Tool, Update Tool, Delete Tool, List Built-in Tools, Attach Tool to Agent, Detach Tool from Agent, List Agent Tools. Attach-এর field: <code>tool_id</code>, <code>tool_call_name</code> (agent অনুযায়ী অনন্য), <code>tool_description</code>. একই built-in tool একই agent-এ দুইবার attach হবে না; attach করা tool delete হলে নিজে থেকে detach হবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-P-009</td><td><strong>Knowledge Base API:</strong> Create (multipart: name, workspace_id, file[] - .pdf/.docx/.txt/.md/.xlsx/.xls), List, Get, Delete, Add Documents (বিদ্যমান KB-তে নতুন file; সম্পূর্ণ হওয়ার পরই search-এ আসবে), Semantic Search (natural language query-তে সবচেয়ে প্রাসঙ্গিক chunk). Ingestion asynchronous - সফল upload মানে 202 Accepted ও status Processing.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-P-010</td><td><strong>Calls API:</strong> Dial Outbound Phone Call (FR-K-001), Create Web Call (FR-L-001), Create Shared Web Call, List Calls, Get Call, Get Call Recording (signed URL). PCA API: Create/Get/Update/Delete PCA Config, Get PCA Results.</td><td>Must</td><td>MVP-V1</td></tr>
+<tr><td class="req">FR-P-011</td><td><strong>Webhook Subscription API:</strong> FR-O-005 অনুযায়ী (FR-R-এর permission catalog-এ 6টি permission).</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-P-012</td><td><strong>Authorization API:</strong> Role ও permission ব্যবস্থাপনার API (FR-R) - custom role তৈরি, role-এ permission দেওয়া, user-কে role দেওয়া, user-এর role সরানো, role-এর user তালিকা, user-এর role তালিকা, permission তালিকা.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-P-013</td><td><strong>Versioning নীতি:</strong> API-র major version URL-এ থাকবে (/v3/). নতুন version এলে পুরনোটার জন্য deprecation ও sunset তারিখ ঘোষণা করা হবে (Verbex-এর ধাঁচে v2 deprecate 17 Oct 2026, sunset 30 Nov 2026 - অর্থাৎ অন্তত 6 সপ্তাহের window). Breaking change ছাড়া version বাড়ানো হবে না.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-P-014</td><td><strong>Developer document:</strong> প্রতিটা endpoint-এর request/response উদাহরণ, error নমুনা ও rate limit. Quickstart: API key তৈরি, model বাছাই, agent তৈরি, call করা - 4 ধাপে প্রথম সফল call.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 34</span></div>
+</div>
+<!-- PAGE 35: FR-Q BILLING -->
+<div class="page">
+<h3>FR-Q. Billing, usage ও minute</h3>
+<p>Billing হলো এই ব্যবসার প্রাণ. Verbex মডেলে minute-ই মুদ্রা: package কিনলে minute পাওয়া যায়, call চললে minute কাটে. Pulse billing-এর কারণে আসল সময়ের চেয়ে বেশি কাটতে পারে - এই নিয়মটা আগেভাগেই পরিষ্কার করে না দিলে client-এর সঙ্গে বিরোধ অনিবার্য.</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-Q-001</td><td><strong>Package:</strong> Basic 1,000 টাকা / 100 মিনিট (10.00/মিনিট), Advance 2,000 / 235 (8.50/মিনিট), Professional 5,000 / 628 (8.00/মিনিট), Enterprise (custom, volume-ভিত্তিক, volume অনুযায়ী কম হার). Package তালিকা ও কিনতে যাওয়ার পথ Billing পর্দায় থাকবে. <strong>Business Plan-এর সিদ্ধান্ত অনুযায়ী</strong> আমাদের আসল মূল্য কাঠামো হবে: setup fee 50,000-1,50,000 টাকা + platform fee 20,000 টাকা/মাস/client + 12 টাকা/মিনিট blended. Verbex-এর package মডেলটি client-মুখী ছোট package হিসেবে পাশাপাশি থাকতে পারে, তবে প্রধান আয় platform fee থেকে আসবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-Q-002</td><td><strong>Workspace Usage:</strong> Workspace বেছে নিলে ওই workspace-এর মোট খরচ ও ব্যবহারের ভাঙন দেখা যাবে. Organization স্তরের মোট ব্যবহারও আলাদা দেখা যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-Q-003</td><td><strong>Usage history-র কলাম:</strong> Phone Number, Agent, Quantity (Without Pulse), Quantity (With Pulse), Total Charge, Discount, Paid Amount, Date. <strong>Pulse ব্যাখ্যা UI-তে থাকবে:</strong> উদাহরণ - আসল call 1 মিনিট 31 সেকেন্ড, কিন্তু pulse দিয়ে হিসাব হয় 1 মিনিট 40 সেকেন্ড; 10 টাকা/মিনিট হারে মোট 16.67 টাকা, Paid Amount 10.00 টাকা. Pulse interval কত, তা package-এর শর্তে আগেই লেখা থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-Q-004</td><td><strong>Payment history-র কলাম:</strong> Package, Quantity (Package Size), Quantity (With Pulse), Discount, Paid Amount, Transaction ID, Adjustment, Date. Payment history শুধু organization স্তরে থাকবে - কোনো workspace-এর ব্যবহারের সঙ্গে payment history মেলানো যাবে না (কারণ payment হয় organization থেকে, workspace থেকে নয়). এই পার্থক্য UI-তে স্পষ্ট লেখা থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-Q-005</td><td><strong>Invoice:</strong> Workspace-ভিত্তিক invoice তৈরি করা যাবে. Billing মাস বাছাই করে "Generate Invoice" - ওই মাসের সব payment মিলিয়ে invoice তৈরি হবে ও download করা যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-Q-006</td><td><strong>Minute বণ্টন:</strong> Organization Owner workspace অনুযায়ী minute বরাদ্দ করতে পারবে. Workspace-এর minute শেষ হলে ওই workspace-এর call বন্ধ হয়ে যাবে (মাঝপথে না, নতুন call শুরু হবে না) ও Owner-কে alert যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-Q-007</td><td><strong>খরচের অভ্যন্তরীণ হিসাব:</strong> প্রতিটা call-এর জন্য provider অনুযায়ী আসল খরচ (STT, LLM token, TTS character, telephony) আলাদা করে সংরক্ষণ হবে, যাতে per-minute cost ও margin প্রতি client অনুযায়ী দেখা যায়. এটা internal-only, client দেখবে না. Business Plan-এর Stack A 17.02 টাকা/মিনিট বনাম 12 টাকা blended দামের ফাঁকটাই এই report দিয়ে প্রতিদিন নজরে রাখতে হবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-Q-008</td><td><strong>Payment পদ্ধতি:</strong> বাংলাদেশের জন্য bKash, Nagad, SSLCommerz/ShurjoPay দিয়ে card ও mobile payment; আন্তর্জাতিক client-এর জন্য Stripe. Payment সফল হলেই minute স্বয়ংক্রিয়ভাবে জমা হবে.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-Q-009</td><td><strong>কম balance সতর্কতা:</strong> Balance নির্দিষ্ট সীমার নিচে নামলে (workspace অনুযায়ী সাজানো যায়) email ও in-platform সতর্কতা যাবে. Batch call শুরুর আগে balance যাচাই বাধ্যতামূলক (FR-K-005).</td><td>Must</td><td>MVP</td></tr>
+</table>
+<div class="verdict"><p><strong>সবচেয়ে বড় ঝুঁকি:</strong> Pulse billing ও per-minute খরচের অস্বচ্ছতা. আমাদের নীতি: client যেন প্রতিটা call-এর জন্য ঠিক কত কাটল ও কেন কাটল, তা নিজে দেখতে পারে. স্বচ্ছতাই এই বাজারে আস্থা তৈরি করবে - Verbex-এর usage history-র গঠনটা আমরা হুবহু রাখছি এই কারণেই.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 35</span></div>
+</div>
+<!-- PAGE 36: FR-R RBAC part 1 -->
+<div class="page">
+<h3>FR-R. Role-Based Access Control (RBAC)</h3>
+<p>Permission হলো সবচেয়ে ছোট একক - প্রতিটা permission একটা নির্দিষ্ট API পথের (URL path) সঙ্গে বাঁধা. Role হলো permission-এর সংগ্রহ. User-কে role দিলেই সে ওই permission-গুলো পায়. Verbex-এর এই মডেলটাই আমরা নিচ্ছি, কারণ enterprise client প্রথমেই জিজ্ঞেস করবে "কে কী দেখতে পারে?"</p>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-R-001</td><td><strong>System role:</strong> Organization Owner, Workspace Owner, Workspace Admin, Workspace Member - এই system role-গুলো আগে থেকে থাকবে, সম্পাদনা বা মোছা যাবে না. Organization Owner-এর কাছে সব workspace-member permission নিজে থেকেই থাকবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-R-002</td><td><strong>Custom role:</strong> Workspace অনুযায়ী custom role তৈরি করা যাবে (Authorization API দিয়ে). যেমন "Survey Analyst" - শুধু call log ও PCA দেখবে, agent বদলাতে পারবে না.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-R-003</td><td><strong>Role ব্যবস্থাপনা API:</strong> Create Role, Get Role, List Roles, Update Role, Delete Role (শুধু custom), role-এ permission যোগ/সরানো, user-কে role দেওয়া, user-এর role সরানো, role-এর user তালিকা, user-এর role তালিকা, সব permission-এর তালিকা.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-R-004</td><td><strong>সদস্য আমন্ত্রণ:</strong> Owner/Admin email দিয়ে সদস্য আমন্ত্রণ জানাতে পারবে, আমন্ত্রণে role নির্দিষ্ট থাকবে. সদস্য workspace তৈরি করতে বা KB তৈরি করতে পারবে না (FR-A-এর নিয়ম) - UI ও API দুই জায়গাতেই এই সীমা কার্যকর হবে, শুধু বোতাম লুকিয়ে নয়.</td><td>Must</td><td>MVP</td></tr>
+<tr><td class="req">FR-R-005</td><td><strong>API key-এর scope:</strong> প্রতিটা API key তার organization, workspace ও role বহন করবে (FR-P-002). Key দিয়ে করা কাজ ওই role-এর permission-এর বাইরে যাবে না.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<h4>Permission catalog (service অনুযায়ী)</h4>
+<table>
+<tr><th>Service</th><th class="num">Permission সংখ্যা</th><th>উদাহরণ</th></tr>
+<tr><td>APIKeysService</td><td class="num">4</td><td>key তৈরি, তালিকা, দেখা, revoke</td></tr>
+<tr class="alt"><td>AiAgentService</td><td class="num">4</td><td>agent তৈরি, দেখা, হালনাগাদ, মোছা</td></tr>
+<tr><td>AuthorizationService</td><td class="num">8</td><td>role ও permission ব্যবস্থাপনা</td></tr>
+<tr class="alt"><td>CallService</td><td class="num">6</td><td>call তালিকা, বিবরণ, recording, concurrency দেখা</td></tr>
+<tr><td>PhoneNumbers</td><td class="num">5</td><td>number import, হালনাগাদ, মোছা</td></tr>
+<tr class="alt"><td>PhoneService</td><td class="num">1</td><td>outbound call শুরু</td></tr>
+<tr><td>PostCallAnalysis</td><td class="num">5</td><td>PCA config ও ফল</td></tr>
+<tr class="alt"><td>ToolsService</td><td class="num">10</td><td>tool CRUD, attach/detach, built-in তালিকা</td></tr>
+<tr><td>WebhookService</td><td class="num">6</td><td>subscription CRUD, secret rotation</td></tr>
+<tr class="alt"><td>WorkspaceService</td><td class="num">12</td><td>workspace CRUD, সদস্য, minute বণ্টন</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 36</span></div>
+</div>
+<!-- PAGE 37: FR-S WAF + FR-T KMS -->
+<div class="page">
+<h3>FR-S. Web Application Firewall (WAF)</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-S-001</td><td><strong>পরিধি:</strong> WAF organization অনুযায়ী কাজ করবে. দুই mode: <strong>Default Deny</strong> (allowlist - তালিকায় থাকা IP ছাড়া সবাই ব্লক) ও <strong>Default Allow</strong> (blocklist - তালিকায় থাকা IP ব্লক, বাকি সবাই ঢুকতে পারবে).</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-S-002</td><td><strong>Rule:</strong> IP type হবে EXACT (একটা IP) বা CIDR (পরিসর). Specificity-র ক্রম: /32 সবচেয়ে নির্দিষ্ট, তারপর /24, /16, /8 - বেশি নির্দিষ্ট rule-ই জিতবে. Organization প্রতি সর্বোচ্চ 1,000 rule.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-S-003</td><td><strong>Lockout সুরক্ষা:</strong> Default Deny-তে বদলানোর সময় system নিজে থেকে বর্তমান admin-এর IP-র জন্য allow rule তৈরি করে দেবে, যাতে নিজেরাই নিজেদের বাইরে আটকে না যাই. এই ধাপ ছাড়া mode বদল সম্পূর্ণ হবে না.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-S-004</td><td><strong>গতি:</strong> Rule যাচাই cache থেকে হবে (লক্ষ্য ~1 ms); cache miss হলে database থেকে (~15 ms). WAF যাচাই কোনো call-এর latency budget-এ (Section 5.4) প্রভাব ফেলবে না, কারণ এটা control plane-এ চলে, media plane-এ নয়.</td><td>Must</td><td>V1</td></tr>
+</table>
+<h3>FR-T. Encryption (KMS) ও নিরাপত্তা</h3>
+<table>
+<tr><th style="width:11%">ID</th><th>Requirement</th><th style="width:7%">P</th><th style="width:9%">Phase</th></tr>
+<tr><td class="req">FR-T-001</td><td><strong>Organization-স্তরের encryption toggle:</strong> Organization চাইলে সংরক্ষিত data (recording, transcript, KB document, credential) নিজের key দিয়ে encrypt করতে পারবে.</td><td>Must</td><td>V1</td></tr>
+<tr class="alt"><td class="req">FR-T-002</td><td><strong>Key provider:</strong> তিন পছন্দ - আমাদের managed key (default), AWS KMS, GCP KMS. একবারে একটাই primary key সক্রিয় থাকবে. AWS-এর জন্য লাগবে region, key ID, access key, secret key ও bucket; GCP-র জন্য project ID, location, key ring, crypto key ও bucket.</td><td>Must</td><td>V2</td></tr>
+<tr><td class="req">FR-T-003</td><td><strong>Credential সংরক্ষণ:</strong> Gmail App Password, Cal.com API key, custom tool-এর API key/Bearer/OAuth - সব vault-এ encrypted থাকবে. কোনো credential prompt, transcript, call log বা webhook payload-এ যাবে না. Tool-এর API response debug timeline-এ দেখানোর সময় সংবেদনশীল অংশ redact হবে (FR-I-005).</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-T-004</td><td><strong>Secret variable:</strong> Flow-তে <code>_secret_vars</code> দিয়ে চিহ্নিত variable log বা transcript-এ মানসহ দেখানো হবে না.</td><td>Must</td><td>V1</td></tr>
+<tr><td class="req">FR-T-005</td><td><strong>সাধারণ নিরাপত্তা:</strong> সব যোগাযোগ TLS-এ; password hash করে রাখা (plain text কখনো নয়); login-এ rate limit; session timeout; audit log - কে কখন কোন agent/config বদলাল, তা ফিরে দেখা যাবে.</td><td>Must</td><td>MVP</td></tr>
+<tr class="alt"><td class="req">FR-T-006</td><td><strong>Tenant isolation:</strong> এক organization-এর data অন্য organization কখনো দেখবে না. অন্য tenant-এর সম্পদ চাইলে 403 না দিয়ে 404 ফেরত আসবে (FR-A) - যাতে সম্পদ আছে কিনা তাও ফাঁস না হয়.</td><td>Must</td><td>MVP</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 37</span></div>
+</div>
+<!-- PAGE 38: SECTION 7 DATA MODEL -->
+<div class="page">
+<h2>7. Data model (মূল entity)</h2>
+<p>নিচের entity তালিকাই database schema-র ভিত্তি. প্রতিটা entity-তে <code>id</code>, <code>created_at</code>, <code>updated_at</code> থাকবে; যেখানে প্রযোজ্য, সেখানে <code>organization_id</code> ও <code>workspace_id</code> বাধ্যতামূলক - tenant isolation (FR-T-006) এই দুটো field দিয়েই কার্যকর হবে.</p>
+<table>
+<tr><th style="width:22%">Entity</th><th>মূল field ও সম্পর্ক</th></tr>
+<tr><td>Organization</td><td>name, owner_id, billing plan, KMS config, WAF mode. একাধিক Workspace থাকে.</td></tr>
+<tr class="alt"><td>Workspace</td><td>organization_id, name, minute_balance, member তালিকা. Agent, PhoneNumber, BatchCall এর অধীনে থাকে. KB শুধু My Workspace-এ তৈরি হয়, অন্যত্র connect হয়.</td></tr>
+<tr><td>User / Role / Permission</td><td>User-এর workspace অনুযায়ী role; Role-এর permission তালিকা (FR-R). Audit log-এ user_id সবসময় থাকবে.</td></tr>
+<tr class="alt"><td>Agent</td><td>name, description, llm_type (simple/flow), llm config (llm_id, prompt, presets, pronunciation), stt config, tts config, advanced settings (FR-G), version ইতিহাস, status (draft/live), template উৎস.</td></tr>
+<tr><td>Flow / FlowNode / FlowEdge</td><td>Flow-এর global prompt, language, voice behaviour; Node-এর type (9টির একটা), config, position; Edge-এর type, condition, memory mode. Import/export-এর JSON এই তিন entity দিয়েই তৈরি.</td></tr>
+<tr class="alt"><td>KnowledgeBase / KBDocument / KBChunk</td><td>KB: name, workspace_id, language, chunking strategy, embedding size. Document: source type (file/website), status (Processing/Completed/Failed). Chunk: text, embedding vector, metadata.</td></tr>
+<tr><td>Tool / ToolAttachment</td><td>Tool: type (built-in/custom), endpoint config, credential reference (vault key, মান নয়). Attachment: agent_id, tool_id, tool_call_name (agent অনুযায়ী অনন্য), tool_description.</td></tr>
+<tr class="alt"><td>PhoneNumber</td><td>number (E.164), friendly_name, provider (Twilio/local SIP), termination URI, region, inbound_agent_id, outbound_agent_id, inbound/outbound concurrency.</td></tr>
+<tr><td>Call</td><td>call_id, direction, from/to number, agent_id, status, started/ended_at, duration, billable quantity (pulse সহ ও ছাড়া), recording URL reference, transcript, disposition, variable মান, tool call ইতিহাস, per-provider খরচের ভাঙন (FR-Q-007).</td></tr>
+<tr class="alt"><td>PCAConfig / PCAResult</td><td>Config: agent_id, field তালিকা (name, type, description). Result: call_id, field অনুযায়ী মান, তৈরি হওয়ার সময়.</td></tr>
+<tr><td>BatchCall / BatchRecipient</td><td>Batch: name, agent_id, phone_number_id, status, schedule, estimated duration. Recipient: phone_number, variable মান, call_id (তৈরি হলে), status, ব্যর্থতার কারণ.</td></tr>
+<tr class="alt"><td>WebhookSubscription / WebhookDelivery</td><td>Subscription: name, url, events, scope, active, signing_enabled, retry policy. Delivery: event, traceId, attempt সংখ্যা, status, response code - যাতে ব্যর্থ delivery খুঁজে বের করা যায়.</td></tr>
+<tr><td>Invoice / Payment / UsageRecord</td><td>Payment organization-স্তরে; UsageRecord workspace-স্তরে, call-এর সঙ্গে যুক্ত. Invoice workspace ও মাস অনুযায়ী (FR-Q).</td></tr>
+<tr class="alt"><td>ApiKey</td><td>name, hashed key, organization/workspace/role, expires_at, revoked_at. Plain key কোথাও সংরক্ষিত থাকবে না.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 38</span></div>
+</div>
+<!-- PAGE 39: SECTION 8 NFR -->
+<div class="page">
+<h2>8. Non-functional requirement (NFR)</h2>
+<table>
+<tr><th style="width:24%">বিষয়</th><th>লক্ষ্য</th></tr>
+<tr><td>Latency</td><td>প্রথম শব্দ শোনা পর্যন্ত: p50 800 ms, p95 1,200 ms (Section 5.4). এটা launch gate - না মিললে telephony launch হবে না, web call দিয়ে শুরু হবে.</td></tr>
+<tr class="alt"><td>Availability</td><td>Control plane (dashboard, API) 99.9% মাসিক. Media plane (চলমান call) 99.95% - call চলাকালে deploy বা restart-এ call ভাঙবে না.</td></tr>
+<tr><td>Concurrency</td><td>MVP-তে প্রতি organization 20টি যুগপৎ call; V1-এ 100; number-ভিত্তিক সীমা (FR-J-002) সবসময় প্রাধান্য পাবে.</td></tr>
+<tr class="alt"><td>Scalability</td><td>Conversation runtime stateless হবে - যেকোনো instance যেকোনো call নিতে পারবে. Call state বাইরের store-এ থাকবে. Batch call worker আলাদা queue-তে চলবে, যাতে batch live call-কে ধীর না করে.</td></tr>
+<tr><td>Reliability</td><td>Provider ব্যর্থতায় fallback: STT/TTS provider একটা ব্যর্থ হলে একই ভাষার দ্বিতীয় provider-এ যাওয়া যাবে (config দিয়ে). LLM timeout-এ ছোট fallback response বলে সময় কেনা হবে, নীরবতা নয়.</td></tr>
+<tr class="alt"><td>Data সংরক্ষণ</td><td>Transcript ও PCA ফল: কমপক্ষে 24 মাস. Recording: workspace setting অনুযায়ী, default 12 মাস. মুছে ফেলার অনুরোধ এলে 30 দিনের মধ্যে সম্পূর্ণ মুছতে হবে.</td></tr>
+<tr><td>Backup ও recovery</td><td>প্রতিদিন স্বয়ংক্রিয় backup, 7 দিনের point-in-time recovery. RPO 1 ঘণ্টা, RTO 4 ঘণ্টা.</td></tr>
+<tr class="alt"><td>Browser ও device</td><td>Dashboard সর্বশেষ দুই সংস্করণের Chrome, Edge, Firefox, Safari-তে চলবে. Web call-এর জন্য mic permission ও WebRTC আবশ্যক - না থাকলে পরিষ্কার বার্তা আসবে.</td></tr>
+<tr><td>ভাষা ও UI</td><td>Dashboard ইংরেজিতে (client team-এর কাজের ভাষা), তবে সব label ও error বার্তা এমনভাবে লেখা হবে যাতে পরে বাংলা UI যোগ করা যায়. Error বার্তা সবসময় সমাধানের পরের ধাপসহ আসবে.</td></tr>
+<tr class="alt"><td>খরচ পর্যবেক্ষণ</td><td>প্রতিটা call-এর provider খরচ real-time-এ জমা হবে (FR-Q-007). কোনো agent-এর per-minute খরচ blended দামের (12 টাকা) উপরে গেলে অভ্যন্তরীণ alert যাবে.</td></tr>
+</table>
+<h2>9. Compliance - বাংলাদেশের প্রসঙ্গ</h2>
+<table>
+<tr><th style="width:24%">বিষয়</th><th>নিয়ম</th></tr>
+<tr><td>BTRC ও telephony</td><td>Local SIP number নেওয়ার সময় provider-এর লাইসেন্স ও BTRC নিয়ম মেনে চলতে হবে. আন্তর্জাতিক call-এর ক্ষেত্রে বৈধ gateway ব্যবহার বাধ্যতামূলক - কোনো ধূসর পথ (grey route) ব্যবহার করা যাবে না, এতে পুরো ব্যবসা ঝুঁকিতে পড়বে.</td></tr>
+<tr class="alt"><td>Call recording সম্মতি</td><td>প্রতিটা call-এর শুরুতে recording হচ্ছে - এই ঘোষণা agent-এর welcome-এ থাকবে (config দিয়ে বদলানো যাবে, বন্ধ করা যাবে না client-এর আইনি পর্যালোচনা ছাড়া). Recording সংরক্ষণ ও প্রবেশাধিকার FR-M-003 ও FR-T অনুযায়ী.</td></tr>
+<tr><td>AI পরিচয় প্রকাশ</td><td>Honest Identity preset default চালু থাকবে - caller জিজ্ঞেস করলে বা প্রসঙ্গ উঠলে agent নিজেকে AI বলবে. সরকারি বা সংবেদনশীল সেবায় (যেমন 333 ধরনের helpline) শুরুতেই AI পরিচয় ঘোষণা বাধ্যতামূলক করা যাবে.</td></tr>
+<tr class="alt"><td>DND ও opt-out</td><td>DND তালিকার number-এ outbound call প্রত্যাখ্যান হবে (FR-K-001). Caller "আর call করবেন না" বললে তা PCA/disposition দিয়ে opt-out তালিকায় যাবে এবং ভবিষ্যতের সব batch থেকে বাদ পড়বে.</td></tr>
+<tr><td>Call করার সময়</td><td>Outbound campaign-এর জন্য সময়ের জানালা সাজানো যাবে (default: সকাল 9টা - রাত 9টা, Asia/Dhaka). রাতের বেলা নির্ধারিত batch নিজে থেকে অপেক্ষা করবে.</td></tr>
+<tr class="alt"><td>ব্যক্তিগত তথ্য</td><td>Caller-এর ব্যক্তিগত তথ্য (নাম, নম্বর, আর্থিক তথ্য) শুধু কাজের জন্য ব্যবহার হবে. Cross-border provider (OpenAI, Deepgram ইত্যাদি) ব্যবহারে data কোন দেশে যাচ্ছে তা client-এর চুক্তিতে উল্লেখ থাকবে. সংবেদনশীল খাতের (স্বাস্থ্য, অর্থ) client-এর জন্য data residency বিকল্প V2-তে বিবেচনা করা হবে.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 39</span></div>
+</div>
+<!-- PAGE 40: SECTION 10 + 11 -->
+<div class="page">
+<h2>10. Analytics ও observability</h2>
+<table>
+<tr><th style="width:24%">বিষয়</th><th>Requirement</th></tr>
+<tr><td>Platform metric</td><td>মোট call, মোট billable minute, সক্রিয় agent, সক্রিয় workspace, completion rate, containment rate, গড় call duration, PCA সম্পূর্ণ হওয়ার হার - organization ও workspace দুই স্তরেই.</td></tr>
+<tr class="alt"><td>Quality metric</td><td>STT word error-এর নমুনা যাচাই (সাপ্তাহিক হাতে-যাচাই করা নমুনা), LLM fallback-এর হার, tool ব্যর্থতার হার, barge-in সাফল্য, নীরবতা-timeout-এর হার. এগুলো agent অনুযায়ী ভাঙা যাবে.</td></tr>
+<tr><td>Latency পর্যবেক্ষণ</td><td>প্রতিটা call-এর জন্য pipeline-এর প্রতিটা ধাপের সময় (VAD, STT, LLM, TTS) সংরক্ষণ হবে, যাতে ধীর call-এর কারণ ধাপ অনুযায়ী খুঁজে পাওয়া যায়.</td></tr>
+<tr class="alt"><td>Log ও trace</td><td>প্রতিটা call-এর একটা trace id থাকবে, যা webhook-এর <code>traceId</code>-র সঙ্গে মিলবে (FR-O). Support team একটা call_id দিয়েই পুরো ঘটনা পুনর্গঠন করতে পারবে.</td></tr>
+<tr><td>Provider health</td><td>প্রতিটা AI provider-এর error rate ও latency অভ্যন্তরীণ dashboard-এ থাকবে. কোনো provider-এর error rate সীমা ছাড়ালে alert ও প্রয়োজনে স্বয়ংক্রিয় fallback (NFR).</td></tr>
+</table>
+<h2>11. Edge case ও failure mode</h2>
+<table>
+<tr><th style="width:30%">পরিস্থিতি</th><th>আচরণ</th></tr>
+<tr><td>Caller একদম চুপ করে আছে</td><td>User-away timeout (default 30s) শেষে agent ভদ্রভাবে জিজ্ঞেস করবে; Silence Reminder চালু থাকলে তার নিয়ম চলবে; তারপরও সাড়া না পেলে End Call Delay মেনে call শেষ হবে.</td></tr>
+<tr class="alt"><td>Call মাঝপথে network বিচ্ছিন্ন</td><td>Call status "dropped" হিসেবে log হবে, যতটুকু transcript আছে তা সংরক্ষিত থাকবে, PCA আংশিক transcript-এর উপর চলবে কিন্তু ফলাফলে "incomplete" চিহ্ন থাকবে.</td></tr>
+<tr><td>STT কিছুই চিনতে পারছে না (খুব noise)</td><td>Fallback ladder (FR-C) অনুযায়ী agent আবার বলতে বলবে; পরপর 3 বার ব্যর্থ হলে human transfer-এর প্রস্তাব বা ভদ্রভাবে শেষ করা - কোনটা হবে তা agent config-এ থাকবে.</td></tr>
+<tr class="alt"><td>LLM provider down</td><td>Fallback model/provider-এ যাওয়া হবে (NFR). তাও ব্যর্থ হলে agent ক্ষমা চেয়ে বলবে পরে আবার চেষ্টা করতে, এবং ঘটনা alert হিসেবে যাবে - caller কখনো নীরব লাইনে আটকে থাকবে না.</td></tr>
+<tr><td>Tool/API timeout</td><td>Call API node-এর timeout ও retry নিয়ম (FR-D) চলবে; শেষ পর্যন্ত ব্যর্থ হলে error edge বা error message অনুযায়ী flow এগোবে. Caller-কে প্রযুক্তিগত বিবরণ বলা হবে না.</td></tr>
+<tr class="alt"><td>KB-তে উত্তর নেই</td><td>Agent উত্তর বানাবে না (truth-source নিয়ম, FR-C). বলবে তথ্যটা তার কাছে নেই, বিকল্প পথ (human, অন্য channel) দেবে, এবং ঘাটতিটা KB gap report-এ উঠবে.</td></tr>
+<tr><td>Minute শেষ হয়ে গেছে, call চলমান</td><td>চলমান call শেষ হতে দেওয়া হবে; নতুন call শুরু হবে না (FR-Q-006). Batch চলমান থাকলে বাকি recipient "insufficient minutes" কারণে skipped হবে.</td></tr>
+<tr class="alt"><td>একই নম্বরে একই সঙ্গে দুটো batch</td><td>Concurrency সীমা দুটো batch মিলিয়েই গণনা হবে. দ্বিতীয় batch-এর call queue-তে অপেক্ষা করবে, সীমা লঙ্ঘন হবে না.</td></tr>
+<tr><td>Voicemail ধরা পড়েছে</td><td>Detection চালু থাকলে agent নির্ধারিত message রেখে শেষ করবে (FR-G). Detection বন্ধ থাকলে agent voicemail-এর সঙ্গেই কথা বলতে থাকবে - এই সীমাবদ্ধতা document-এ স্পষ্ট থাকবে.</td></tr>
+<tr class="alt"><td>Webhook endpoint down</td><td>Retry policy (FR-O-009) অনুযায়ী চেষ্টা চলবে; সব চেষ্টা ব্যর্থ হলে delivery failed হিসেবে চিহ্নিত থাকবে ও subscription owner alert পাবে. PULL mode (V2) এই ঝুঁকির বিকল্প পথ.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 40</span></div>
+</div>
+<!-- PAGE 41: SECTION 12 + 13 -->
+<div class="page">
+<h2>12. Acceptance ও QA plan</h2>
+<table>
+<tr><th style="width:24%">স্তর</th><th>কী যাচাই হবে</th></tr>
+<tr><td>Unit ও integration</td><td>প্রতিটা API endpoint-এর জন্য FR-P-এর envelope, 422 validation ও tenant isolation (404) test. Flow engine-এর জন্য প্রতিটা node type-এর আলাদা test suite - বিশেষ করে Decision operator, Math-এর divide-by-zero, Collection-এর skip ও early-exit.</td></tr>
+<tr class="alt"><td>Voice quality gate</td><td>বাংলা ও ইংরেজি, দুই ভাষাতেই 50টি করে scripted test call (শান্ত পরিবেশ, রাস্তার noise, দুর্বল network - তিন পরিবেশে). মাপা হবে: STT accuracy, প্রথম-শব্দ latency, barge-in সাফল্য, কাজ সম্পূর্ণ হওয়ার হার. Section 5.4-এর budget না মিললে launch আটকে যাবে.</td></tr>
+<tr><td>PCA accuracy gate</td><td>20টি হাতে-লেবেল করা call-এ PCA accuracy (FR-N-এর acceptance). Survey template-এর প্রতিটা field আলাদা করে মাপা হবে.</td></tr>
+<tr class="alt"><td>Load test</td><td>MVP সীমা (20 যুগপৎ call) ও তার দ্বিগুণ চাপে পরীক্ষা. Batch-এর 1,000 recipient-এর CSV প্রক্রিয়াকরণে concurrency লঙ্ঘন হয় কিনা যাচাই.</td></tr>
+<tr><td>Billing যাচাই</td><td>100টি call-এর billable quantity হাতে হিসাবের সঙ্গে মেলানো হবে - pulse সহ ও ছাড়া দুটোই. একটা টাকারও গরমিল থাকলে billing launch হবে না.</td></tr>
+<tr class="alt"><td>Security পরীক্ষা</td><td>Tenant isolation penetration test, API key revoke-এর তাৎক্ষণিক কার্যকারিতা, webhook signature যাচাই, credential কোথাও log হচ্ছে কিনা তার audit.</td></tr>
+<tr><td>Pilot acceptance</td><td>প্রথম paying client-এর pilot-এ: কমপক্ষে 500টি আসল call, containment ও completion-এর সম্মত লক্ষ্য, PCA dataset-এর নমুনা client-এর হাতে যাচাই. Pilot সফল হলেই V1-এর বাকি কাজের অগ্রাধিকার ঠিক হবে.</td></tr>
+</table>
+<h2>13. ঝুঁকি, নির্ভরতা ও খোলা সিদ্ধান্ত</h2>
+<table>
+<tr><th style="width:30%">বিষয়</th><th>অবস্থা ও সিদ্ধান্ত</th></tr>
+<tr><td>Local SIP provider-এর দাম ও মান</td><td><strong>খোলা.</strong> আনুমানিক 2 টাকা/min ধরা হয়েছে; চুক্তির আগে অন্তত দুটো provider-এর লিখিত rate ও test number-এ audio quality যাচাই করতে হবে. এটাই FR-J-002-এর প্রবেশ শর্ত.</td></tr>
+<tr class="alt"><td>Bangla STT accuracy</td><td><strong>ঝুঁকি.</strong> Deepgram-এর বাংলা মান field noise-এ কতটা টেকে, তা voice quality gate-এই জানা যাবে. ব্যর্থ হলে বিকল্প: নিজস্ব fine-tuned Whisper (Stack B-Local পথ).</td></tr>
+<tr><td>নিজের Bangla TTS-এর সময়</td><td><strong>ঝুঁকি.</strong> V2-র সবচেয়ে অনিশ্চিত অংশ. ElevenLabs-এর বাংলা মান যথেষ্ট হলে নিজের TTS পিছিয়ে যাবে; না হলে এগিয়ে আসবে. সিদ্ধান্ত V1-এর শেষে, আসল call data দেখে.</td></tr>
+<tr class="alt"><td>Provider মূল্য বদল</td><td><strong>ঝুঁকি.</strong> OpenAI/Deepgram/ElevenLabs যেকোনো সময় দাম বদলাতে পারে. Catalog-ভিত্তিক স্থাপত্য (FR-P-005) ও per-call খরচ পর্যবেক্ষণ (FR-Q-007) এই ঝুঁকির প্রতিকার.</td></tr>
+<tr><td>Client-এর PBX বৈচিত্র্য</td><td><strong>নির্ভরতা.</strong> প্রতিটা enterprise client-এর PBX আলাদা. SIP সংযোগের একটা যাচাইকৃত checklist ও একদিনের integration window চুক্তিতে রাখতে হবে.</td></tr>
+<tr class="alt"><td>সরকারি প্রকল্পের ধীরগতি</td><td><strong>জানা ঝুঁকি.</strong> 333 ধরনের কাজে সিদ্ধান্ত ধীরে আসে. তাই আয়ের ভিত্তি বেসরকারি survey ও support client; সরকারি কাজ হবে বিশ্বাসযোগ্যতার প্রমাণ, আয়ের একমাত্র উৎস নয়.</td></tr>
+<tr><td>খোলা সিদ্ধান্ত 1: pulse interval</td><td>কত সেকেন্ডের pulse হবে তা pricing সিদ্ধান্তের সঙ্গে বাঁধা. Business Plan-এর চূড়ান্ত মূল্য অনুমোদনের সময় ঠিক হবে; ততদিন FR-Q-003-র উদাহরণ মান (10s pulse-এর ধাঁচ) শুধু ব্যাখ্যার জন্য.</td></tr>
+<tr class="alt"><td>খোলা সিদ্ধান্ত 2: data residency</td><td>বিদেশি provider ব্যবহারে client আপত্তি তুললে দেশীয় hosting বিকল্পের খরচ আলাদা করে হিসাব করতে হবে. V1-এ শুধু চুক্তির ভাষা তৈরি থাকবে.</td></tr>
+<tr><td>খোলা সিদ্ধান্ত 3: Flow Builder-এর পরিধি</td><td>V1-এ 9 node-ই থাকবে কিনা, নাকি 6 node দিয়ে শুরু করে বাকি 3 পরে - এই সিদ্ধান্ত MVP-র pilot ফল দেখে নেওয়া হবে. Data model (Section 7) 9 node-ই ধরে তৈরি হবে, যাতে পরে বাড়াতে schema বদলাতে না হয়.</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 41</span></div>
+</div>
+<!-- PAGE 42: APPENDIX A part 1 -->
+<div class="page">
+<h2>Appendix A. Verbex coverage checklist (1/2)</h2>
+<p>এই তালিকাই এই PRD-র প্রতিশ্রুতির প্রমাণ (Page 1). Verbex docs-এর প্রতিটা বিষয়, আমাদের PRD-র কোন অংশে তা আছে, ও কোন phase-এ আসবে. উৎস: docs.verbex.ai-এর llms.txt সূচি (প্রায় 117টি page), 10 Dec 2026-এ পড়া.</p>
+<table>
+<tr><th style="width:34%">Verbex বিষয়</th><th style="width:30%">PRD-তে কোথায়</th><th style="width:12%">Phase</th><th>মন্তব্য</th></tr>
+<tr><td>Introduction ও platform পরিচিতি</td><td>Section 1, 5</td><td>-</td><td>ধারণা ও স্থাপত্যের ভিত্তি</td></tr>
+<tr class="alt"><td>Step-by-step workflow (Create/Configure/Connect/Deploy/Monitor)</td><td>FR-B-002</td><td>MVP</td><td>5 ধাপের প্রবাহ হুবহু</td></tr>
+<tr><td>Simple Agent তৈরি</td><td>FR-C</td><td>MVP</td><td></td></tr>
+<tr class="alt"><td>Effective prompts guide</td><td>FR-C-003, C-004</td><td>MVP</td><td>5-ব্লক কাঠামো ও guardrail</td></tr>
+<tr><td>Prompting Guide - Simple Agent</td><td>FR-C</td><td>MVP</td><td></td></tr>
+<tr class="alt"><td>Template তৈরি ও ব্যবহার</td><td>FR-B</td><td>MVP</td><td>Survey template নিজস্ব সংযোজন</td></tr>
+<tr><td>Flow Builder - মানসিক মডেল ও workspace</td><td>FR-D-001 - D-007</td><td>V1</td><td></td></tr>
+<tr class="alt"><td>Flow Builder - 9 node</td><td>FR-D (Node 1-9)</td><td>V1</td><td>প্রতিটা node আলাদা বিবরণসহ</td></tr>
+<tr><td>Flow Builder - edge ও operator</td><td>FR-D (Edges)</td><td>V1</td><td>11টি Decision operator</td></tr>
+<tr class="alt"><td>Flow Builder - variable system</td><td>FR-D (Variables)</td><td>V1</td><td>System variable সহ</td></tr>
+<tr><td>Flow Builder - prompt preset (9টি)</td><td>FR-D presets ছক</td><td>V1</td><td>Default চালু/বন্ধসহ</td></tr>
+<tr class="alt"><td>Flow Builder - fine-tuning example</td><td>FR-D-090</td><td>V1</td><td>Collection node-এ প্রযোজ্য নয়</td></tr>
+<tr><td>Flow Builder - Test Agent</td><td>FR-I-002 - I-005</td><td>V1</td><td>Live debug timeline সহ</td></tr>
+<tr class="alt"><td>Flow Builder - validation, save, import/export</td><td>FR-D-093 - D-097</td><td>V1</td><td>Server-side auto-save আমাদের উন্নতি</td></tr>
+<tr><td>Configure agent (model/STT/voice)</td><td>FR-G, Section 5.5</td><td>MVP</td><td>Model তুলনা ছকসহ</td></tr>
+<tr class="alt"><td>Advanced settings</td><td>FR-G (Page 26)</td><td>MVP</td><td>প্রতিটা default হুবহু</td></tr>
+<tr><td>Version control</td><td>FR-B</td><td>MVP</td><td>Restore সুবিধাসহ</td></tr>
+<tr class="alt"><td>Post-Call Analysis</td><td>FR-N</td><td>MVP</td><td>4 field type, উদাহরণসহ</td></tr>
+<tr><td>Tools - connect, built-in, custom</td><td>FR-F</td><td>MVP-V1</td><td></td></tr>
+<tr class="alt"><td>Send Email (Gmail)</td><td>FR-F-003</td><td>MVP</td><td>App Password শর্তসহ</td></tr>
+<tr><td>Call Transfer tool</td><td>FR-F-004</td><td>MVP-V1</td><td>Cold MVP, Warm V1</td></tr>
+<tr class="alt"><td>Calendar (Cal.com)</td><td>FR-F-005</td><td>V1</td><td>Event Type ID ও timezone নিয়মসহ</td></tr>
+<tr><td>Make.com / Zapier</td><td>FR-F-011, F-012</td><td>V1</td><td>Field নাম মেলানোর সতর্কতাসহ</td></tr>
+</table>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 42</span></div>
+</div>
+<!-- PAGE 43: APPENDIX A part 2 -->
+<div class="page">
+<h2>Appendix A. Verbex coverage checklist (2/2)</h2>
+<table>
+<tr><th style="width:34%">Verbex বিষয়</th><th style="width:30%">PRD-তে কোথায়</th><th style="width:12%">Phase</th><th>মন্তব্য</th></tr>
+<tr><td>Knowledge Base - document যোগ</td><td>FR-E</td><td>MVP</td><td>100 MB / 300 page সীমাসহ</td></tr>
+<tr class="alt"><td>Knowledge Base - best practice</td><td>FR-E</td><td>MVP</td><td>Chunking ও embedding পছন্দসহ</td></tr>
+<tr><td>Knowledge Base - workspace access</td><td>FR-E, FR-A</td><td>MVP</td><td>তৈরি শুধু My Workspace-এ</td></tr>
+<tr class="alt"><td>Deploy - Twilio Elastic SIP trunk</td><td>FR-J-001</td><td>MVP</td><td>ধাপে ধাপে নির্দেশনা</td></tr>
+<tr><td>Deploy - Bangladesh phone number</td><td>FR-J-002</td><td>V1</td><td>Concurrency field সহ</td></tr>
+<tr class="alt"><td>Outbound call</td><td>FR-K-001</td><td>MVP</td><td>DND প্রত্যাখ্যানসহ</td></tr>
+<tr><td>Batch Call</td><td>FR-K-002 - K-007</td><td>V1</td><td>CSV নিয়ম ও ত্রুটি বার্তাসহ</td></tr>
+<tr class="alt"><td>Call Logs</td><td>FR-M-001, M-002</td><td>MVP</td><td></td></tr>
+<tr><td>Webhook guide</td><td>FR-O-001 - O-004</td><td>MVP</td><td>4 event, PUSH/PULL</td></tr>
+<tr class="alt"><td>Webhook Subscription API</td><td>FR-O-005 - O-009</td><td>V1</td><td>Rotation ও 72h grace সহ</td></tr>
+<tr><td>Billing ও Usage</td><td>FR-Q</td><td>MVP</td><td>Pulse ব্যাখ্যাসহ</td></tr>
+<tr class="alt"><td>Workspace, Workspace Usage, Invoice</td><td>FR-A, FR-Q-002, Q-005</td><td>MVP</td><td></td></tr>
+<tr><td>RBAC guideline ও user manual</td><td>FR-R</td><td>MVP-V1</td><td>Permission catalog সহ</td></tr>
+<tr class="alt"><td>WAF guideline</td><td>FR-S</td><td>V1</td><td>Lockout সুরক্ষাসহ</td></tr>
+<tr><td>KMS encryption guide</td><td>FR-T-001, T-002</td><td>V1-V2</td><td></td></tr>
+<tr class="alt"><td>API keys</td><td>FR-P-002</td><td>MVP</td><td>একবারই plain key</td></tr>
+<tr><td>API reference v3 ও deprecation নীতি</td><td>FR-P-001, P-013</td><td>MVP</td><td></td></tr>
+<tr class="alt"><td>Create AI Agent v3</td><td>FR-P-006</td><td>MVP</td><td>Field সীমাসহ</td></tr>
+<tr><td>Dynamic Data</td><td>FR-H</td><td>MVP</td><td>Missing variable নিয়মসহ</td></tr>
+<tr class="alt"><td>Test configured assistant</td><td>FR-I-001</td><td>MVP</td><td></td></tr>
+<tr><td>Profile ও Organization সেটিং</td><td>FR-A</td><td>MVP</td><td></td></tr>
+<tr class="alt"><td>FAQ ও homepage-র use case (5 channel)</td><td>Section 3, FR-L</td><td>-</td><td>Channel পরিকল্পনার ভিত্তি</td></tr>
+<tr><td>Web call ও public sharing API</td><td>FR-L-001 - L-003</td><td>MVP-V1</td><td></td></tr>
+<tr class="alt"><td>Semantic search API</td><td>FR-P-009</td><td>V1</td><td></td></tr>
+<tr><td>Call recording signed URL</td><td>FR-M-003</td><td>MVP</td><td></td></tr>
+</table>
+<div class="notebox"><p><strong>স্বচ্ছতা নোট:</strong> llms.txt সূচির কয়েকটি page (Flow Builder-এর শেষের best-practice সারসংক্ষেপ ও glossary অংশ, v2 থেকে migration guide, password বদলের page) এই PRD লেখার সময় সরাসরি পড়া হয়নি - সেগুলোর বিষয় সূচির শিরোনাম থেকে জানা এবং সংশ্লিষ্ট requirement অন্য page থেকে পাওয়া তথ্য দিয়ে ঢাকা হয়েছে. কোনো বিষয় বাদ পড়েছে মনে হলে এই তালিকার সঙ্গে docs.verbex.ai মিলিয়ে দেখলেই ধরা পড়বে.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 43</span></div>
+</div>
+<!-- PAGE 44: APPENDIX B + C -->
+<div class="page">
+<h2>Appendix B. Glossary</h2>
+<table>
+<tr><th style="width:26%">শব্দ</th><th>অর্থ</th></tr>
+<tr><td>STT / ASR</td><td>Speech-to-Text - কথাকে লেখায় বদলানো.</td></tr>
+<tr class="alt"><td>TTS</td><td>Text-to-Speech - লেখাকে কণ্ঠে বদলানো.</td></tr>
+<tr><td>LLM</td><td>Large Language Model - কথোপকথনের বুদ্ধি.</td></tr>
+<tr class="alt"><td>VAD</td><td>Voice Activity Detection - কেউ বলছে কিনা ও বলা শেষ হলো কিনা শনাক্ত করা.</td></tr>
+<tr><td>Barge-in</td><td>Agent বলার মাঝখানে caller বললে agent থেমে যাওয়া.</td></tr>
+<tr class="alt"><td>SIP trunk</td><td>Internet-এর উপর দিয়ে phone call আনা-নেওয়ার সংযোগ.</td></tr>
+<tr><td>PBX</td><td>প্রতিষ্ঠানের নিজস্ব phone exchange ব্যবস্থা.</td></tr>
+<tr class="alt"><td>E.164</td><td>আন্তর্জাতিক number আকার: <code>+</code>, country code, number (যেমন <code>+8801XXXXXXXXX</code>).</td></tr>
+<tr><td>Concurrency</td><td>একই সঙ্গে সর্বোচ্চ কয়টা call চলতে পারবে.</td></tr>
+<tr class="alt"><td>Pulse billing</td><td>নির্দিষ্ট সময়-এককে (pulse) গোল করে minute হিসাব করা পদ্ধতি.</td></tr>
+<tr><td>Containment</td><td>Human-এর সাহায্য ছাড়াই AI যত শতাংশ call শেষ করতে পারে.</td></tr>
+<tr class="alt"><td>Disposition</td><td>Call-এর ফলাফলের ট্যাগ (যেমন completed, transferred, opted-out).</td></tr>
+<tr><td>PCA</td><td>Post-Call Analysis - call শেষে স্বয়ংক্রিয় বিশ্লেষণ.</td></tr>
+<tr class="alt"><td>KB / RAG</td><td>Knowledge Base; RAG হলো KB থেকে প্রাসঙ্গিক অংশ খুঁজে এনে উত্তর সাজানো.</td></tr>
+<tr><td>Chunking</td><td>বড় document-কে খোঁজার উপযোগী ছোট অংশে ভাগ করা.</td></tr>
+<tr class="alt"><td>Cold / Warm transfer</td><td>Cold: আগাম briefing ছাড়া সরাসরি transfer. Warm: human-কে আগে brief করে তারপর transfer.</td></tr>
+<tr><td>DND</td><td>Do Not Disturb তালিকা - যে number-গুলোতে call করা নিষেধ.</td></tr>
+<tr class="alt"><td>HMAC</td><td>Webhook-এর সত্যতা যাচাইয়ের স্বাক্ষর পদ্ধতি.</td></tr>
+<tr><td>KMS</td><td>Key Management Service - encryption key ব্যবস্থাপনা.</td></tr>
+<tr class="alt"><td>WAF</td><td>Web Application Firewall - IP-ভিত্তিক প্রবেশ নিয়ন্ত্রণ.</td></tr>
+<tr><td>RBAC</td><td>Role-Based Access Control - role অনুযায়ী permission.</td></tr>
+<tr class="alt"><td>MoSCoW</td><td>অগ্রাধিকার পদ্ধতি: Must, Should, Could, Won't (for now).</td></tr>
+</table>
+<h2>Appendix C. Sources</h2>
+<p class="small">সব তথ্য 10 December 2026-এ নিচের উৎস থেকে পড়া হয়েছে. Verbex-এর দাম, default ও সীমা ভবিষ্যতে বদলাতে পারে - বাস্তবায়নের আগে সংশ্লিষ্ট page আবার যাচাই করতে হবে.</p>
+<ul class="small">
+<li>https://verbex.ai/ - homepage: use case, খাত, pricing package, case study (333 helpline, iFarmer).</li>
+<li>https://docs.verbex.ai/introduction - platform পরিচিতি.</li>
+<li>https://docs.verbex.ai/llms.txt - সম্পূর্ণ documentation সূচি (প্রায় 117 page); এর অধীনেই Simple Agent, Flow Builder, Configure, Advanced Settings, Post-Call Analysis, Tools, Knowledge Base, Deploy, Batch Call, Call Logs, Webhooks, Billing, Workspace, RBAC, WAF, KMS, API Keys ও API v3 reference-এর প্রতিটা page.</li>
+<li>সঙ্গী নথি: Voice AI Business Plan (একই project-এর আগের deliverable) - বাজেট, phase ও মূল্য কাঠামোর উৎস.</li>
+</ul>
+<div class="keybox"><p><strong>শেষ কথা:</strong> এই PRD-র প্রতিটা requirement-এর পেছনে একটা করেই সিদ্ধান্ত আছে - কোনটা MVP-তে, কোনটা পরে, আর কোনটা আমরা ইচ্ছে করেই Verbex-এর চেয়ে ভালো করব (server-side auto-save, voice preview, undo/redo). Development শুরু হবে Section 4-এর dependency ক্রম মেনে: আগে workspace ও agent, তারপর pipeline, তারপর telephony. কোনো requirement অস্পষ্ট মনে হলে developer প্রথমে Appendix A দিয়ে Verbex-এর আসল আচরণ মিলিয়ে দেখবে, তারপর এই PRD-র সিদ্ধান্ত মানবে.</p></div>
+<div class="footer"><span>Voice AI Platform PRD - v1.0</span><span>Page 44</span></div>
+</div>
+</body>
+</html>

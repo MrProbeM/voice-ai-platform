@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice AI Platform PRD Addendum v1.1</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body { margin: 0; font-family: 'Noto Sans Bengali', 'Liberation Sans', sans-serif; color: #1c2733; font-size: 10pt; line-height: 1.5; }
+.page { min-height: 297mm; padding: 16mm 17mm 14mm 17mm; position: relative; }
+h1 { font-size: 23pt; line-height: 1.25; color: #14315c; margin: 2mm 0 3mm 0; font-weight: 700; }
+h2 { font-size: 13.5pt; color: #14315c; margin: 0 0 3mm 0; font-weight: 700; border-bottom: 0.6mm solid #14315c; padding-bottom: 1.6mm; }
+h3 { font-size: 11pt; color: #14315c; margin: 4.5mm 0 1.8mm 0; font-weight: 700; }
+p { margin: 0 0 2.6mm 0; }
+.eyebrow { font-size: 9pt; letter-spacing: 1.6px; color: #5a6b80; font-weight: 700; text-transform: uppercase; font-family: 'Liberation Sans', sans-serif; }
+.lede { font-size: 10.5pt; color: #33475e; }
+.callout { background: #eef3fa; border-left: 1.1mm solid #14315c; padding: 3mm 4mm; margin: 3.5mm 0; }
+.callout p { margin: 0; }
+.warn { background: #fdf3e7; border-left: 1.1mm solid #b96a12; padding: 3mm 4mm; margin: 3.5mm 0; }
+.warn p { margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 3.5mm 0; font-size: 9.3pt; line-height: 1.45; }
+th { background: #14315c; color: #fff; text-align: left; padding: 1.8mm 2.2mm; font-weight: 700; }
+td { padding: 1.8mm 2.2mm; vertical-align: top; border-bottom: 0.25mm solid #d5dde7; }
+tr.alt td { background: #f2f5f9; }
+td.id, td.p, td.ph { white-space: nowrap; font-weight: 700; }
+td.id { color: #14315c; }
+code, .mono { font-family: 'Liberation Mono', monospace; font-size: 8.6pt; }
+.enum { font-family: 'Liberation Mono', monospace; font-size: 8.4pt; line-height: 1.65; background: #f4f6f9; border: 0.25mm solid #d5dde7; padding: 2.8mm 3.5mm; margin: 2mm 0 3.5mm 0; word-break: break-all; }
+ul { margin: 1mm 0 3mm 0; padding-left: 5.5mm; }
+li { margin-bottom: 1.4mm; }
+.stats { display: flex; gap: 4mm; margin: 4mm 0 2mm 0; }
+.stat { flex: 1; border-top: 0.8mm solid #14315c; padding-top: 2mm; }
+.stat b { font-size: 15pt; color: #14315c; display: block; line-height: 1.2; }
+.stat span { font-size: 8.8pt; color: #44566c; }
+.foot { position: absolute; bottom: 8mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #7a8798; border-top: 0.25mm solid #d5dde7; padding-top: 1.8mm; }
+.small { font-size: 9pt; color: #44566c; }
+section, table, .callout, .warn { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<div class="eyebrow">Product Requirements Document (PRD) - Addendum v1.1</div>
+<h1>Voice AI Platform:<br>PRD Addendum v1.1</h1>
+<p class="lede">এটি PRD v1.0-এর (44 পৃষ্ঠা, 10 December 2026) একটি সংক্ষিপ্ত পরিপূরক। পুরো PRD নতুন করে লেখা হয়নি। Developer PRD v1.0-এর পাশাপাশি এই Addendum পড়বেন - দুটো মিলিয়েই এখন <b>PRD v1.1</b>। এখানে শুধু সেই requirement গুলোই আছে, যেগুলো v1.0 লেখার সময় সরাসরি পড়া হয়নি এমন Verbex docs page থেকে এবার পাওয়া গেছে।</p>
+
+<div class="stats">
+<div class="stat"><b>16টি</b><span>নতুন বা বিস্তারিত requirement (FR-P, FR-L, FR-E, FR-D)</span></div>
+<div class="stat"><b>4টি</b><span>Verbex docs page এবার line-by-line পড়া হয়েছে</span></div>
+<div class="stat"><b>1টি</b><span>Page এখনো বাকি - change-password (title-only)</span></div>
+</div>
+
+<h3>Document control</h3>
+<table>
+<tr><th style="width:26%">বিষয়</th><th>বিবরণ</th></tr>
+<tr><td><b>Product</b></td><td>বাংলা-first Voice AI Platform (PRD v1.0 অনুযায়ী)</td></tr>
+<tr class="alt"><td><b>ভিত্তি document</b></td><td>Voice AI Platform PRD v1.0 - 44 পৃষ্ঠা, 10 December 2026। এই Addendum তার কোনো অংশ বাতিল করে না; নির্দিষ্ট জায়গায় বিস্তারিত যোগ করে ও দুটো জায়গায় সংশোধন আনে (FR-P-018, Appendix A)।</td></tr>
+<tr><td><b>Version</b></td><td>Addendum v1.1 - 10 December 2026। PRD v1.0 + এই Addendum = <b>PRD v1.1</b>।</td></tr>
+<tr class="alt"><td><b>Owner</b></td><td>Yeasin Ahammed - Founder / Product Manager</td></tr>
+<tr><td><b>উৎস</b></td><td>docs.verbex.ai-এর 4টি page, 10 December 2026-এ line-by-line পড়া: migrate-from-v2, create-web-call, list-knowledge-bases, এবং Flow Builder-এর শেষের অংশ (Section 12-16)।</td></tr>
+<tr class="alt"><td><b>ভাষা নীতি</b></td><td>v1.0-এর মতোই: মূল লেখা বাংলায়, technical term, field name, API path, enum value ও default ইংরেজিতে হুবহু।</td></tr>
+</table>
+
+<h3>কেন এই Addendum - পটভূমি ও স্বচ্ছতা নোট</h3>
+<p>PRD v1.0-এর 43 পৃষ্ঠার স্বচ্ছতা নোটে স্পষ্ট করে বলা ছিল, 5টি Verbex docs page সরাসরি পড়া হয়নি: (1) Flow Builder-এর শেষের অংশ (Section 15-16), (2) migrate-from-v2, (3) create-web-call, (4) list-knowledge-bases, (5) change-password। ওই page গুলোর বিষয় তখন সূচির শিরোনাম থেকে জানা ছিল, আর সংশ্লিষ্ট requirement অন্য page-এর তথ্য দিয়ে ঢাকা হয়েছিল।</p>
+<p>10 December 2026-এ প্রথম 4টি page line-by-line পড়া হয়েছে। সেই পড়া থেকে পাওয়া বিস্তারিত আচরণ, error ও enum এই Addendum-এর FR-P-014 থেকে FR-P-018, FR-L-004 থেকে FR-L-006, FR-E-014 থেকে FR-E-016 এবং FR-D-097 থেকে FR-D-101-এ requirement হিসেবে যোগ করা হলো।</p>
+<div class="warn"><p><b>যা এখনো বাকি, সৎভাবে:</b> change-password page-টি এবারও fetch করা যায়নি - পড়তে গিয়ে tool refuse করেছে, তাই ওই page-টি এখনো title-only রয়ে গেল। তবে এটি কম ঝুঁকির gap: PRD v1.0-এর <b>FR-A-007</b>-এ password change-এর আলাদা নিরাপদ প্রবাহ (বর্তমান password যাচাইসহ) ইতিমধ্যে requirement হিসেবে আছে। তবু কথাটা লুকানো হলো না - Verbex-এর নিজের change-password আচরণের সঙ্গে আমাদের প্রবাহের কোনো সূক্ষ্ম পার্থক্য থাকলে তা এখনো যাচাই হয়নি। Page-টি পড়া গেলে পরের addendum-এ মিলিয়ে দেখা হবে।</p></div>
+<p><b>ID সম্পর্কিত নোট:</b> এই Addendum-এর ID গুলো সংশ্লিষ্ট module-এর ধারাবাহিকতায় দেওয়া। FR-E-014 থেকে FR-E-016 v1.0-এর FR-E-013-এর ঠিক পরের ধারাবাহিক নম্বর। FR-P, FR-L ও FR-D অংশে কয়েকটি নম্বর v1.0-তে ওই module-এর সাধারণ বিবরণে ব্যবহৃত হয়েছিল; সেখানে সাধারণ বিবরণ v1.0-তেই থাকবে, আর <b>বিস্তারিত আচরণ, field, error ও enum-এর ক্ষেত্রে এই Addendum-এর লেখাই প্রাধান্য পাবে</b>। Bug, test case ও sprint ticket-এ ID-র পাশাপাশি "(Addendum v1.1)" লিখতে হবে, যাতে কোন সংস্করণের কথা বলা হচ্ছে তা পরিষ্কার থাকে।</p>
+<div class="foot"><span>Voice AI Platform PRD - Addendum v1.1</span><span>Page 1</span></div>
+</div>
