@@ -12,7 +12,13 @@ The static build in `app/index.html` is the same app that runs there:
 
 - **Google sign-in** with per-user data saved in **Firestore**, so agents, knowledge bases, and call logs persist between visits
 - **Browser test calls**: talk to your agent through the microphone, with text-to-speech replies in Bangla and English, driven from the saved agent prompt and knowledge base
-- Dashboard, simple + Flow Builder agent creation, knowledge base, phone numbers, batch calls, call logs, post-call analysis, and billing by minutes
+- Dashboard, simple + Flow Builder agent creation, knowledge base, phone numbers, batch calls, call logs, post-call analysis, **agent analytics**, and billing by minutes
+
+### Update — 14 Dec 2026 (AI Projects Week, Day 2)
+
+- **Agent Analytics screen**: total calls, minutes, average call length, completion rate, calls over the last 7 days, caller-sentiment split, top knowledge-base topics, and a per-agent performance table. Everything is computed live from your own call logs in the app (including the sample calls it starts with) — no invented metrics.
+- **Smarter browser test calls**: synonym-aware knowledge-base matching across Bangla, English and Roman Bangla (so "dam koto?" or "bayna ferot?" can find the right KB entry), title-weighted scoring, caller-name memory during the call, complaint/human-handoff handling with a callback offer, Bangladeshi phone-number capture (Bangla digits included), clarifying questions that list what the agent can answer, and escalation to a callback after two unanswered questions. This is client-side keyword logic in the browser — no LLM is called during a test call.
+- The updated build is in [`app/index.html`](app/index.html) in this repo. Uploading it to yeasinahammed.com/voiceai needs the site owner's device browser, so the live site may lag this repo until that upload happens.
 
 One honest limit: **real phone and batch calling still need a telephony provider connection**, so outbound/inbound phone calls are simulations for now. Browser test calls are real. Connecting a telephony provider is the next milestone.
 
@@ -27,6 +33,7 @@ Most voice-AI tooling is built for English. Bangladesh runs on Bangla phone call
 - **Phone numbers** and inbound/outbound calling, including **batch call** campaigns from a contact list
 - **Call logs and transcripts** for every conversation
 - **Post-call analysis**: summaries, extracted fields, and outcome tagging after each call
+- **Agent analytics**: per-agent calls, minutes, average length, completion, sentiment and top topics, computed from your own call logs
 - **Billing** by minutes used, with usage visibility per agent
 - **Test calls** from the browser before an agent goes live
 

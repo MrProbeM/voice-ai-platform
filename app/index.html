@@ -160,6 +160,13 @@
   .sentiment-bar{height:10px;border-radius:999px;background:linear-gradient(90deg,#fca5a5,#fde68a,#6ee7b7);position:relative;margin-top:8px}
   .sentiment-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%)}
   .tag-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:18px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+  .bar{width:100%;max-width:52px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:3px}
+  .bar-col small{color:var(--muted);font-size:11.5px;text-align:center}
+  .bar-col b{font-size:13px}
+  .mini-bar{height:8px;background:#e8ecf7;border-radius:999px;overflow:hidden;min-width:90px}
+  .mini-bar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 
   @media (max-width:980px){ .grid.stats{grid-template-columns:repeat(2,1fr)} .grid.three{grid-template-columns:1fr 1fr} }
   @media (max-width:820px){
@@ -195,7 +202,7 @@
       <div class="auth-area" id="authArea"></div>
     </div>
     <div class="content" id="content"></div>
-    <div class="footer-note">Voice AI Platform · Built by Yeasin Ahammed · Test calls run in your browser; real phone calling needs a telephony provider connection.</div>
+    <div class="footer-note">Voice AI Platform · Built by Yeasin Ahammed · Agent analytics + smarter test calls (14 Dec 2026) · Test calls run in your browser; real phone calling needs a telephony provider connection.</div>
   </div>
 </div>
 <div class="overlay" id="overlay"><div class="modal" id="modalBox"></div></div>
@@ -386,6 +393,7 @@ const SCREENS = [
   ["batch","📣","Batch Calls","Outbound campaigns (simulation until provider connected)"],
   ["logs","🧾","Call Logs","Every test and campaign call"],
   ["analysis","📊","Post-Call Analysis","Summary, sentiment and topics per call"],
+  ["analytics","📈","Agent Analytics","Calls, minutes, sentiment and topics per agent"],
   ["billing","💳","Billing","Minute balance and usage"]
 ];
 function renderNav(){
@@ -406,7 +414,7 @@ function render(){
   if (!state) return;
   renderNav();
   document.getElementById("sideBalance").textContent = state.wallet.balance + " min";
-  const views = { dashboard:viewDashboard, agents:viewAgents, kb:viewKB, numbers:viewNumbers, batch:viewBatch, logs:viewLogs, analysis:viewAnalysis, billing:viewBilling };
+  const views = { dashboard:viewDashboard, agents:viewAgents, kb:viewKB, numbers:viewNumbers, batch:viewBatch, logs:viewLogs, analysis:viewAnalysis, analytics:viewAnalytics, billing:viewBilling };
   document.getElementById("content").innerHTML = banners() + views[currentScreen]();
   binders[currentScreen] && binders[currentScreen]();
 }
@@ -438,7 +446,7 @@ function viewDashboard(){
     <div class="card"><h3>🎙️ Test call</h3><p class="desc">Talk to an agent right in your browser — mic + voice replies.</p><p style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="qaTest">Pick an agent</button></p></div>
     <div class="card"><h3>📣 Batch campaign</h3><p class="desc">Simulate an outbound campaign (real calling needs a provider).</p><p style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="qaBatch">New campaign</button></p></div>
   </div>
-  <div class="section-head"><h3>Recent calls</h3><button class="btn btn-ghost btn-sm" id="qaLogs">View all</button></div>
+  <div class="section-head"><h3>Recent calls</h3><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" id="qaAnalytics">📈 Agent analytics</button><button class="btn btn-ghost btn-sm" id="qaLogs">View all</button></span></div>
   ${recent.length ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Agent</th><th>Type</th><th>Duration</th><th>Status</th><th>Minutes</th></tr></thead><tbody>
     ${recent.map(c=>`<tr class="clickable" data-call="${c.id}"><td>${fmtDate(c.startedAt)}</td><td>${esc(c.agentName)}</td><td>${c.direction==="batch"?"Batch (sim)":"Browser test"}</td><td>${fmtDur(c.durationSec||0)}</td><td>${statusBadge(c.status)}</td><td>${c.minutes||0}</td></tr>`).join("")}
   </tbody></table></div>` : `<div class="card empty"><div class="big">📭</div><h4>No calls yet</h4><p>Create an agent and run a test call.</p></div>`}`;
@@ -779,6 +787,74 @@ function viewAnalysis(){
   </div></div>`;
 }
 
+
+/* ================= Agent Analytics =================
+   Computed live from this account/browser's own call logs.
+   Seed/demo calls are included until real calls replace them — no invented metrics. */
+function viewAnalytics(){
+  const calls = state.calls;
+  if (!calls.length) return `<div class="card empty"><div class="big">📈</div><h4>No calls yet</h4><p>Run a test call and analytics will appear here, computed from your real call logs.</p></div>`;
+  const totalMins = calls.reduce((s,c)=>s+(c.minutes||0),0);
+  const avgDur = Math.round(calls.reduce((s,c)=>s+(c.durationSec||0),0)/calls.length);
+  const completed = calls.filter(c=>c.status==="completed").length;
+  const sentiments = { positive:0, neutral:0, negative:0 };
+  calls.forEach(c=>{ sentiments[(c.sentiment && sentiments[c.sentiment]!==undefined) ? c.sentiment : analyseCall(c).sentiment]++; });
+  const topicCount = {};
+  calls.forEach(c=>{ (analyseCall(c).topics||[]).forEach(t=>{ topicCount[t]=(topicCount[t]||0)+1; }); });
+  const topTopics = Object.entries(topicCount).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const maxTopic = topTopics.length ? topTopics[0][1] : 1;
+  // last 7 days
+  const days = [];
+  for (let i=6;i>=0;i--){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i);
+    days.push({ label:d.toLocaleDateString("en-GB",{weekday:"short"}), date:d.getDate(),
+      n:calls.filter(c=>{ const t=new Date(c.startedAt); t.setHours(0,0,0,0); return t.getTime()===d.getTime(); }).length }); }
+  const maxDay = Math.max(1, ...days.map(d=>d.n));
+  const perAgent = state.agents.map(a=>{
+    const cs = callsOf(a.id);
+    const mins = cs.reduce((s,c)=>s+(c.minutes||0),0);
+    const avg = cs.length ? Math.round(cs.reduce((s,c)=>s+(c.durationSec||0),0)/cs.length) : 0;
+    const done = cs.filter(c=>c.status==="completed").length;
+    const sent = { positive:0, neutral:0, negative:0 };
+    cs.forEach(c=>{ sent[analyseCall(c).sentiment]++; });
+    const last = cs.length ? Math.max(...cs.map(c=>c.startedAt)) : null;
+    return { a, n:cs.length, mins, avg, done, sent, last };
+  }).sort((x,y)=>y.n-x.n);
+  const orphan = calls.filter(c=>!agentById(c.agentId)).length;
+  return `
+  <p class="desc" style="color:var(--muted);margin-bottom:16px">Computed from your own call logs in this ${user?"account":"browser (demo mode)"} — including the sample calls the app starts with. Nothing here is estimated or invented; run test calls and watch it change.</p>
+  <div class="grid stats">
+    <div class="card stat"><div class="label">Total calls</div><div class="value">${calls.length}</div><div class="hint">${calls.filter(c=>c.direction==="test").length} browser test · ${calls.filter(c=>c.direction==="batch").length} batch (sim)</div></div>
+    <div class="card stat"><div class="label">Minutes used</div><div class="value">${totalMins}</div><div class="hint">≈ ৳${(totalMins*RATE_BDT).toLocaleString()} at ৳${RATE_BDT}/min</div></div>
+    <div class="card stat"><div class="label">Avg call length</div><div class="value">${fmtDur(avgDur)}</div><div class="hint">across all logged calls</div></div>
+    <div class="card stat"><div class="label">Completed</div><div class="value">${Math.round(completed/calls.length*100)}%</div><div class="hint">${completed} of ${calls.length} calls completed</div></div>
+  </div>
+  <div class="grid two" style="margin-top:18px">
+    <div class="card"><h3>Calls — last 7 days</h3>
+      <div class="bars">${days.map(d=>`<div class="bar-col"><b>${d.n||""}</b><div class="bar" style="height:${Math.max(3,Math.round(d.n/maxDay*100))}%"></div><small>${d.label}<br>${d.date}</small></div>`).join("")}</div></div>
+    <div class="card"><h3>Caller sentiment</h3>
+      <p class="desc" style="margin-bottom:12px">Keyword scoring over each caller's words (same method as Post-Call Analysis).</p>
+      ${["positive","neutral","negative"].map(k=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:11px">
+        <span style="width:74px;text-transform:capitalize;font-weight:600;font-size:13.5px">${k}</span>
+        <div class="mini-bar" style="flex:1"><div style="width:${Math.round(sentiments[k]/calls.length*100)}%"></div></div>
+        <b>${sentiments[k]}</b><span class="desc">${Math.round(sentiments[k]/calls.length*100)}%</span></div>`).join("")}
+      <h3 style="margin-top:18px">Top topics</h3>
+      ${topTopics.length ? topTopics.map(([t,n])=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:9px">
+        <span style="flex:1;font-size:13.5px">${esc(t)}</span>
+        <div class="mini-bar"><div style="width:${Math.round(n/maxTopic*100)}%"></div></div><b>${n}</b></div>`).join("")
+        : `<p class="desc">No knowledge-base topics matched yet. Add KB entries and ask about them in a test call.</p>`}
+    </div>
+  </div>
+  <div class="section-head"><h3>Per-agent performance</h3></div>
+  <div class="table-wrap"><table><thead><tr><th>Agent</th><th>Calls</th><th>Minutes</th><th>Avg length</th><th>Completed</th><th>Sentiment +/=/−</th><th>Last call</th></tr></thead><tbody>
+    ${perAgent.map(r=>`<tr><td><b>${esc(r.a.name)}</b><br><span class="desc">${r.a.language==="bn-BD"?"Bangla":"English"} · ${esc(r.a.status)}</span></td>
+      <td>${r.n}</td><td>${r.mins}</td><td>${r.n?fmtDur(r.avg):"—"}</td>
+      <td>${r.n?Math.round(r.done/r.n*100)+"%":"—"}</td>
+      <td>${r.sent.positive} / ${r.sent.neutral} / ${r.sent.negative}</td>
+      <td>${r.last?fmtDate(r.last):"Never"}</td></tr>`).join("")}
+  </tbody></table></div>
+  ${orphan?`<p class="desc" style="color:var(--muted);margin-top:12px">${orphan} call(s) belong to deleted agents and count in the totals above but not in the per-agent table.</p>`:""}`;
+}
+
 /* ================= Billing ================= */
 function viewBilling(){
   const used = state.calls.reduce((s,c)=>s+(c.minutes||0),0);
@@ -842,45 +918,160 @@ function openCallDetail(id){
 let activeCall = null;
 const STOP = new Set("the a an and or to of in is are i you me my we it this that for on with please কি কে কা কে আমি আপনি আমার আপনার এটা সেটা হয় হবে আছে নেই আর ও এবং তো না হ্যাঁ একটু".split(" "));
 function tokens(text){
-  return String(text||"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
+  return String(text||"").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu," ")  /* \p{M} keeps Bangla vowel signs attached */.split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
+}
+/* Synonyms bridge Bangla, English and Roman Bangla so "dam koto?" can
+   still find a KB entry titled "Fare / ভাড়া". Client-side keyword logic —
+   no LLM is called in the browser test call. */
+const SYNONYMS = [
+  ["দাম","ভাড়া","খরচ","price","cost","charge","fare","rate","dam","bhara","koto","টাকা","taka"],
+  ["বায়না","bayna","advance","deposit","অগ্রিম"],
+  ["ফেরত","refund","return","ferot"],
+  ["বুকিং","booking","book","অ্যাপয়েন্টমেন্ট","appointment","schedule","সিরিয়াল"],
+  ["পেমেন্ট","payment","pay","বিকাশ","bkash","নগদ","nagad","wallet","ওয়ালেট"],
+  ["ড্রাইভার","driver","চালক"],
+  ["বাতিল","cancel","cancellation","batil"],
+  ["ক্রেডিট","credit","ঋণ","loan","কিস্তি"],
+  ["সময়","time","কখন","kokhon","when","ঘণ্টা"],
+  ["ঠিকানা","address","কোথায়","kothay","where","location"],
+  ["ডেলিভারি","delivery","পৌঁছানো","পৌঁছাবে"],
+  ["অফার","offer","discount","ছাড়","promo"]
+];
+const SYN_MAP = {};
+SYNONYMS.forEach(group => group.forEach(w => { SYN_MAP[w] = group; }));
+function expandTokens(text){
+  const out = new Set(tokens(text));
+  [...out].forEach(w => { (SYN_MAP[w]||[]).forEach(syn => out.add(syn)); });
+  return out;
 }
 function scoreEntry(utterance, entry){
-  const u = new Set(tokens(utterance));
-  const words = tokens(entry.title + " " + entry.content);
-  let s = 0; words.forEach(w => { if (u.has(w)) s++; });
+  const u = expandTokens(utterance);
+  let s = 0;
+  tokens(entry.title).forEach(w => { if (u.has(w)) s += 3; });          // title words weigh most
+  tokens(entry.content).forEach(w => { if (u.has(w)) s += 1; });
+  const low = utterance.toLowerCase();
+  if (entry.title && low.includes(entry.title.toLowerCase())) s += 5;    // exact phrase
   return s;
+}
+const BN_DIGITS = {"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"};
+function findPhone(text){
+  const digits = String(text).replace(/[০-৯]/g, d => BN_DIGITS[d]).replace(/[^\d+]/g, "");
+  const m = digits.match(/(?:\+?880)?01[3-9]\d{8}/);
+  return m ? m[0] : null;
 }
 function agentReply(call, utterance){
   const agent = call.agent, bn = isBn(agent);
-  const low = utterance.toLowerCase();
-  // 1) Knowledge base match
+  const low = utterance.toLowerCase().trim();
+  call.memory = call.memory || { name:"", phone:"", fallbacks:0, answered:{}, pending:"", lastTopic:"" };
+  const mem = call.memory;
+  const nameSuffix = mem.name ? (bn ? `, ${mem.name}` : `, ${mem.name}`) : "";
+
+  // 0) Awaiting a yes/no confirmation (e.g. callback offer)
+  if (mem.pending === "callback") {
+    if (/^(হ্যাঁ|জি|yes|ok|ঠিক|অবশ্যই|হুম)/.test(low)) {
+      mem.pending = "phone";
+      return bn ? "ঠিক আছে। কোন নম্বরে কল ব্যাক করবো, নম্বরটা বলুন বা লিখুন।"
+                : "Great — which number should we call back on? Please say or type it.";
+    }
+    if (/^(না|no|লাগবে না)/.test(low)) {
+      mem.pending = "";
+      return bn ? "ঠিক আছে, সমস্যা নেই। আর কিছু জানতে চাইলে বলুন।"
+                : "No problem. Is there anything else I can help with?";
+    }
+  }
+  if (mem.pending === "phone" || findPhone(utterance)) {
+    const phone = findPhone(utterance);
+    if (phone) {
+      mem.phone = phone; mem.pending = "";
+      if (!call.topics.includes("Callback request")) call.topics.push("Callback request");
+      return bn ? `ধন্যবাদ${nameSuffix}! ${phone} নম্বরে আমাদের টিম কল ব্যাক করবে ইনশাআল্লাহ। আর কিছু লাগবে?`
+                : `Thank you${nameSuffix}! Our team will call back on ${phone}. Anything else?`;
+    }
+    if (mem.pending === "phone")
+      return bn ? "দুঃখিত, নম্বরটা ঠিক বুঝতে পারিনি। 01 দিয়ে শুরু 11 ডিজিটের নম্বরটা আবার বলুন।"
+                : "Sorry, I couldn't read that number. Please give an 11-digit number starting with 01.";
+  }
+
+  // 1) Caller introduces themselves — remember the name for the rest of the call
+  const nameMatch = utterance.match(/(?:আমার নাম|নাম হচ্ছে|my name is|i am|i'm)\s+([^\s,.!?।]{2,30})/i);
+  if (nameMatch && !/^(a|the|calling|from)$/i.test(nameMatch[1])) {
+    mem.name = nameMatch[1];
+    return bn ? `ধন্যবাদ, ${mem.name}! আপনাকে কীভাবে সাহায্য করতে পারি?`
+              : `Nice to meet you, ${mem.name}! How can I help you today?`;
+  }
+
+  // 2) Human handoff / complaint — empathise first, then offer a callback
+  if (/মানুষ|human|agent er sathe|real person|কাস্টমার কেয়ার|customer care|representative/.test(low)) {
+    mem.pending = "callback";
+    return bn ? "অবশ্যই। আমাদের টিমের কেউ আপনাকে কল ব্যাক করলে চলবে? হ্যাঁ বললেই নম্বরটা নিয়ে নিচ্ছি।"
+              : "Of course. Shall I have someone from our team call you back? Just say yes and I'll take your number.";
+  }
+  if (/সমস্যা|খারাপ|বিরক্ত|রাগ|complaint|problem|bad service|ভুল হয়েছে|অভিযোগ/.test(low)) {
+    mem.pending = "callback";
+    if (!call.topics.includes("Complaint")) call.topics.push("Complaint");
+    return bn ? `দুঃখিত${nameSuffix}, আপনার অসুবিধার জন্য আন্তরিকভাবে ক্ষমা চাইছি। আমি চাই আমাদের টিম বিষয়টা দেখুক — কল ব্যাকের ব্যবস্থা করবো?`
+              : `I'm really sorry about that${nameSuffix}. I'd like our team to look into it — shall I arrange a callback?`;
+  }
+
+  // 3) Knowledge base match (synonym-aware, title-weighted)
   if (agent.kbId && kbById(agent.kbId)) {
     let best = null, bestScore = 0;
-    kbById(agent.kbId).entries.forEach(e => { const s = scoreEntry(utterance, e); if (s > bestScore) { bestScore = s; best = e; } });
-    if (best && bestScore >= 1) {
+    kbById(agent.kbId).entries.forEach(e => { const sc = scoreEntry(utterance, e); if (sc > bestScore) { bestScore = sc; best = e; } });
+    if (best && bestScore >= 3) {
+      mem.fallbacks = 0; mem.lastTopic = best.title;
       if (!call.topics.includes(best.title)) call.topics.push(best.title);
+      const repeat = mem.answered[best.title];
+      mem.answered[best.title] = true;
+      if (repeat)  // asked again — keep it short instead of repeating verbatim
+        return bn ? `আগেই বলেছি${nameSuffix} — ${best.content} এ বিষয়ে আর কিছু জানতে চান, নাকি অন্য প্রশ্ন আছে?`
+                  : `As I mentioned${nameSuffix} — ${best.content} Anything else on this, or a different question?`;
       return best.content + (bn ? " আর কিছু জানতে চান?" : " Anything else I can help with?");
     }
   }
-  // 2) Flow steps
+
+  // 4) Flow steps
   if (agent.type === "flow" && agent.steps && agent.steps.length) {
-    const cond = agent.steps.find(s => s.kind === "condition" && s.text &&
-      tokens(s.text).some(w => low.includes(w) && ["price","cost","charge","দাম","খরচ","টাকা"].includes(w)));
+    const cond = agent.steps.find(st => st.kind === "condition" && st.text &&
+      expandTokens(utterance).size && tokens(st.text).some(w => expandTokens(utterance).has(w)));
     if (cond) return cond.text.replace(/^if[^,]*,\s*/i,"").replace(/^say\s+/i,"");
-    const speakable = agent.steps.filter(s => s.kind !== "condition" && s.text);
+    const speakable = agent.steps.filter(st => st.kind !== "condition" && st.text);
     if (call.stepIdx < speakable.length) return speakable[call.stepIdx++].text;
     return bn ? "ধন্যবাদ! আর কিছু লাগলে বলবেন।" : "Thank you! Let me know if you need anything else.";
   }
-  // 3) Polite fallbacks
-  if (/ধন্যবাদ|thank/.test(low)) return bn ? "আপনাকেও ধন্যবাদ! ভালো থাকবেন।" : "You're welcome! Have a great day.";
-  if (/বিদায়|bye|রাখি|শেষ/.test(low)) return bn ? "ঠিক আছে, বিদায়! আবার কথা হবে ইনশাআল্লাহ।" : "Goodbye! Talk to you again soon.";
-  if (/হ্যালো|hello|hi|আসসালামু/.test(low)) return bn ? "জি, বলুন। আমি শুনছি।" : "Hello! I'm listening — how can I help?";
-  if (/দাম|খরচ|price|cost|charge|টাকা/.test(low))
-    return bn ? "দাম সম্পর্কে বিস্তারিত জানতে আমাদের টিমের সাথে কথা বলতে পারেন, অথবা জ্ঞানভাণ্ডারে (knowledge base) এই তথ্য যোগ করে দিন — তাহলে আমি সরাসরি উত্তর দিতে পারবো।"
-              : "For exact pricing, please add it to my knowledge base and I'll answer directly next time.";
+
+  // 5) Common intents
+  if (/আবার বল|repeat|বুঝিনি|শুনতে পাইনি|pardon/.test(low)) {
+    const last = [...call.transcript].reverse().find(m => m.who === "agent");
+    return last ? last.text : (bn ? "জি, বলুন। আমি শুনছি।" : "Please go ahead, I'm listening.");
+  }
+  if (/ধন্যবাদ|thank|shukriya/.test(low))
+    return bn ? `আপনাকেও ধন্যবাদ${nameSuffix}! আর কিছু লাগলে বলবেন।` : `You're welcome${nameSuffix}! Anything else?`;
+  if (/বিদায়|bye|রাখি|শেষ করি|goodbye/.test(low))
+    return bn ? `ঠিক আছে${nameSuffix}, বিদায়! আবার কথা হবে ইনশাআল্লাহ।` : `Goodbye${nameSuffix}! Talk to you again soon.`;
+  if (/^(হ্যালো|hello|hi|hey|আসসালামু|সালাম|salam)/.test(low))
+    return bn ? `ওয়ালাইকুম আসসালাম${nameSuffix}! বলুন, কীভাবে সাহায্য করতে পারি?` : `Hello${nameSuffix}! How can I help?`;
+  if (/^(হ্যাঁ|জি|yes|ok|ঠিক আছে|হুম)[\s.!।]*$/.test(low))
+    return bn ? "জি, বলুন। আমি শুনছি।" : "Great — please go ahead.";
+  if (/দাম|খরচ|ভাড়া|price|cost|charge|fare|টাকা|dam|koto/.test(low))
+    return bn ? "সঠিক দামটা রুট আর ট্রাকের ধরনের ওপর নির্ভর করে। Knowledge base-এ ভাড়ার তথ্য যোগ করা থাকলে আমি সরাসরি বলতে পারবো — আপাতত কোন রুটের জন্য জানতে চান, বলুন তো?"
+              : "Exact pricing depends on the route and vehicle. Add fare details to my knowledge base and I'll quote directly — meanwhile, which route are you asking about?";
+
+  // 6) Fallback: offer the topics I *can* answer; escalate after two misses
+  mem.fallbacks++;
+  const kb = agent.kbId && kbById(agent.kbId);
+  if (mem.fallbacks >= 2) {
+    mem.pending = "callback"; mem.fallbacks = 0;
+    return bn ? `দুঃখিত${nameSuffix}, এই প্রশ্নের উত্তর আমার কাছে নেই। আমাদের টিম কল ব্যাক করে জানিয়ে দিলে চলবে?`
+              : `Sorry${nameSuffix}, I don't have that answer. Shall our team call you back with it?`;
+  }
+  if (kb && kb.entries.length) {
+    const topics = kb.entries.slice(0, 4).map(e => e.title).join(bn ? ", " : ", ");
+    return bn ? `দুঃখিত${nameSuffix}, এটা ঠিক বুঝতে পারিনি। আমি এসব বিষয়ে সাহায্য করতে পারি: ${topics}। কোনটা জানতে চান?`
+              : `Sorry${nameSuffix}, I didn't quite get that. I can help with: ${topics}. Which one would you like?`;
+  }
   return bn
-    ? "দুঃখিত, এই বিষয়ে আমার কাছে এখনো তথ্য নেই। আপনি চাইলে knowledge base-এ এই তথ্য যোগ করে দিতে পারেন, তাহলে পরের বার আমি উত্তর দিতে পারবো। অন্য কিছু জানতে চান?"
-    : "Sorry, I don't have that information yet. Add it to my knowledge base and I'll be able to answer next time. Anything else?";
+    ? "দুঃখিত, এই বিষয়ে আমার কাছে এখনো তথ্য নেই। Knowledge base-এ তথ্য যোগ করলে পরের বার সরাসরি উত্তর দিতে পারবো। অন্য কিছু জানতে চান?"
+    : "Sorry, I don't have that information yet. Add it to my knowledge base and I'll answer directly next time. Anything else?";
 }
 function speak(call, text){
   if (!window.speechSynthesis) return;
@@ -921,7 +1112,8 @@ function startTestCall(agentId){
   const agent = agentById(agentId);
   if (!agent) return;
   if (state.wallet.balance <= 0) { toast("Minute balance is 0 — top up (demo) in Billing first."); currentScreen="billing"; render(); return; }
-  const call = { agent, startedAt: Date.now(), transcript: [], topics: [], stepIdx: 0, recognition: null, listening: false, timer: null };
+  const call = { agent, startedAt: Date.now(), transcript: [], topics: [], stepIdx: 0, recognition: null, listening: false, timer: null,
+    memory: { name:"", phone:"", fallbacks:0, answered:{}, pending:"", lastTopic:"" } };
   activeCall = call;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   openModal(`
@@ -987,7 +1179,8 @@ function endTestCall(call){
   const record = { id: uid(), agentId: call.agent.id, agentName: call.agent.name, direction: "test", number: "Browser test",
     startedAt: call.startedAt, durationSec, status: "completed", minutes,
     topics: call.topics, transcript: call.transcript, summary: "" };
-  record.summary = analyseCall(record).summary;
+  if (call.memory && call.memory.name) record.summary = "Caller: " + call.memory.name + (call.memory.phone ? " (" + call.memory.phone + ")" : "") + ". ";
+  record.summary = (record.summary || "") + analyseCall(record).summary;
   record.sentiment = analyseCall(record).sentiment;
   state.calls.unshift(record);
   persist(); closeModal(); render();
@@ -998,7 +1191,7 @@ function endTestCall(call){
 const binders = {
   dashboard(){
     const go = (id, screen) => { const el=document.getElementById(id); if (el) el.onclick = e => { e.preventDefault(); currentScreen=screen; render(); }; };
-    go("qaBilling","billing"); go("qaBatch","batch"); go("qaLogs","logs"); go("qaTest","agents");
+    go("qaBilling","billing"); go("qaBatch","batch"); go("qaLogs","logs"); go("qaTest","agents"); go("qaAnalytics","analytics");
     const n = document.getElementById("qaNewAgent");
     if (n) n.onclick = () => { currentScreen="agents"; render(); openAgentEditor(null); };
     document.querySelectorAll("[data-call]").forEach(r => r.onclick = () => openCallDetail(r.dataset.call));
